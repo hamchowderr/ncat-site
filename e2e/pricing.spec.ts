@@ -24,6 +24,17 @@ test("the founding placeholder and the list price show, and no price is struck t
   expect(struck).toBe(0);
 });
 
+test("the team slider grows the AI plan bill while takewon stays one payment", async ({ page }) => {
+  await page.goto("/pricing");
+  const slider = page.locator("#ppl-bars");
+  await slider.scrollIntoViewIfNeeded();
+  await slider.fill("5");
+  await expect(page.locator(".pr-calc-col").first()).toContainText("$1,000", { timeout: 5000 });
+  await page.getByRole("button", { name: /Claude Max/ }).click();
+  await expect(page.locator(".pr-calc-col").first()).toContainText("$6,000", { timeout: 5000 });
+  await expect(page.locator(".pr-calc-col.is-us")).toContainText("$0");
+});
+
 test.describe("at 390 px wide", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test("the page is exactly as wide as the screen", async ({ page }) => {
@@ -56,6 +67,7 @@ test.describe("with reduced motion", () => {
     }
     // the headline words are not blurred and the bill shows its final number
     expect(await page.locator(".pr-te-w").first().evaluate((e) => getComputedStyle(e).filter)).not.toMatch(/blur\([1-9]/);
+    await expect(page.locator(".pr-calc-col").first()).toContainText("$600");
     const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
     expect(playing).toBe(0);
   });

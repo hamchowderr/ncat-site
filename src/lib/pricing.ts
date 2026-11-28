@@ -105,6 +105,14 @@ export type Media =
   | { kind: "scene"; name: "chat" | "clients" | "files" | "tours" }
   | { kind: "art"; name: "repo" | "updates" | "licence" | "setup" | "cohort" | "ffmpeg" | "guarantee" | "skills" };
 
+/** What a Claude plan costs a year per person (claude.com/pricing, read 2026-11-28). */
+export const AI_PLANS = [
+  { id: "pro", name: "Claude Pro", perYear: 200, note: "$200 billed once a year" },
+  { id: "max", name: "Claude Max", perYear: 1200, note: "from $100 a month" },
+] as const;
+export const AI_PLAN_SOURCE = "Claude Pro is $200 a year billed up front, Claude Max starts at $100 a month (claude.com/pricing). Each person editing needs their own plan. Tools sold on top of the plan are not counted.";
+export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 list price; the founding price is lower.";
+
 export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
   { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code." },

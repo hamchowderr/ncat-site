@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
+import { CalcBars, CalcSeats, CalcYears } from "./Calc";
 import { CompareGrouped, CompareSwitch, CompareTable } from "./Compare";
 import { CloseForm, CloseRecap, FaqAccordion, FaqSplit } from "./FaqClose";
 import { HeroNumber, HeroSplit, HeroStage } from "./Hero";
@@ -29,6 +30,16 @@ export const LAB: LabPart[] = [
       { name: "Two cards", source: "Magic UI Magic Card, Blur Fade; Motion Primitives Animated Group; React Bits Spotlight Card", C: PlansCards },
       { name: "Tabs", source: "Cult UI Direction Aware Tabs; Motion Primitives Animated Group", C: PlansTabs },
       { name: "Ladder", source: "Magic UI Border Beam, Blur Fade; React Bits Spotlight Card", C: PlansLadder },
+    ],
+  },
+  {
+    id: "calc",
+    title: "People editing vs takewon",
+    pick: 0,
+    variants: [
+      { name: "Bars", source: "Board direction B, ported; Origin UI slider with reference labels; Magic UI Number Ticker", C: CalcBars },
+      { name: "Seats", source: "Origin UI slider; motion layout animation; Magic UI Number Ticker", C: CalcSeats },
+      { name: "Years", source: "Origin UI slider; motion path drawing; Magic UI Number Ticker", C: CalcYears },
     ],
   },
   {
