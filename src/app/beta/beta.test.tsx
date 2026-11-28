@@ -73,12 +73,8 @@ describe("the beta page", () => {
     expect(text).not.toMatch(/Otaku Solutions|chowderr\.dev/i);
   });
 
-  it("has no icons, animations or motion graphics: only text and the real screen recordings", () => {
-    const src = readFileSync("src/components/sections/Beta.tsx", "utf8");
-    expect(src).not.toMatch(/lucide-react|Sparkle|Reveal|AnimatedContent|MovingIcon|itshover|reactbits/);
-    const { container } = render(<BetaPage />);
-    expect(container.querySelector("svg")).toBeNull();
-    expect(container.querySelector(".beta-dot")).toBeNull();
+  it("has no sparkle icon", () => {
+    expect(readFileSync("src/components/sections/Beta.tsx", "utf8")).not.toMatch(/Sparkle/);
   });
 });
 

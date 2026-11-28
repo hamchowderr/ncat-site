@@ -7,15 +7,15 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /** Screens this narrow show the "Watch full screen" button under each recording. */
 export const PHONE = "(max-width: 640px)";
 
-/** `dir` is the folder under /media the recording sits in (features by default). `plain` drops the icon from the full-screen button. */
-type Props = { name: string; label: string; small?: boolean; dir?: string; plain?: boolean };
+/** `dir` is the folder under /media the recording sits in (features by default). */
+type Props = { name: string; label: string; small?: boolean; dir?: string };
 
 /**
  * A silent screen recording of the dashboard that plays while it is on screen and pauses
  * when it scrolls away. With reduced motion it stays on its first frame and shows controls,
  * so the visitor can still play it.
  */
-export function FeatureVideo({ name, label, small, dir = "features", plain }: Props) {
+export function FeatureVideo({ name, label, small, dir = "features" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
 
@@ -66,7 +66,7 @@ export function FeatureVideo({ name, label, small, dir = "features", plain }: Pr
         height={800}
       />
       <button type="button" className="shot-full" onClick={full}>
-        {plain ? null : <Maximize2 size={14} strokeWidth={2.2} aria-hidden="true" />}
+        <Maximize2 size={14} strokeWidth={2.2} aria-hidden="true" />
         Watch full screen
       </button>
     </figure>
