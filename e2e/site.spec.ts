@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { DOC_PATHS } from "../src/lib/docs";
 
 /** Picks an option of a tab row: the tab itself on wide screens, its dot in the phone stepper on phones. */
 async function pickTab(page: Page, isMobile: boolean, name: string) {
@@ -842,7 +843,8 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
 // and the licence note in the terms.
-for (const path of ["/", "/pricing", "/support", "/privacy", "/docs/ai-apps"]) {
+// The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
+for (const path of ["/", "/pricing", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -879,4 +881,27 @@ test("the form's progress bar and the closing steps end at the last step, with n
   }));
   // the last segment ends where the bar ends
   expect(Math.abs(right - end)).toBeLessThanOrEqual(1);
+});
+
+test("every docs page answers and the index opens each one", async ({ page }) => {
+  for (const path of DOC_PATHS) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.locator("main a[href*='github.com']").count(), path).toBe(0);
+  }
+  await page.goto("/docs");
+  await page.getByRole("link", { name: "Install with your AI agent" }).click();
+  await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
+  await expect(page.locator(".doc-code")).toHaveCount(2);
+});
+
+test("the AI install prompts fit the page, with no box wider than the screen", async ({ page }) => {
+  await page.goto("/docs/install-with-ai");
+  const width = await page.evaluate(() => document.documentElement.clientWidth);
+  for (const box of await page.locator(".doc-code").all()) {
+    const b = (await box.boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
 });

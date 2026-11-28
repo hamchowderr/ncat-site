@@ -13,6 +13,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "How it works", href: "/#how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "Questions", href: "/#faq" },
+      { label: "Docs", href: "/docs" },
       { label: "Use from AI apps", href: "/docs/ai-apps" },
     ],
   },
