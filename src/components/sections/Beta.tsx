@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Bug, Clapperboard, Compass, Gift, Mail, MessageCircle, PhoneCall, Play } from "lucide-react";
+import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { Reveal } from "@/components/Reveal";
 import { APP_URL, CONTACT_EMAIL, CONTACT_HREF } from "@/lib/contact";
@@ -117,39 +118,113 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
+const GET_ICONS = [Play, Gift, MessageCircle, Compass];
+const ASK_ICONS = [Clapperboard, Bug, PhoneCall];
+
+/** What testers use from day one, each shown by a real recording of the production app. Team names and files in them are demo data. */
+export const SHOWCASE: { video: string; title: string; body: string; alt: string }[] = [
+  {
+    video: "templates",
+    title: "Switch on a ready-made automation",
+    body: "Clips, captions, transcripts or audio. Pick one, switch it on, and it runs on every new upload.",
+    alt: "Screen recording: New automation, pick Clips for social, choose TikTok in the clips step and switch the automation on.",
+  },
+  {
+    video: "runs",
+    title: "Watch it run by itself",
+    body: "A new upload starts the run, and each step lights up as it finishes, with nobody at the desk.",
+    alt: "Screen recording: Space interviews.mp4 is uploaded, the Clips for social run starts by itself, cuts 3 clips, captions them and pauses for approval. Sped up while it works.",
+  },
+  {
+    video: "steps",
+    title: "Ask the agent for your own",
+    body: "Describe what you need. The agent builds it, tries it on your file and adds it to an automation.",
+    alt: "Screen recording: someone asks the agent for a step that draws a progress bar along the bottom of a video. The agent writes it, tries it on Crew interview, saves it for the team, then adds it to an automation.",
+  },
+  {
+    video: "library",
+    title: "Find any moment by what was said",
+    body: "Every upload gets a transcript, so the library finds the exact second something was said.",
+    alt: "Screen recording: the Library is searched for the word history, the result opens the video at the moment it was said, then it gets five stars and two tags.",
+  },
+  {
+    video: "review",
+    title: "Approve before anything goes out",
+    body: "Clips wait for a yes from the right person, with comments pinned to the exact moment.",
+    alt: "Screen recording: the Review list opens a review of three clips side by side, a captioned clip plays, a comment is pinned to the paused moment, and the clips are approved.",
+  },
+  {
+    video: "editors",
+    title: "Finish it in your editor",
+    body: "Timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro, plus CapCut-ready clips.",
+    alt: "Screen recording: a finished run's Open in editor window with timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro, and the finished clips for CapCut.",
+  },
+];
+
 export function BetaHero() {
   return (
     <section className="beta-hero" aria-labelledby="beta-title">
-      <div className="wrap">
-        <p className="about-kicker">Closed beta</p>
-        <h1 id="beta-title">Help build Takewon.</h1>
-        <p className="hero-sub">
-          Your content, social media ready. Takewon is free while it’s in beta, and I’m inviting testers a few at a time to use it on real content
-          and shape what comes next.
-        </p>
-        <div className="beta-hero-cta">
-          <a className="btn primary lg" href="#early">
-            Apply for the beta
-          </a>
-          <a className="btn ghost lg" href="#roadmap">
-            See where it’s going
-          </a>
+      <div className="wrap beta-hero-in">
+        <div className="beta-hero-text">
+          <p className="beta-pill">
+            <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
+          </p>
+          <h1 id="beta-title">
+            Help build <span className="about-wall">Takewon</span>.
+          </h1>
+          <p className="beta-motto">Your content, social media ready.</p>
+          <p className="beta-lede">
+            Takewon is free while it’s in beta. I’m inviting testers a few at a time to run it on real content and shape what comes next.
+          </p>
+          <div className="beta-hero-cta">
+            <a className="btn primary lg" href="#early">
+              Apply for the beta
+            </a>
+            <a className="btn ghost lg" href="#roadmap">
+              See the roadmap
+            </a>
+          </div>
+          <ul className="beta-facts" aria-label="The beta at a glance">
+            <li>
+              <b>Free</b> while it’s in beta
+            </li>
+            <li>
+              <b>No card</b> and no trial clock
+            </li>
+            <li>
+              <b>Every application</b> read by hand
+            </li>
+          </ul>
+        </div>
+        <div className="beta-hero-stage">
+          <FeatureVideo dir="" name="agent-builds" label="Screen recording: someone describes a job to the agent, and it builds the automation from plain editing steps." />
+          <p className="beta-stage-cap">Describe a job once. The agent builds the automation, and plain editing runs it on every upload.</p>
         </div>
       </div>
     </section>
   );
 }
 
-function Cards({ list, label, three }: { list: { title: string; body: string }[]; label: string; three?: boolean }) {
+export function BetaNow() {
   return (
-    <ul className={three ? "beta-cards three" : "beta-cards"} aria-label={label}>
-      {list.map((g) => (
-        <li key={g.title}>
-          <h3>{g.title}</h3>
-          <p>{g.body}</p>
-        </li>
-      ))}
-    </ul>
+    <section className="beta-sec beta-now" id="now" aria-labelledby="now-title">
+      <div className="wrap">
+        <Reveal className="sec-head">
+          <p className="beta-eyebrow">In the beta now</p>
+          <h2 id="now-title">What you’ll be testing</h2>
+          <p>The real app, recorded as it runs. This is what you get the day your invite arrives.</p>
+        </Reveal>
+        <ul className="beta-show">
+          {SHOWCASE.map((c) => (
+            <li key={c.video}>
+              <FeatureVideo name={c.video} label={c.alt} small />
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -158,17 +233,48 @@ export function BetaDeal() {
     <section className="beta-sec" id="deal" aria-labelledby="deal-title">
       <div className="wrap">
         <Reveal className="sec-head">
+          <p className="beta-eyebrow">The deal</p>
           <h2 id="deal-title">What the beta is</h2>
           <p>A small group using Takewon early, for free, in exchange for honest feedback.</p>
         </Reveal>
         <div className="beta-deal">
-          <div>
+          <div className="beta-gets">
             <h3 className="beta-sub">What you get</h3>
-            <Cards list={GETS} label="What you get" />
+            <ul aria-label="What you get">
+              {GETS.map((g, i) => {
+                const Icon = GET_ICONS[i]!;
+                return (
+                  <li key={g.title}>
+                    <span className="beta-ico" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2.2} />
+                    </span>
+                    <div>
+                      <h4>{g.title}</h4>
+                      <p>{g.body}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <div>
+          <div className="beta-asks">
             <h3 className="beta-sub">What I ask</h3>
-            <Cards list={ASKS} label="What I ask" />
+            <ul aria-label="What I ask">
+              {ASKS.map((g, i) => {
+                const Icon = ASK_ICONS[i]!;
+                return (
+                  <li key={g.title}>
+                    <span className="beta-ico ink" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2.2} />
+                    </span>
+                    <div>
+                      <h4>{g.title}</h4>
+                      <p>{g.body}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>
@@ -178,16 +284,17 @@ export function BetaDeal() {
 
 export function BetaAfter() {
   return (
-    <section className="beta-sec" id="after" aria-labelledby="after-title">
+    <section className="beta-band" id="after" aria-labelledby="after-title">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2 id="after-title">After you apply</h2>
+          <p className="beta-eyebrow">After you apply</p>
+          <h2 id="after-title">From application to your first run</h2>
         </Reveal>
         <ol className="beta-after">
           {AFTER.map((s, i) => (
             <li key={s.title}>
               <span className="beta-n" aria-hidden="true">
-                {i + 1}
+                {String(i + 1).padStart(2, "0")}
               </span>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
@@ -204,16 +311,29 @@ export function BetaRoadmap() {
     <section className="beta-sec" id="roadmap" aria-labelledby="roadmap-title">
       <div className="wrap">
         <Reveal className="sec-head">
+          <p className="beta-eyebrow">Plans and goals</p>
           <h2 id="roadmap-title">Where Takewon is going</h2>
           <p>The goals stay the same. The roadmap moves with what testers tell me.</p>
         </Reveal>
-        <h3 className="beta-sub center">What it’s for</h3>
-        <Cards list={GOALS} label="Goals" three />
+        <ol className="beta-goals" aria-label="Goals">
+          {GOALS.map((g, i) => (
+            <li key={g.title}>
+              <span className="beta-goal-n" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{g.title}</h3>
+              <p>{g.body}</p>
+            </li>
+          ))}
+        </ol>
         <h3 className="beta-sub center">The roadmap</h3>
         <ol className="beta-road">
-          {ROADMAP.map((r) => (
-            <li key={r.stage} className={r.stage === "Not planned" ? "is-never" : undefined}>
-              <h4>{r.stage}</h4>
+          {ROADMAP.map((r, i) => (
+            <li key={r.stage} className={`stage-${i}`}>
+              <span className="beta-road-dot" aria-hidden="true" />
+              <h4>
+                <span className="beta-tag">{r.stage}</span>
+              </h4>
               <p className="beta-road-note">{r.note}</p>
               <ul>
                 {r.items.map((it) => (
@@ -265,15 +385,23 @@ export function BetaApply() {
     <section className="early beta-apply" id="early" aria-labelledby="apply-title">
       <div className="wrap">
         <div className="beta-apply-in">
-          <h2 id="apply-title">Apply for the beta</h2>
-          <p className="early-lede">Three short steps, about two minutes. I reply to everyone myself.</p>
-          <EarlyAccessForm />
-          <div className="socials">
-            <p>Questions first? Send an email.</p>
-            <a href={CONTACT_HREF}>
-              <Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}
-            </a>
+          <div className="beta-apply-text">
+            <p className="beta-eyebrow">Apply</p>
+            <h2 id="apply-title">Apply for the beta</h2>
+            <p className="early-lede">Three short steps, about two minutes. I reply to everyone myself.</p>
+            <ol className="beta-apply-steps">
+              {AFTER.map((s) => (
+                <li key={s.title}>{s.title}</li>
+              ))}
+            </ol>
+            <div className="socials">
+              <p>Questions first? Send an email.</p>
+              <a href={CONTACT_HREF}>
+                <Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}
+              </a>
+            </div>
           </div>
+          <EarlyAccessForm />
         </div>
       </div>
     </section>

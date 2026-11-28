@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BetaAfter, BetaApply, BetaDeal, BetaFaq, BetaHero, BetaRoadmap } from "@/components/sections/Beta";
+import { BetaAfter, BetaApply, BetaDeal, BetaFaq, BetaHero, BetaNow, BetaRoadmap } from "@/components/sections/Beta";
 
 const description =
   "Takewon is free while it’s in beta. What testers get, what we ask, what happens after you apply, where Takewon is going, and the form to apply.";
@@ -16,6 +16,7 @@ export default function BetaPage() {
   return (
     <>
       <BetaHero />
+      <BetaNow />
       <BetaDeal />
       <BetaAfter />
       <BetaRoadmap />

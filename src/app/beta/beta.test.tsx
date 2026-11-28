@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import BetaPage from "./page";
@@ -14,11 +14,11 @@ describe("the beta page", () => {
     expect(document.body.textContent).toContain("Your content, social media ready.");
   });
 
-  it("has every section in order: the deal, after you apply, the roadmap, questions, then the form", () => {
+  it("has every section in order: the real app, the deal, after you apply, the roadmap, questions, then the form", () => {
     const { container } = render(<BetaPage />);
     const ids = [...container.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(ids).toEqual(["deal", "after", "roadmap", "beta-faq", "early"]);
-    for (const h of ["What you get", "What I ask", "After you apply", "Where Takewon is going", "Beta questions", "Apply for the beta"]) {
+    expect(ids).toEqual(["now", "deal", "after", "roadmap", "beta-faq", "early"]);
+    for (const h of ["What you’ll be testing", "What you get", "What I ask", "From application to your first run", "Where Takewon is going", "Beta questions", "Apply for the beta"]) {
       expect(screen.getAllByRole("heading", { name: h }).length).toBeGreaterThan(0);
     }
   });
@@ -75,5 +75,23 @@ describe("finding the beta page", () => {
   it("is linked from the Join the beta section on every other page", () => {
     render(<EarlyAccess />);
     expect(screen.getByRole("link", { name: "What the beta involves" })).toHaveAttribute("href", "/beta");
+  });
+});
+
+describe("the real app on the beta page", () => {
+  it("shows a real recording in the hero and one for every thing testers get on day one", async () => {
+    const { SHOWCASE } = await import("@/components/sections/Beta");
+    const { container } = render(<BetaPage />);
+    expect(container.querySelector(".beta-hero video")).toHaveAttribute("src", "/media/agent-builds.mp4");
+    const shown = [...container.querySelectorAll("#now video")].map((v) => v.getAttribute("src"));
+    expect(shown).toEqual(SHOWCASE.map((c) => `/media/features/${c.video}.mp4`));
+    for (const c of SHOWCASE) expect(existsSync(`public/media/features/${c.video}.mp4`)).toBe(true);
+    // every recording says what it shows
+    for (const v of container.querySelectorAll("video")) expect(v.getAttribute("aria-label")).toMatch(/^Screen recording: /);
+  });
+
+  it("shows the motto on its own line under the heading", () => {
+    const { container } = render(<BetaPage />);
+    expect(container.querySelector(".beta-motto")).toHaveTextContent(/^Your content, social media ready\.$/);
   });
 });
