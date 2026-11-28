@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BetaLanding } from "@/components/BetaLanding";
 import { BetaAfter, BetaApply, BetaDeal, BetaFaq, BetaHero, BetaNow, BetaRoadmap } from "@/components/sections/Beta";
 
 const description =
@@ -22,6 +23,7 @@ export default function BetaPage() {
       <BetaRoadmap />
       <BetaFaq />
       <BetaApply />
+      <BetaLanding />
     </>
   );
 }

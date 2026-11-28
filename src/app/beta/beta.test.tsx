@@ -95,3 +95,23 @@ describe("the real app on the beta page", () => {
     expect(container.querySelector(".beta-motto")).toHaveTextContent(/^Your content, social media ready\.$/);
   });
 });
+
+describe("arriving at /beta#early", () => {
+  it("jumps to the form once the page has loaded", async () => {
+    const { BetaLanding } = await import("@/components/BetaLanding");
+    const { render: r } = await import("@testing-library/react");
+    window.history.replaceState(null, "", "/beta#early");
+    const target = document.createElement("section");
+    target.id = "early";
+    let jumped = false;
+    target.scrollIntoView = () => {
+      jumped = true;
+    };
+    document.body.appendChild(target);
+    r(<BetaLanding />);
+    if (document.readyState !== "complete") window.dispatchEvent(new Event("load"));
+    expect(jumped).toBe(true);
+    target.remove();
+    window.history.replaceState(null, "", "/");
+  });
+});

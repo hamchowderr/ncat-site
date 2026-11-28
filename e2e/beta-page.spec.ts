@@ -23,8 +23,8 @@ test("Apply for the beta brings the form into view, with no pop-up", async ({ pa
 });
 
 test("arriving at /beta#early lands on the form", async ({ page }) => {
-  await page.goto("/beta#early");
-  await expect(page.locator("#early")).toBeInViewport();
+  await page.goto("/beta#early", { waitUntil: "load" });
+  await expect(page.locator("#early h2")).toBeInViewport();
 });
 
 test("the form on the beta page takes the first step", async ({ page }) => {
