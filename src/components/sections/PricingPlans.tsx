@@ -42,7 +42,7 @@ export function PricingPlans() {
             </h2>
             <p className="plan-price">One-time purchase</p>
             <p className="plan-tba">Price announced at launch</p>
-            <p className="plan-desc">Takewon and the cohort come together as one purchase. Runs on a server you host.</p>
+            <p className="plan-desc">takewon and the cohort come together as one purchase. Runs on a server you host.</p>
             <a className="btn primary" href="#early">
               Join the beta
             </a>
@@ -81,7 +81,7 @@ export function PricingPlans() {
             <h3>
               social-clips <span className="plan-status">Free</span>
             </h3>
-            <p>A smaller version of the idea that you clone and run yourself. A good first step if you are not ready for Takewon.</p>
+            <p>A smaller version of the idea that you clone and run yourself. A good first step if you are not ready for takewon.</p>
           </article>
           <article>
             <h3>
@@ -100,7 +100,7 @@ export function PricingPlans() {
                   <span className="sr">Feature</span>
                 </th>
                 <th scope="col">Typical clipping app</th>
-                <th scope="col">Takewon</th>
+                <th scope="col">takewon</th>
               </tr>
             </thead>
             <tbody>

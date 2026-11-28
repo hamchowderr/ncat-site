@@ -16,11 +16,11 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Takewon: Your content, social media ready.", template: "%s · Takewon" },
+  title: { default: "takewon: Your content, social media ready.", template: "%s · takewon" },
   description,
-  openGraph: { type: "website", siteName: "Takewon", title: "Takewon: Your content, social media ready.", description, url: "/" },
+  openGraph: { type: "website", siteName: "takewon", title: "takewon: Your content, social media ready.", description, url: "/" },
   robots: isIndexable() ? undefined : { index: false, follow: false },
-  twitter: { card: "summary_large_image", title: "Takewon: Your content, social media ready.", description, creator: "@hamchowderr" },
+  twitter: { card: "summary_large_image", title: "takewon: Your content, social media ready.", description, creator: "@hamchowderr" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light", viewportFit: "cover" };

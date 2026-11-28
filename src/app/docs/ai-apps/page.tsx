@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
-  "Use Takewon from AI apps",
-  "Connect Claude, ChatGPT, Cursor or any app that speaks MCP to Takewon, then run automations, check runs and approve work from the chat.",
+  "Use takewon from AI apps",
+  "Connect Claude, ChatGPT, Cursor or any app that speaks MCP to takewon, then run automations, check runs and approve work from the chat.",
   "/docs/ai-apps",
 );
 
@@ -46,18 +46,18 @@ const TOOLS: { group: string; items: [string, string][] }[] = [
 export default function AiAppsPage() {
   return (
     <DocPage
-      title="Use Takewon from AI apps"
+      title="Use takewon from AI apps"
       updated={LEGAL_UPDATED}
       lead={
         <>
-          Takewon has a connector for AI chat apps. Connect it once and you can run your team&apos;s automations, follow their runs and approve work by
+          takewon has a connector for AI chat apps. Connect it once and you can run your team&apos;s automations, follow their runs and approve work by
           asking in Claude, ChatGPT, Cursor or any app that connects to remote MCP servers.
         </>
       }
     >
       <h2>Before you start</h2>
       <p>
-        You need a Takewon account and a team. The app acts as you, in the one team you pick when you allow it, and can do only what your account can do
+        You need a takewon account and a team. The app acts as you, in the one team you pick when you allow it, and can do only what your account can do
         there.
       </p>
 
@@ -75,25 +75,25 @@ export default function AiAppsPage() {
       <h3>Claude</h3>
       <ol>
         <li>On the web or in the desktop app, open Settings, then Connectors, and choose Add custom connector.</li>
-        <li>Name it Takewon and paste the address.</li>
-        <li>Choose Connect. Takewon opens to sign in; pick the team and choose Allow.</li>
+        <li>Name it takewon and paste the address.</li>
+        <li>Choose Connect. takewon opens to sign in; pick the team and choose Allow.</li>
       </ol>
       <h3>ChatGPT</h3>
       <ol>
         <li>Open Settings, then Apps &amp; Connectors, then Advanced settings, and switch on Developer mode.</li>
-        <li>Choose Create, name it Takewon, paste the address and pick OAuth.</li>
-        <li>Sign in to Takewon, pick the team and choose Allow. Turn it on in a chat.</li>
+        <li>Choose Create, name it takewon, paste the address and pick OAuth.</li>
+        <li>Sign in to takewon, pick the team and choose Allow. Turn it on in a chat.</li>
       </ol>
       <h3>Cursor, VS Code, Claude Code and others</h3>
       <p>
-        Add a remote MCP server with the address above. The app opens Takewon to sign in. For Claude Code, run{" "}
+        Add a remote MCP server with the address above. The app opens takewon to sign in. For Claude Code, run{" "}
         <code>claude mcp add --transport http takewon {MCP_URL}</code>.
       </p>
       <h3>n8n</h3>
       <ol>
         <li>In an AI Agent node, add the MCP Client Tool. Set Endpoint to the address above and Server Transport to HTTP Streamable.</li>
         <li>Set Authentication to MCP OAuth2 and make a new MCP OAuth2 API credential. Leave Register Client Automatically on and paste the address above into Server URL.</li>
-        <li>Choose Connect my account, sign in to Takewon, pick the team and choose Allow.</li>
+        <li>Choose Connect my account, sign in to takewon, pick the team and choose Allow.</li>
       </ol>
       <p>Every app signs in this way. There are no API keys to make or look after.</p>
 

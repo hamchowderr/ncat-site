@@ -21,7 +21,7 @@ describe("Footer", () => {
     expect(social.querySelectorAll("svg, img")).toHaveLength(3);
   });
 
-  it("has a Contact link that emails the Takewon address", () => {
+  it("has a Contact link that emails the takewon address", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
   });

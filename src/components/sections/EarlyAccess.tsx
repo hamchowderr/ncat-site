@@ -63,7 +63,7 @@ export function EarlyAccess() {
         <div className="early-in">
           <h2 id="early-title">Join the beta</h2>
           <p className="early-lede">
-            Takewon is in beta, and I’m inviting testers a few at a time. Three short steps, about two minutes. Tap an answer to start with it picked, and I reply to everyone myself.
+            takewon is in beta, and I’m inviting testers a few at a time. Three short steps, about two minutes. Tap an answer to start with it picked, and I reply to everyone myself.
           </p>
           <ol className="early-steps" ref={ref}>
             {STEPS.map((s, i) => (

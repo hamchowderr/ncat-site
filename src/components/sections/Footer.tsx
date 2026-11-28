@@ -48,7 +48,7 @@ export function Footer() {
       <div className="wrap foot-row">
         <div className="foot-about">
           <Link className="brand" href="/">
-            <BrandMark /> Takewon
+            <BrandMark /> takewon
           </Link>
           <p>Your content, social media ready.</p>
           <ul className="foot-social" aria-label="Follow">

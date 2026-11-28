@@ -153,7 +153,7 @@ export function TryIt({ enabled = true, emails = false }: { enabled?: boolean; e
         <div className="sec-head">
           <h2 id="try-title">Drop in your first video, get into the beta sooner</h2>
           <p>
-            Sign up and Takewon cuts your video at the pauses into vertical clips with captions, ready to download. Everyone who
+            Sign up and takewon cuts your video at the pauses into vertical clips with captions, ready to download. Everyone who
             tries it moves to the front of the beta list.
           </p>
         </div>
@@ -228,7 +228,7 @@ export function TryIt({ enabled = true, emails = false }: { enabled?: boolean; e
         {finished && view && (
           <div className="try-next" aria-live="polite">
             <p className="try-next-lead">
-              Here are your clips.{emails ? " They’re in your email too." : ""} In Takewon this runs by itself every
+              Here are your clips.{emails ? " They’re in your email too." : ""} In takewon this runs by itself every
               time a new video comes in.
             </p>
             {view.partial && <p className="try-next-note">{view.partial}</p>}

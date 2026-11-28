@@ -8,7 +8,7 @@ const PAGES = [
   { path: "/privacy", load: () => import("./privacy/page"), title: "Privacy Policy" },
   { path: "/terms", load: () => import("./terms/page"), title: "Terms of Service" },
   { path: "/support", load: () => import("./support/page"), title: "Support" },
-  { path: "/docs/ai-apps", load: () => import("./docs/ai-apps/page"), title: "Use Takewon from AI apps" },
+  { path: "/docs/ai-apps", load: () => import("./docs/ai-apps/page"), title: "Use takewon from AI apps" },
 ];
 
 describe("the privacy, terms, support and AI apps pages", () => {
@@ -24,7 +24,7 @@ describe("the privacy, terms, support and AI apps pages", () => {
     });
   }
 
-  it("names the company that runs Takewon in the privacy policy and terms", async () => {
+  it("names the company that runs takewon in the privacy policy and terms", async () => {
     for (const load of [() => import("./privacy/page"), () => import("./terms/page")]) {
       const { default: Page } = await load();
       const { container, unmount } = render(<Page />);
@@ -37,7 +37,7 @@ describe("the privacy, terms, support and AI apps pages", () => {
     const { default: Privacy } = await import("./privacy/page");
     render(<Privacy />);
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    for (const topic of ["What we collect", "AI chat apps", "Who helps us run Takewon", "How long we keep it", "Your choices", "Contact"]) {
+    for (const topic of ["What we collect", "AI chat apps", "Who helps us run takewon", "How long we keep it", "Your choices", "Contact"]) {
       expect(headings).toContain(topic);
     }
   });

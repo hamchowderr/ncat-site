@@ -8,10 +8,10 @@ export const TALKS = {
   kinn: "https://claude.ai/artifact/6Eub1y5ZXra6K9FbhypK2H",
 } as const;
 
-/** The company that builds and runs Takewon, as the legal pages name it. */
+/** The company that builds and runs takewon, as the legal pages name it. */
 export const COMPANY = "Otaku Solutions";
 
-/** Where AI chat apps connect to Takewon. */
+/** Where AI chat apps connect to takewon. */
 export const MCP_URL = "https://mcp.takewon.com/mcp";
 
 /** The dashboard's address. */

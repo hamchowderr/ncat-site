@@ -49,9 +49,9 @@ export type ShareArt = "clips" | "talks" | "plan";
 export type ShareCard = { eyebrow: string; title: string; line: string; art: ShareArt };
 
 export const SHARE_CARDS = {
-  home: { eyebrow: "Takewon", title: "Your content, social media ready.", line: "One recording in, a clip for every feed out. No fee for each video.", art: "clips" },
-  about: { eyebrow: "About Takewon", title: "Built for everyone who hit the same wall.", line: "A free engine, creators tired of paying for every step, and two talks.", art: "talks" },
-  pricing: { eyebrow: "Takewon pricing", title: "Pay once. Own your version.", line: "One purchase, a 4-week cohort with Chowderr, no fee for each video.", art: "plan" },
+  home: { eyebrow: "takewon", title: "Your content, social media ready.", line: "One recording in, a clip for every feed out. No fee for each video.", art: "clips" },
+  about: { eyebrow: "About takewon", title: "Built for everyone who hit the same wall.", line: "A free engine, creators tired of paying for every step, and two talks.", art: "talks" },
+  pricing: { eyebrow: "takewon pricing", title: "Pay once. Own your version.", line: "One purchase, a 4-week cohort with Chowderr, no fee for each video.", art: "plan" },
 } satisfies Record<string, ShareCard>;
 
 export function shareImage(card: ShareCard) {

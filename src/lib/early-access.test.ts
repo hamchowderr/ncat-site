@@ -58,7 +58,7 @@ describe("earlyAccessEmail", () => {
     const r = checkEarlyAccess(full);
     if (!r.ok) throw new Error("expected valid");
     const m = earlyAccessEmail(r.value);
-    expect(m.subject).toBe("[Editing agency · 6 to 20] Takewon beta sign-up: Ava Reyes");
+    expect(m.subject).toBe("[Editing agency · 6 to 20] takewon beta sign-up: Ava Reyes");
     expect(m.text).toContain("THEIR CONTENT\nMakes: Podcasts, Client edits\nPosts to: YouTube, TikTok");
     expect(m.text).toContain("Heard about it from: The KINN");
     expect(m.text).not.toContain("undefined");
