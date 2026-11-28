@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bug, Check, Clapperboard, Compass, Gift, Mail, MessageCircle, PhoneCall, Play } from "lucide-react";
+import { Bug, Check, CircleDashed, Clapperboard, Compass, Gift, KeyRound, Mail, MessageCircle, PhoneCall, Play, Repeat, Scissors } from "lucide-react";
 import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { Reveal } from "@/components/Reveal";
@@ -33,34 +33,29 @@ export const AFTER: { title: string; body: string }[] = [
   { title: "I check in after 3 days", body: "One email to ask how it’s going and what got in your way." },
 ];
 
-/** What Takewon is for. These don't change between releases. */
-export const GOALS: { title: string; body: string }[] = [
+/** The goal behind Takewon, said in three plain parts. These don't change between releases. */
+export const AIMS: { title: string; body: string }[] = [
   {
-    title: "Automations that run on their own",
-    body: "Every new upload is handled the same way, on a server, with nobody watching. Ready-made automations come first; switch one on and it runs.",
+    title: "It runs by itself",
+    body: "Switch an automation on once and every new recording is handled the same way, without you there.",
   },
   {
-    title: "AI sets it up, plain editing runs it",
-    body: "Describe a job and the agent builds the automation, tests it on a real recording and turns it on. The automation itself runs on plain editing steps, so no AI is spent on every video.",
-  },
-  { title: "No fee for every video", body: "Cutting, captioning and reframing shouldn’t cost per minute or per credit. Processing on your own server has no meter." },
-  { title: "Content organized and ready to clip", body: "One library of everything you’ve recorded, with transcripts and details, ready for the next clip or your editor." },
-  {
-    title: "Yours to own",
-    body: "Open source under AGPL-3.0. Pay once and run it on a rented server or your own always-on machine, such as a Mac Mini.",
+    title: "No AI bill on every video",
+    body: "AI helps you set things up. The cutting, captions and clips run as plain editing steps.",
   },
   {
-    title: "Works with what you already use",
-    body: "n8n can start an automation if you use it, but you don’t need it. AI apps such as Claude, ChatGPT and Cursor connect through the MCP server.",
+    title: "It’s yours",
+    body: "Open source. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own server.",
   },
 ];
 
-/** Where things stand, from what testers can use today to what Takewon will never do. */
+/** Where things stand: what testers use today, what comes at launch, what comes after, and what never will. */
 export const ROADMAP: { stage: string; note: string; items: string[] }[] = [
   {
-    stage: "In the beta now",
-    note: "What you can use the day you’re invited.",
+    stage: "Live in the beta",
+    note: "Hosted for you, ready the day you’re invited.",
     items: [
+      `Takewon, hosted for you at ${APP_HOST}`,
       "Ready-made automations, plus the agent that builds your own",
       "Your library, with a transcript for every upload",
       "Captions, including translated captions",
@@ -72,17 +67,16 @@ export const ROADMAP: { stage: string; note: string; items: string[] }[] = [
     ],
   },
   {
-    stage: "Next",
+    stage: "At launch",
     note: "Prices are announced at launch.",
     items: [
-      "A one-time purchase: your own version, with a 4-week group cohort to build it out",
-      "A hosted version, so you don’t have to run a server",
-      "Monthly plans beside the one-time purchase",
+      "Monthly plans for the hosted version",
+      "A one-time purchase to own your copy, with a 4-week group cohort to build it out",
     ],
   },
   {
-    stage: "Later",
-    note: "After the editing, export and automation work.",
+    stage: "After launch",
+    note: "Once editing, export and automations are solid.",
     items: ["The app in more languages", "Posting to social platforms, which comes last"],
   },
   {
@@ -300,38 +294,66 @@ export function BetaAfter() {
   );
 }
 
+const AIM_ICONS = [Repeat, Scissors, KeyRound];
+
 export function BetaRoadmap() {
+  const stages = ROADMAP.slice(0, 3);
+  const never = ROADMAP[3];
   return (
-    <section className="beta-sec" id="roadmap" aria-labelledby="roadmap-title">
+    <section className="beta-sec beta-roadmap" id="roadmap" aria-labelledby="roadmap-title">
       <div className="wrap">
         <Reveal className="sec-head">
-          <p className="beta-eyebrow">Plans and goals</p>
-          <h2 id="roadmap-title">Where Takewon is going</h2>
-          <p>The goals stay the same. The roadmap moves with what testers tell me.</p>
+          <p className="beta-eyebrow">The goal</p>
+          <h2 id="roadmap-title">
+            Your content, <span className="accent-ink">social media ready.</span>
+          </h2>
+          <p>Everything you record turns into clips and captions for every platform, without you doing it by hand. Here’s what that means, what’s done and what’s left.</p>
         </Reveal>
-        <ol className="beta-goals" aria-label="Goals">
-          {GOALS.map((g) => (
-            <li key={g.title}>
-              <h3>{g.title}</h3>
-              <p>{g.body}</p>
-            </li>
-          ))}
-        </ol>
+        <ul className="beta-aims" aria-label="What the goal means">
+          {AIMS.map((a, i) => {
+            const Icon = AIM_ICONS[i];
+            return (
+              <li key={a.title}>
+                <span className="beta-aim-icon" aria-hidden="true">
+                  <Icon size={22} strokeWidth={2} />
+                </span>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            );
+          })}
+        </ul>
         <h3 className="beta-sub center">The roadmap</h3>
-        <ol className="beta-road">
-          {ROADMAP.map((r, i) => (
-            <li key={r.stage} className={`stage-${i}`}>
-              <span className="beta-road-dot" aria-hidden="true" />
+        <ol className="beta-stages">
+          {stages.map((r, i) => (
+            <li key={r.stage} className={`beta-stage stage-${i}`}>
+              <span className="beta-stage-bar" aria-hidden="true" />
               <h4>{r.stage}</h4>
-              <p className="beta-road-note">{r.note}</p>
+              <p className="beta-stage-note">{r.note}</p>
               <ul>
                 {r.items.map((it) => (
-                  <li key={it}>{it}</li>
+                  <li key={it}>
+                    {i === 0 ? (
+                      <Check size={18} strokeWidth={2.5} aria-hidden="true" />
+                    ) : (
+                      <CircleDashed size={18} strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>{it}</span>
+                  </li>
                 ))}
               </ul>
             </li>
           ))}
         </ol>
+        <p className="beta-never">
+          <strong>{never.stage}:</strong>{" "}
+          {never.items.map((it) => (
+            <span key={it} className="beta-never-item">
+              {it}
+            </span>
+          ))}
+          <span className="beta-never-why">{never.note}</span>
+        </p>
         <p className="beta-more">
           Plans and what’s included are on the <Link href="/pricing">pricing page</Link>.
         </p>

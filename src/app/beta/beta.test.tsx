@@ -18,7 +18,7 @@ describe("the beta page", () => {
     const { container } = render(<BetaPage />);
     const ids = [...container.querySelectorAll("section[id]")].map((s) => s.id);
     expect(ids).toEqual(["now", "deal", "after", "roadmap", "beta-faq", "early"]);
-    for (const h of ["What you get", "What I ask", "From application to your first run", "Where Takewon is going", "Beta questions", "Apply for the beta"]) {
+    for (const h of ["What you get", "What I ask", "From application to your first run", "Your content, social media ready.", "Beta questions", "Apply for the beta"]) {
       expect(screen.getAllByRole("heading", { name: h }).length).toBeGreaterThan(0);
     }
   });
@@ -44,7 +44,23 @@ describe("the beta page", () => {
 
   it("lists text-to-video, AI dubbing and AI avatars as not planned, and posting last", () => {
     expect(ROADMAP.at(-1)).toMatchObject({ stage: "Not planned", items: ["Text-to-video", "AI dubbing", "AI avatars"] });
-    expect(ROADMAP.find((r) => r.stage === "Later")!.items.at(-1)).toMatch(/Posting.*last/);
+    expect(ROADMAP.find((r) => r.stage === "After launch")!.items.at(-1)).toMatch(/Posting.*last/);
+  });
+
+  it("says the hosted version is live now, not planned, and paying for it comes at launch", () => {
+    const live = ROADMAP.find((r) => r.stage === "Live in the beta")!;
+    expect(live.items[0]).toMatch(/hosted for you at app\.takewon\.com/);
+    const later = ROADMAP.filter((r) => r.stage !== "Live in the beta").flatMap((r) => r.items);
+    expect(later.some((it) => /hosted version, so/i.test(it))).toBe(false);
+    expect(ROADMAP.find((r) => r.stage === "At launch")!.note).toMatch(/Prices are announced at launch/);
+  });
+
+  it("states the goal as the motto and explains it in three plain parts", () => {
+    render(<BetaPage />);
+    const h2 = screen.getByRole("heading", { level: 2, name: "Your content, social media ready." });
+    expect(h2).toBeInTheDocument();
+    const aims = within(screen.getByRole("list", { name: "What the goal means" })).getAllByRole("listitem");
+    expect(aims.map((a) => a.querySelector("h3")!.textContent)).toEqual(["It runs by itself", "No AI bill on every video", "It’s yours"]);
   });
 
   it("never names the toolkit, Make or Zapier, never says no server required, and invents no price", () => {
