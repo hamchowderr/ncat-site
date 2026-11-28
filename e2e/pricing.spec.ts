@@ -60,7 +60,7 @@ test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("everything shows at once, nothing loops and recordings stay paused", async ({ page }) => {
     await page.goto("/pricing");
-    for (const sel of [".pr-hero h1", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
+    for (const sel of [".pr-hero h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
       const first = page.locator(sel).first();
       await first.scrollIntoViewIfNeeded();
       await expect(first).toHaveCSS("opacity", "1");

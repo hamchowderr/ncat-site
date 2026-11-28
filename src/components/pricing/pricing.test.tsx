@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // the whole page renders many motion pieces; give each test room on a busy machine
 vi.setConfig({ testTimeout: 30_000 });
-import { COMPARE, FOUNDING_PRICE, HOSTED, HOSTED_PLAN, PRICING_FAQ, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
+import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_PRICE, HOSTED, HOSTED_PLAN, PRICING_FAQ, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
 import { LAB, PricingLab, PricingSections } from "./Lab";
 
 /** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
@@ -84,6 +84,21 @@ describe("pricing page", () => {
         r.unmount();
       }
     expect(JSON.stringify({ PRICING_FAQ, RUNGS })).not.toMatch(bad);
+  });
+
+  it("shows your own agent right after one recording in, with what you control, and says so in the table and the list", () => {
+    const { container } = render(<PricingSections />);
+    const ids = Array.from(container.querySelectorAll("section[aria-labelledby]")).map((e) => e.getAttribute("aria-labelledby"));
+    expect(ids.indexOf("agent-title")).toBe(ids.indexOf("clips-title") + 1);
+    const text = norm(container.textContent ?? "");
+    expect(text).toContain(AGENT_TITLE);
+    for (const p of AGENT_POINTS) expect(text, p.title).toContain(norm(p.text));
+    for (const row of ["An agent you own and control", "Add your own skills", "Choose the AI model", "Your own harness"]) {
+      const r = COMPARE.find(([k]) => k === row)!;
+      expect(r[1]).toBe("No");
+      expect(r[2]).toMatch(/^Yes/);
+    }
+    expect(text).not.toMatch(/\bTakewon\b/);
   });
 
   it("answers the buying questions", () => {

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
+import { AgentFolder, AgentHarness, AgentPanel } from "./Agent";
 import { CalcBars, CalcSeats, CalcYears } from "./Calc";
+import { ClipsDeck, ClipsScroll, ClipsStack } from "./Clips";
 import { CompareGrouped, CompareSwitch, CompareTable } from "./Compare";
 import { CloseForm, CloseRecap, FaqAccordion, FaqSplit } from "./FaqClose";
 import { HeroNumber, HeroSplit, HeroStage } from "./Hero";
@@ -30,6 +32,26 @@ export const LAB: LabPart[] = [
       { name: "Two cards", source: "Magic UI Magic Card, Blur Fade; Motion Primitives Animated Group; React Bits Spotlight Card", C: PlansCards },
       { name: "Tabs", source: "Cult UI Direction Aware Tabs; Motion Primitives Animated Group", C: PlansTabs },
       { name: "Ladder", source: "Magic UI Border Beam, Blur Fade; React Bits Spotlight Card", C: PlansLadder },
+    ],
+  },
+  {
+    id: "clips",
+    title: "One recording in",
+    pick: 0,
+    variants: [
+      { name: "Stack", source: "Board direction C, ported; Motion Primitives Text Effect; motion springs; the LA Tech Week clips", C: ClipsStack },
+      { name: "Deck", source: "Aceternity Card Stack; Motion Primitives Text Effect; the LA Tech Week clips", C: ClipsDeck },
+      { name: "Scroll scene", source: "The site’s SplitScene, as on the home page", C: ClipsScroll },
+    ],
+  },
+  {
+    id: "agent",
+    title: "Your own agent",
+    pick: 0,
+    variants: [
+      { name: "Harness", source: "Magic UI Animated Beam (as SVG); Motion Primitives Text Effect, Animated Group", C: AgentHarness },
+      { name: "Skills folder", source: "Motion Primitives Animated Group, Text Effect", C: AgentFolder },
+      { name: "Control panel", source: "Illustration of Settings, Agent; Magic UI Blur Fade", C: AgentPanel },
     ],
   },
   {

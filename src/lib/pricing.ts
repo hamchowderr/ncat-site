@@ -129,3 +129,19 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Do I need n8n?", a: "No. Automations run inside the shell itself. If you already use n8n, it can still start an automation." },
 ];
 
+/**
+ * Your own content factory with an agent you own and control (owner, 2026-11-28). Facts only from the
+ * app repo (hamchowderr/takewon origin/main, packages/agent): helper agents, SKILL.md skills,
+ * the knowledge guide, the model picked per team on your own key, memory, the MCP server, agent prompts.
+ */
+export const AGENT_TITLE = "Your own content factory. Your own agent.";
+export const AGENT_LEDE = "takewon comes with its own agent, inside your own copy. It is your harness: you decide what it knows, which skills it has and which model it runs on.";
+export const AGENT_POINTS: { id: string; title: string; text: string }[] = [
+  { id: "skills", title: "Add skills", text: "Every folder with a SKILL.md is a skill the agent loads only when a job needs it. It ships with FFmpeg editing skills; add a folder to add a skill." },
+  { id: "guide", title: "Edit its guide", text: "Its guide is a set of markdown pages you edit. Every chat reads them." },
+  { id: "model", title: "Pick the model", text: "Choose Anthropic Claude or OpenAI models for each team in Settings, Agent, on your own API key." },
+  { id: "memory", title: "It remembers", text: "The agent keeps memory of your team’s work between chats." },
+  { id: "mcp", title: "Connect other AI apps", text: "An MCP server lets the AI apps you already use work with it." },
+  { id: "agents", title: "Add your own agents", text: "Helper agents for code, data, research, review and writing come with it, plus prompts for building new ones, all in the code you own." },
+];
+export const HELPER_AGENTS = ["code", "data", "research", "review", "writing"] as const;
