@@ -5106,13 +5106,6 @@ html:has(.ea-dialog[open]) {
   font-size: 14px;
   font-weight: 600;
 }
-.beta-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgb(91 61 245 / 0.18);
-}
 .beta-hero h1 {
   margin-top: 22px;
   font-size: clamp(2.75rem, 7vw, 5.75rem);
@@ -5147,17 +5140,14 @@ html:has(.ea-dialog[open]) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 26px;
+  gap: 8px 0;
   color: var(--soft);
   font-size: 15px;
 }
-.beta-facts li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.beta-facts svg {
-  color: var(--accent);
+.beta-facts li + li::before {
+  content: "·";
+  margin-right: 26px;
+  color: var(--mute);
 }
 .beta-hero-stage {
   margin: clamp(40px, 6vw, 72px) auto 0;
@@ -5243,16 +5233,6 @@ html:has(.ea-dialog[open]) {
   display: grid;
   gap: 28px;
 }
-.beta-points li {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-.beta-points svg {
-  margin-top: 3px;
-  color: var(--accent);
-}
 .beta-points h4 {
   font-size: 19px;
   letter-spacing: -0.01em;
@@ -5316,17 +5296,8 @@ html:has(.ea-dialog[open]) {
   gap: clamp(32px, 5vw, 72px);
   max-width: 1080px;
 }
-.beta-aim-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
 .beta-aims h3 {
-  margin-top: 20px;
+  margin-top: 0;
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -5398,18 +5369,11 @@ html:has(.ea-dialog[open]) {
   column-gap: 40px;
   row-gap: 16px;
 }
-.beta-stage ul li {
-  display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 10px;
-  align-items: start;
+.beta-stage ul {
+  color: var(--soft);
 }
-.beta-stage ul li svg {
-  margin-top: 3px;
-  color: var(--mute);
-}
-.stage-0 ul li svg {
-  color: var(--accent);
+.stage-0 ul {
+  color: var(--ink);
 }
 .beta-never {
   margin: clamp(48px, 6vw, 72px) auto 0;

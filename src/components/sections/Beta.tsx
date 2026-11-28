@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { Bug, Check, CircleDashed, Clapperboard, Compass, Gift, KeyRound, Mail, MessageCircle, PhoneCall, Play, Repeat, Scissors } from "lucide-react";
 import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
-import { Reveal } from "@/components/Reveal";
 import { APP_URL, CONTACT_EMAIL, CONTACT_HREF } from "@/lib/contact";
 
 const APP_HOST = APP_URL.replace("https://", "");
@@ -112,8 +110,6 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
-const GET_ICONS = [Play, Gift, MessageCircle, Compass];
-const ASK_ICONS = [Clapperboard, Bug, PhoneCall];
 
 /** What testers use from day one, each shown by a real recording of the production app. Team names and files in them are demo data. */
 export const SHOWCASE: { video: string; title: string; body: string; alt: string }[] = [
@@ -160,7 +156,7 @@ export function BetaHero() {
     <section className="beta-hero" aria-labelledby="beta-title">
       <div className="wrap">
         <p className="beta-pill">
-          <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
+          Closed beta · Invites going out now
         </p>
         <h1 id="beta-title">
           Help build <span className="about-wall">Takewon</span>.
@@ -179,17 +175,17 @@ export function BetaHero() {
         </div>
         <ul className="beta-facts" aria-label="The beta at a glance">
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> Free while it’s in beta
+            Free while it’s in beta
           </li>
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> No card, no trial clock
+            No card, no trial clock
           </li>
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> Every application read by hand
+            Every application read by hand
           </li>
         </ul>
         <div className="beta-hero-stage">
-          <FeatureVideo dir="" name="agent-builds" label="Screen recording: someone describes a job to the agent, and it builds the automation from plain editing steps." />
+          <FeatureVideo plain dir="" name="agent-builds" label="Screen recording: someone describes a job to the agent, and it builds the automation from plain editing steps." />
         </div>
         <p className="beta-stage-cap">Describe a job once. The agent builds the automation, and plain editing runs it on every upload.</p>
       </div>
@@ -201,13 +197,13 @@ export function BetaNow() {
   return (
     <section className="beta-sec" id="now" aria-labelledby="now-title">
       <div className="wrap">
-        <Reveal className="sec-head">
+        <div className="sec-head">
           <p className="beta-eyebrow">In the beta now</p>
           <h2 id="now-title">
             What you’ll be testing. <span className="accent-ink">The real app.</span>
           </h2>
           <p>Recorded as it runs. This is what you get the day your invite arrives.</p>
-        </Reveal>
+        </div>
         <div className="beta-rows">
           {SHOWCASE.map((c, i) => (
             <article className="beta-row" key={c.video}>
@@ -218,7 +214,7 @@ export function BetaNow() {
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
               </div>
-              <FeatureVideo name={c.video} label={c.alt} />
+              <FeatureVideo plain name={c.video} label={c.alt} />
             </article>
           ))}
         </div>
@@ -227,21 +223,15 @@ export function BetaNow() {
   );
 }
 
-function Points({ list, icons, label }: { list: { title: string; body: string }[]; icons: typeof GET_ICONS; label: string }) {
+function Points({ list, label }: { list: { title: string; body: string }[]; label: string }) {
   return (
     <ul className="beta-points" aria-label={label}>
-      {list.map((g, i) => {
-        const Icon = icons[i]!;
-        return (
-          <li key={g.title}>
-            <Icon size={22} strokeWidth={2} aria-hidden="true" />
-            <div>
-              <h4>{g.title}</h4>
-              <p>{g.body}</p>
-            </div>
-          </li>
-        );
-      })}
+      {list.map((g) => (
+        <li key={g.title}>
+          <h4>{g.title}</h4>
+          <p>{g.body}</p>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -250,19 +240,19 @@ export function BetaDeal() {
   return (
     <section className="beta-sec" id="deal" aria-labelledby="deal-title">
       <div className="wrap">
-        <Reveal className="sec-head">
+        <div className="sec-head">
           <p className="beta-eyebrow">The deal</p>
           <h2 id="deal-title">What the beta is</h2>
           <p>A small group using Takewon early, for free, in exchange for honest feedback.</p>
-        </Reveal>
+        </div>
         <div className="beta-deal">
           <div>
             <h3 className="beta-sub">What you get</h3>
-            <Points list={GETS} icons={GET_ICONS} label="What you get" />
+            <Points list={GETS} label="What you get" />
           </div>
           <div>
             <h3 className="beta-sub">What I ask</h3>
-            <Points list={ASKS} icons={ASK_ICONS} label="What I ask" />
+            <Points list={ASKS} label="What I ask" />
           </div>
         </div>
       </div>
@@ -274,10 +264,10 @@ export function BetaAfter() {
   return (
     <section className="beta-sec" id="after" aria-labelledby="after-title">
       <div className="wrap">
-        <Reveal className="sec-head">
+        <div className="sec-head">
           <p className="beta-eyebrow">After you apply</p>
           <h2 id="after-title">From application to your first run</h2>
-        </Reveal>
+        </div>
         <ol className="beta-after">
           {AFTER.map((s, i) => (
             <li key={s.title}>
@@ -294,34 +284,26 @@ export function BetaAfter() {
   );
 }
 
-const AIM_ICONS = [Repeat, Scissors, KeyRound];
-
 export function BetaRoadmap() {
   const stages = ROADMAP.slice(0, 3);
   const never = ROADMAP[3];
   return (
     <section className="beta-sec beta-roadmap" id="roadmap" aria-labelledby="roadmap-title">
       <div className="wrap">
-        <Reveal className="sec-head">
+        <div className="sec-head">
           <p className="beta-eyebrow">The goal</p>
           <h2 id="roadmap-title">
             Your content, <span className="accent-ink">social media ready.</span>
           </h2>
           <p>Everything you record turns into clips and captions for every platform, without you doing it by hand. Here’s what that means, what’s done and what’s left.</p>
-        </Reveal>
+        </div>
         <ul className="beta-aims" aria-label="What the goal means">
-          {AIMS.map((a, i) => {
-            const Icon = AIM_ICONS[i];
-            return (
-              <li key={a.title}>
-                <span className="beta-aim-icon" aria-hidden="true">
-                  <Icon size={22} strokeWidth={2} />
-                </span>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </li>
-            );
-          })}
+          {AIMS.map((a) => (
+            <li key={a.title}>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </li>
+          ))}
         </ul>
         <h3 className="beta-sub center">The roadmap</h3>
         <ol className="beta-stages">
@@ -332,14 +314,7 @@ export function BetaRoadmap() {
               <p className="beta-stage-note">{r.note}</p>
               <ul>
                 {r.items.map((it) => (
-                  <li key={it}>
-                    {i === 0 ? (
-                      <Check size={18} strokeWidth={2.5} aria-hidden="true" />
-                    ) : (
-                      <CircleDashed size={18} strokeWidth={2} aria-hidden="true" />
-                    )}
-                    <span>{it}</span>
-                  </li>
+                  <li key={it}>{it}</li>
                 ))}
               </ul>
             </li>
@@ -366,12 +341,12 @@ export function BetaFaq() {
   return (
     <section className="faq" id="beta-faq" aria-labelledby="beta-faq-title">
       <div className="wrap faq-in">
-        <Reveal className="sec-head">
+        <div className="sec-head">
           <h2 id="beta-faq-title">Beta questions</h2>
           <p>
             Anything else, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
           </p>
-        </Reveal>
+        </div>
         <div className="faq-list">
           {BETA_FAQ.map((f, i) => (
             <details key={f.q} open={i === 0}>
@@ -402,7 +377,7 @@ export function BetaApply() {
           <div className="socials">
             <p>Questions first? Send an email.</p>
             <a href={CONTACT_HREF}>
-              <Mail size={18} aria-hidden="true" /> {CONTACT_EMAIL}
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>
