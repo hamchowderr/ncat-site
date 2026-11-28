@@ -25,7 +25,7 @@ export const CHAPTERS: { n: string; when: string; title: string; body: string; s
     n: "03",
     when: "So Stephen",
     title: "Built a free engine",
-    body: "He worked it through with Claude and made the NCA Toolkit: free, open source under GPL-2.0, built on FFmpeg and Whisper. It does the heavy lifting on your own server, with no fee per video.",
+    body: "He worked it through with Claude and made the NCA Toolkit: free, open source under GPL-2.0, built on FFmpeg and Whisper. It does the heavy lifting on your own computer or a server you own, with no fee per video.",
     scene: "engine",
   },
   {

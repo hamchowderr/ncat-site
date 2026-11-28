@@ -70,3 +70,16 @@ describe("earlyAccessEmail", () => {
     expect(earlyAccessEmail(r.value).html).toContain("&lt;b&gt;Bo&lt;/b&gt;");
   });
 });
+
+describe("where buyers would run it", () => {
+  // Chowderr 2026-11-27: your own computer, or a server you own; stored values stay the same for the app.
+  it("offers your own computer or a server you own, with the stored values unchanged", async () => {
+    const { HOSTING } = await import("./early-access");
+    expect(HOSTING.map((o) => [o.value, o.label])).toEqual([
+      ["server", "A server I own"],
+      ["machine", "My own computer, left on so automations run"],
+      ["hosted", "I'd rather you host it"],
+      ["unsure", "Not sure yet"],
+    ]);
+  });
+});

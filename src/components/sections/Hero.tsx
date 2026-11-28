@@ -37,7 +37,7 @@ export function Hero() {
         <h1 id="hero-title">Your content, social media ready.</h1>
         <FillText
           className="hero-sub"
-          text="Pick a [ready-made automation] and switch it on. From then on, every new recording is [filed, transcribed, cut and captioned] by itself, on a [server you own], with [no AI tokens] spent on each video."
+          text="Pick a [ready-made automation] and switch it on. From then on, every new recording is [filed, transcribed, cut and captioned] by itself, on [your own computer or a server you own], with [no AI tokens] spent on each video."
         />
         <div className="hero-cta">
           {TRIAL ? (

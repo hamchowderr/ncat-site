@@ -23,18 +23,16 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
     a: "In setting things up. You describe the job, and the agent builds the automation from plain editing steps, tests it on a real recording and turns it on when you say so. It can change an automation later the same way. The automation itself runs without AI, so there is no AI fee on every video.",
   },
   {
-    q: "Do I have to run my own server?",
+    q: "Where does takewon run?",
     a: (
       <>
-        If you self-host, yes, and{" "}
-        <a href={`${TALKS.summit}#start`}>my Claude Code talk</a> walks you through setting one up with Claude. If you’d rather
-        not run a server, a hosted option is planned. For now, the plan is that it comes with starting credits.
+        On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that
+        computer is on and awake, and the app keeps it from sleeping; a laptop with its lid closed still sleeps. If you want it running with your
+        computer off, it also runs on a cloud server you own, and the AI install instructions cover both.{" "}
+        <a href={`${TALKS.summit}#start`}>My Claude Code talk</a> walks you through setting up a server with Claude. If you’d rather not run it
+        yourself, a hosted option is planned. For now, the plan is that it comes with starting credits.
       </>
     ),
-  },
-  {
-    q: "Where does it run?",
-    a: "Two ways. On a rented server, or on your own machine that stays on around the clock and meets the specs. A Mac Mini is a good example. A laptop that gets closed at night is not, because automations have to be able to run while you sleep.",
   },
   {
     q: "Can I finish a clip in my own editor?",

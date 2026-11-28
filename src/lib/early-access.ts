@@ -54,8 +54,8 @@ export const VOLUMES = opts([
 ] as const);
 
 export const HOSTING = opts([
-  { value: "server", label: "A rented server" },
-  { value: "machine", label: "My own always-on machine, like a Mac Mini" },
+  { value: "server", label: "A server I own" },
+  { value: "machine", label: "My own computer, left on so automations run" },
   { value: "hosted", label: "I'd rather you host it" },
   { value: "unsure", label: "Not sure yet" },
 ] as const);

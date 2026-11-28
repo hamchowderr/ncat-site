@@ -62,7 +62,7 @@ describe("Use cases", () => {
     const panel = screen.getByRole("tabpanel");
     expect(within(panel).getByRole("heading", { level: 3 })).toHaveTextContent("Stop spending your AI limits on the same edit.");
     expect(panel).toHaveTextContent(/no AI used per video/);
-    expect(panel).toHaveTextContent(/server or always-on machine/);
+    expect(panel).toHaveTextContent("with no AI used per video. It runs on your own computer, or on a server you own.");
   });
 
   it("shows what each profile does without takewon", () => {

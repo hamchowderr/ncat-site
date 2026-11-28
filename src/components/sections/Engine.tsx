@@ -52,7 +52,7 @@ export function Engine() {
               FFmpeg underneath. It has cut, resized, captioned and converted video for over 20 years, and it costs nothing to run.
             </p>
             <p>
-              Free, open-source tools put FFmpeg and transcription to work on your own server, but on their own they have no screens:
+              Free, open-source tools put FFmpeg and transcription to work on your own computer or a server you own, but on their own they have no screens:
               no accounts, no schedule, nothing that runs on its own. takewon is the fine-tuned shell we built around them, so the engine runs your
               content by itself. You pay for the shell, never for the processing.
             </p>

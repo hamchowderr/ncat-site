@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 const description =
-  "Pick a ready-made automation and switch it on. Every new recording comes out cut, captioned and sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X, on a server you own, with no fee for each video.";
+  "Pick a ready-made automation and switch it on. Every new recording comes out cut, captioned and sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X, on your own computer or a server you own, with no fee for each video.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

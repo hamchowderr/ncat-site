@@ -114,7 +114,7 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     tab: "Editing With AI",
     icon: RefreshIcon,
     title: "Stop spending your AI limits on the same edit.",
-    body: "Editing with an AI agent on your own computer works while you sit with it. Describe the edit once here instead: the agent sets it up and tests it, then plain editing runs it on every new recording, with no AI used per video. It runs on your server or always-on machine, so your laptop can close.",
+    body: "Editing with an AI agent on your own computer works while you sit with it. Describe the edit once here instead: the agent sets it up and tests it, then plain editing runs it on every new recording, with no AI used per video. It runs on your own computer, or on a server you own.",
     without: "Open the agent, explain the style again, wait, fix, re-run, and use up your plan’s limits or credits doing it, every week.",
     input: "This week’s recordings, and next week’s",
     outputs: [

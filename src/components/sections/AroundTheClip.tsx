@@ -80,7 +80,7 @@ const CLIP_TILES: Tile[] = [
     id: "library",
     title: "Find any moment by what was said",
     icon: <MovingIcon icon={FileDescriptionIcon} size={18} trigger=".tile" inView />,
-    body: "The library holds every upload and everything your automations made. Files are transcribed once on your own server, so you can search the words, jump to the moment, and tag, star and sort what you keep.",
+    body: "The library holds every upload and everything your automations made. Files are transcribed once on your own computer or server, so you can search the words, jump to the moment, and tag, star and sort what you keep.",
     video: "library",
     alt: "Screen recording: the Library is searched for the word history, the result opens the video at the moment it was said, then it gets five stars and two tags.",
   },

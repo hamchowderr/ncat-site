@@ -120,7 +120,7 @@ export default function PrivacyPage() {
         <li>Voice notes: deleted as soon as they are turned into text.</li>
         <li>Security records: only as long as they are needed to keep accounts safe.</li>
       </ul>
-      <p>If you run your own copy of takewon on your own server, your data stays there and this policy covers only what you send us directly.</p>
+      <p>If you run your own copy of takewon on your own computer or a server you own, your data stays there and this policy covers only what you send us directly.</p>
 
       <h2>Your choices</h2>
       <p>
