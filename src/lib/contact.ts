@@ -17,5 +17,8 @@ export const MCP_URL = "https://mcp.takewon.com/mcp";
 /** The dashboard's address. */
 export const APP_URL = "https://app.takewon.com";
 
-/** The date the privacy policy, terms and support pages last changed. */
+/** The date the privacy policy and support pages last changed. */
 export const LEGAL_UPDATED = "2026-11-23";
+
+/** The date the terms last changed. */
+export const TERMS_UPDATED = "2026-11-27";

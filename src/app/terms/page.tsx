@@ -1,4 +1,4 @@
-import { COMPANY, CONTACT_EMAIL, CONTACT_HREF, LEGAL_UPDATED } from "@/lib/contact";
+import { COMPANY, CONTACT_EMAIL, CONTACT_HREF, TERMS_UPDATED } from "@/lib/contact";
 import Link from "next/link";
 import { DocPage, docMetadata } from "@/components/DocPage";
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <DocPage
       title="Terms of Service"
-      updated={LEGAL_UPDATED}
+      updated={TERMS_UPDATED}
       lead={
         <>
           These terms are an agreement between you and {COMPANY} (&ldquo;we&rdquo;) for using takewon: the website, the dashboard, the agent and the
@@ -46,6 +46,14 @@ export default function TermsPage() {
       <p>
         Prices are on the <Link href="/pricing">Pricing</Link> page. Monthly plans renew each month until you cancel; cancelling stops the next renewal and
         keeps access until the end of the paid month. A one-time purchase is paid once. Free trials end on their own and never charge you.
+      </p>
+
+      <h2 id="refunds">Refunds</h2>
+      <p>
+        A takewon purchase gets you takewon itself, the code, and a seat in a live group cohort. You get a full refund, for any reason, if you ask
+        before the first live session of your cohort. After that, you still get a full refund if we cannot get takewon running on your computer or a
+        server you own. To ask, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a> from the address you paid with. The refund goes back to the card
+        you paid with, and your access to the code and the cohort ends.
       </p>
 
       <h2>Open source</h2>
