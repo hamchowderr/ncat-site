@@ -31,7 +31,7 @@ export const AFTER: { title: string; body: string }[] = [
   { title: "I read your application", body: "Every one, myself. I invite a few people at a time so I can help each of them properly." },
   { title: "You get an invite email", body: "It comes from Takewon and has the link to create your account." },
   { title: "You create your account", body: `With the email you were invited on, at ${APP_HOST}. Only invited addresses can sign up during the beta.` },
-  { title: "I check in after 3 days", body: "One email to ask how it’s going and what got in your way." },
+  { title: "A short email on day 3", body: "Takewon sends one automatic email three days in, asking how it’s going and what got in your way." },
 ];
 
 /** The goal behind Takewon, said in three plain parts. These don't change between releases. */

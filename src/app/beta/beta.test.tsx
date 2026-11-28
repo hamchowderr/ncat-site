@@ -38,7 +38,7 @@ describe("the beta page", () => {
       "I read your application",
       "You get an invite email",
       "You create your account",
-      "I check in after 3 days",
+      "A short email on day 3",
     ]);
   });
 
