@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Bug, Check, CircleDashed, Clapperboard, Compass, Gift, KeyRound, Mail, MessageCircle, PhoneCall, Play, Repeat, Scissors } from "lucide-react";
+import { CalendarCheck, CreditCard, Mail, ShieldCheck } from "lucide-react";
+import { Aims, HeroGlow, HeroParallax, HorizontalSteps, Points, RoadStages, ScrollProgress, StickyShowcase } from "@/components/beta/BetaMotion";
 import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { Reveal } from "@/components/Reveal";
@@ -112,8 +113,6 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
-const GET_ICONS = [Play, Gift, MessageCircle, Compass];
-const ASK_ICONS = [Clapperboard, Bug, PhoneCall];
 
 /** What testers use from day one, each shown by a real recording of the production app. Team names and files in them are demo data. */
 export const SHOWCASE: { video: string; title: string; body: string; alt: string }[] = [
@@ -158,6 +157,8 @@ export const SHOWCASE: { video: string; title: string; body: string; alt: string
 export function BetaHero() {
   return (
     <section className="beta-hero" aria-labelledby="beta-title">
+      <ScrollProgress />
+      <HeroGlow />
       <div className="wrap">
         <p className="beta-pill">
           <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
@@ -179,18 +180,18 @@ export function BetaHero() {
         </div>
         <ul className="beta-facts" aria-label="The beta at a glance">
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> Free while it’s in beta
+            <CalendarCheck size={16} strokeWidth={2.4} aria-hidden="true" /> Free while it’s in beta
           </li>
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> No card, no trial clock
+            <CreditCard size={16} strokeWidth={2.4} aria-hidden="true" /> No card, no trial clock
           </li>
           <li>
-            <Check size={16} strokeWidth={3} aria-hidden="true" /> Every application read by hand
+            <ShieldCheck size={16} strokeWidth={2.4} aria-hidden="true" /> Every application read by hand
           </li>
         </ul>
-        <div className="beta-hero-stage">
+        <HeroParallax>
           <FeatureVideo dir="" name="agent-builds" label="Screen recording: someone describes a job to the agent, and it builds the automation from plain editing steps." />
-        </div>
+        </HeroParallax>
         <p className="beta-stage-cap">Describe a job once. The agent builds the automation, and plain editing runs it on every upload.</p>
       </div>
     </section>
@@ -208,41 +209,9 @@ export function BetaNow() {
           </h2>
           <p>Recorded as it runs. This is what you get the day your invite arrives.</p>
         </Reveal>
-        <div className="beta-rows">
-          {SHOWCASE.map((c, i) => (
-            <article className="beta-row" key={c.video}>
-              <div className="beta-row-text">
-                <span className="beta-row-n" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-              </div>
-              <FeatureVideo name={c.video} label={c.alt} />
-            </article>
-          ))}
-        </div>
+        <StickyShowcase items={SHOWCASE} />
       </div>
     </section>
-  );
-}
-
-function Points({ list, icons, label }: { list: { title: string; body: string }[]; icons: typeof GET_ICONS; label: string }) {
-  return (
-    <ul className="beta-points" aria-label={label}>
-      {list.map((g, i) => {
-        const Icon = icons[i]!;
-        return (
-          <li key={g.title}>
-            <Icon size={22} strokeWidth={2} aria-hidden="true" />
-            <div>
-              <h4>{g.title}</h4>
-              <p>{g.body}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -258,11 +227,11 @@ export function BetaDeal() {
         <div className="beta-deal">
           <div>
             <h3 className="beta-sub">What you get</h3>
-            <Points list={GETS} icons={GET_ICONS} label="What you get" />
+            <Points list={GETS} kind="gets" label="What you get" />
           </div>
           <div>
             <h3 className="beta-sub">What I ask</h3>
-            <Points list={ASKS} icons={ASK_ICONS} label="What I ask" />
+            <Points list={ASKS} kind="asks" label="What I ask" />
           </div>
         </div>
       </div>
@@ -274,27 +243,16 @@ export function BetaAfter() {
   return (
     <section className="beta-sec" id="after" aria-labelledby="after-title">
       <div className="wrap">
-        <Reveal className="sec-head">
-          <p className="beta-eyebrow">After you apply</p>
-          <h2 id="after-title">From application to your first run</h2>
-        </Reveal>
-        <ol className="beta-after">
-          {AFTER.map((s, i) => (
-            <li key={s.title}>
-              <span className="beta-n" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
+        <HorizontalSteps steps={AFTER}>
+          <Reveal className="sec-head">
+            <p className="beta-eyebrow">After you apply</p>
+            <h2 id="after-title">From application to your first run</h2>
+          </Reveal>
+        </HorizontalSteps>
       </div>
     </section>
   );
 }
-
-const AIM_ICONS = [Repeat, Scissors, KeyRound];
 
 export function BetaRoadmap() {
   const stages = ROADMAP.slice(0, 3);
@@ -309,42 +267,9 @@ export function BetaRoadmap() {
           </h2>
           <p>Everything you record turns into clips and captions for every platform, without you doing it by hand. Here’s what that means, what’s done and what’s left.</p>
         </Reveal>
-        <ul className="beta-aims" aria-label="What the goal means">
-          {AIMS.map((a, i) => {
-            const Icon = AIM_ICONS[i];
-            return (
-              <li key={a.title}>
-                <span className="beta-aim-icon" aria-hidden="true">
-                  <Icon size={22} strokeWidth={2} />
-                </span>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </li>
-            );
-          })}
-        </ul>
+        <Aims aims={AIMS} />
         <h3 className="beta-sub center">The roadmap</h3>
-        <ol className="beta-stages">
-          {stages.map((r, i) => (
-            <li key={r.stage} className={`beta-stage stage-${i}`}>
-              <span className="beta-stage-bar" aria-hidden="true" />
-              <h4>{r.stage}</h4>
-              <p className="beta-stage-note">{r.note}</p>
-              <ul>
-                {r.items.map((it) => (
-                  <li key={it}>
-                    {i === 0 ? (
-                      <Check size={18} strokeWidth={2.5} aria-hidden="true" />
-                    ) : (
-                      <CircleDashed size={18} strokeWidth={2} aria-hidden="true" />
-                    )}
-                    <span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <RoadStages stages={stages} />
         <p className="beta-never">
           <strong>{never.stage}:</strong>{" "}
           {never.items.map((it) => (

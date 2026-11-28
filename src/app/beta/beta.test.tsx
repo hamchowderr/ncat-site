@@ -73,7 +73,12 @@ describe("the beta page", () => {
     expect(text).not.toMatch(/Otaku Solutions|chowderr\.dev/i);
   });
 
-  it("has no sparkle icon", () => {
+  it("uses icons and scroll effects, but never the sparkle icon", () => {
+    const { container } = render(<BetaPage />);
+    expect(container.querySelectorAll(".beta-icon svg").length).toBeGreaterThanOrEqual(16);
+    expect(container.querySelector(".beta-progress")).not.toBeNull();
+    expect(container.querySelector(".beta-sticky-list")).not.toBeNull();
+    expect(container.querySelector(".beta-hscroll")).not.toBeNull();
     expect(readFileSync("src/components/sections/Beta.tsx", "utf8")).not.toMatch(/Sparkle/);
   });
 });

@@ -46,8 +46,36 @@ test("every link on the beta page points at a real page or section", async ({ pa
   }
 });
 
-test("the beta page cards sit side by side on wide screens and stack on phones", async ({ page, isMobile }) => {
+test("the steps after applying slide sideways as you scroll on wide screens, and swipe with snap on phones", async ({ page, isMobile }) => {
   await page.goto("/beta");
-  const cols = await page.locator(".beta-after").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
-  expect(cols).toBe(isMobile ? 1 : 4);
+  const track = page.locator("#after .beta-after");
+  if (isMobile) {
+    const snap = await track.evaluate((el) => getComputedStyle(el).scrollSnapType);
+    expect(snap).toContain("x");
+    expect(await track.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    return;
+  }
+  await expect(page.locator("#after .beta-hscroll.rich")).toHaveCount(1);
+  const xAt = () => track.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  await page.locator("#after").scrollIntoViewIfNeeded();
+  const start = await page.locator("#after .beta-hscroll").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  await page.evaluate((y) => window.scrollTo(0, y), start);
+  await page.waitForTimeout(400);
+  const before = await xAt();
+  await page.evaluate((y) => window.scrollTo(0, y + window.innerHeight), start);
+  await page.waitForTimeout(600);
+  expect(await xAt()).toBeLessThan(before - 100);
+});
+
+test("the beta page has its scroll effects: progress bar, sticky steps beside the recordings, icons", async ({ page, isMobile }) => {
+  await page.goto("/beta");
+  await expect(page.locator(".beta-progress")).toHaveCount(1);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+  await expect
+    .poll(() => page.locator(".beta-progress").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a))
+    .toBeGreaterThan(0.15);
+  expect(await page.locator("#deal .beta-icon svg").count()).toBe(7);
+  if (!isMobile) {
+    expect(await page.locator(".beta-sticky-list").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
+  }
 });
