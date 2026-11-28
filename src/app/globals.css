@@ -1352,7 +1352,9 @@ html {
 }
 .ea-progress {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* one column per step, however many STEPS has, so no empty slot is left at the end */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 8px;
   margin-bottom: 28px;
 }
@@ -4610,13 +4612,15 @@ html:has(.ea-dialog[open]) {
   box-shadow: 0 0 0 1px var(--accent-soft-2, rgb(91 61 245 / 0.18));
 }
 
-/* The four steps of the form, shown as they are: a few real answers each, tappable to start with one picked */
+/* The steps of the form, shown as they are: a few real answers each, tappable to start with one picked.
+   One column per step, however many STEPS has, so no empty slot is left at the end. */
 .early-steps {
   list-style: none;
   margin: 34px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 14px;
   width: 100%;
   max-width: 1040px;
@@ -4754,7 +4758,12 @@ html:has(.ea-dialog[open]) {
 }
 @media (max-width: 960px) {
   .early-steps {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* an odd last step takes the whole row instead of leaving a blank beside it */
+  .early-step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 640px) {

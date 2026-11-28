@@ -849,3 +849,34 @@ for (const path of ["/", "/pricing", "/support", "/privacy", "/docs/ai-apps"]) {
     expect(text).not.toMatch(/toolkit/i);
   });
 }
+
+// Chowderr 2026-11-27, "it seems like a step 4 is missing": the form has three steps, and the
+// progress bar and the closing steps had a blank fourth slot. Both now end at the last step.
+test("the form's progress bar and the closing steps end at the last step, with no empty slot", async ({ page }) => {
+  await page.goto("/pricing");
+  const steps = page.locator(".early-steps");
+  await steps.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const rows = await steps.evaluate((g) => {
+    const gw = g.getBoundingClientRect().width;
+    const byRow = new Map<number, number>();
+    for (const li of Array.from(g.children)) {
+      const r = li.getBoundingClientRect();
+      const key = Math.round(r.top);
+      byRow.set(key, (byRow.get(key) ?? 0) + r.width);
+    }
+    return [...byRow.values()].map((w) => gw - w);
+  });
+  expect(rows.length).toBeGreaterThan(0);
+  // each row's cards plus the gaps between them reach across the whole grid
+  for (const gap of rows) expect(gap).toBeLessThan(40);
+
+  await page.locator(".early-cta").getByRole("link", { name: "Join the beta" }).click();
+  const bar = page.locator("dialog[open] .ea-progress");
+  await expect(bar.locator("li")).toHaveCount(3);
+  const { right, end } = await bar.evaluate((b) => ({
+    right: b.getBoundingClientRect().right,
+    end: (b.lastElementChild as HTMLElement).getBoundingClientRect().right,
+  }));
+  // the last segment ends where the bar ends
+  expect(Math.abs(right - end)).toBeLessThanOrEqual(1);
+});

@@ -54,7 +54,7 @@ function useFillIn() {
   return { ref, done };
 }
 
-/** The close of the page: one clear ask, the four steps of the form shown as they are, with email as the quieter second route. */
+/** The close of the page: one clear ask, the steps of the form shown as they are, with email as the quieter second route. */
 export function EarlyAccess() {
   const { ref, done } = useFillIn();
   return (
