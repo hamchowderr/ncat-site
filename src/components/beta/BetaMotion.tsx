@@ -25,6 +25,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FeatureVideo } from "@/components/FeatureVideo";
+import { MovingIcon } from "@/components/MovingIcon";
+import FacebookIcon from "@/components/itshover/facebook-icon";
+import InstagramIcon from "@/components/itshover/instagram-icon";
+import LinkedinIcon from "@/components/itshover/linkedin-icon";
+import TiktokIcon from "@/components/itshover/tiktok-icon";
+import TwitterXIcon from "@/components/itshover/twitter-x-icon";
+import YoutubeIcon from "@/components/itshover/youtube-icon";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /* ---------- small hooks ---------- */
@@ -243,7 +250,9 @@ export function HorizontalSteps({ steps, children }: { steps: { title: string; b
     if (!rich) return;
     const measure = () => {
       const t = track.current;
-      if (t) setDist(Math.max(0, t.scrollWidth - window.innerWidth + 2 * Math.max(16, (window.innerWidth - 1200) / 2 + 24)));
+      const pin = t?.parentElement;
+      // slide until the last step's right edge meets the right edge of the page column
+      if (t && pin) setDist(Math.max(0, t.scrollWidth - pin.clientWidth));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -281,24 +290,26 @@ export function HorizontalSteps({ steps, children }: { steps: { title: string; b
 
 /* ---------- roadmap: bars fill as you scroll to them, ticks pop in ---------- */
 
-export function RoadStages({ stages }: { stages: { stage: string; note: string; items: string[] }[] }) {
-  const ref = useRef<HTMLOListElement>(null);
+/** A roadmap bar that fills to `to` as it scrolls up into view. */
+function StageBar({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "start 30%"] });
-  const f0 = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const f1 = useTransform(scrollYProgress, [0, 1], [0, 0.35]);
-  const fills = [1, 0.35, 0];
-  const live = [f0, f1, 0];
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "start 55%"] });
+  const scaleX = useTransform(scrollYProgress, [0, 1], [0, to]);
   return (
-    <ol className="beta-stages" ref={ref}>
+    <span className="beta-stage-bar" aria-hidden="true" ref={ref}>
+      <motion.span className="beta-stage-fill" style={{ scaleX: reduce ? to : scaleX }} />
+    </span>
+  );
+}
+
+export function RoadStages({ stages }: { stages: { stage: string; note: string; items: string[] }[] }) {
+  const fills = [1, 0.35, 0];
+  return (
+    <ol className="beta-stages">
       {stages.map((r, i) => (
         <li key={r.stage} className={`beta-stage stage-${i}`}>
-          <span className="beta-stage-bar" aria-hidden="true">
-            <motion.span
-              className="beta-stage-fill"
-              style={{ scaleX: reduce ? fills[i] : live[i] }}
-            />
-          </span>
+          <StageBar to={fills[i] ?? 0} />
           <h4>{r.stage}</h4>
           <p className="beta-stage-note">{r.note}</p>
           <Stagger>
@@ -321,3 +332,74 @@ export function RoadStages({ stages }: { stages: { stage: string; note: string; 
   );
 }
 
+/* ---------- the platforms Takewon makes clips for: floating logos and a moving strip ---------- */
+
+export const BETA_PLATFORMS = [
+  { name: "TikTok", label: "TikTok", icon: TiktokIcon, color: "#111111" },
+  { name: "YouTube", label: "YouTube Shorts", icon: YoutubeIcon, color: "#FF0033" },
+  { name: "Instagram", label: "Instagram Reels", icon: InstagramIcon, color: "#E1306C" },
+  { name: "LinkedIn", label: "LinkedIn", icon: LinkedinIcon, color: "#0A66C2" },
+  { name: "X", label: "X", icon: TwitterXIcon, color: "#111111" },
+  { name: "Facebook", label: "Facebook", icon: FacebookIcon, color: "#1877F2" },
+] as const;
+
+const FLOAT = [
+  { p: 0, side: "left", x: 4, y: 40, size: 64, speed: 140, tilt: -12 },
+  { p: 2, side: "left", x: 9, y: 250, size: 76, speed: 220, tilt: 10 },
+  { p: 4, side: "left", x: 2, y: 450, size: 52, speed: 90, tilt: -6 },
+  { p: 1, side: "right", x: 5, y: 60, size: 76, speed: 200, tilt: 12 },
+  { p: 3, side: "right", x: 2, y: 280, size: 60, speed: 120, tilt: -10 },
+  { p: 5, side: "right", x: 8, y: 470, size: 56, speed: 170, tilt: 8 },
+] as const;
+
+function FloatLogo({ f }: { f: (typeof FLOAT)[number] }) {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 900], [0, -f.speed]);
+  const P = BETA_PLATFORMS[f.p];
+  return (
+    <motion.span
+      className="beta-float"
+      data-platform={P.name}
+      style={{ [f.side]: `${f.x}%`, top: f.y, color: P.color, rotate: f.tilt, y: reduce ? 0 : y }}
+      initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.3 + f.p * 0.08 }}
+    >
+      <span className="beta-float-bob" style={{ animationDelay: `${-f.p * 0.7}s` }}>
+        <MovingIcon icon={P.icon} size={f.size} strokeWidth={1.7} trigger=".beta-float" />
+      </span>
+    </motion.span>
+  );
+}
+
+/** Platform logos floating in the hero's side margins, moving at different speeds as you scroll. Wide screens only. */
+export function FloatingLogos() {
+  return (
+    <div className="beta-floats" aria-hidden="true">
+      {FLOAT.map((f) => (
+        <FloatLogo key={`${f.side}-${f.p}`} f={f} />
+      ))}
+    </div>
+  );
+}
+
+/** A strip of the platforms that slides by on its own; hover a logo to play it. Stands still with reduced motion. */
+export function PlatformStrip() {
+  const row = [...BETA_PLATFORMS, ...BETA_PLATFORMS];
+  return (
+    <div className="beta-strip" aria-label="Clips made for TikTok, YouTube Shorts, Instagram Reels, LinkedIn, X and Facebook" role="img">
+      <p className="beta-strip-label" aria-hidden="true">
+        Clips made for
+      </p>
+      <div className="beta-strip-track" aria-hidden="true">
+        {row.map((P, i) => (
+          <span className="beta-chip" key={`${P.name}-${i}`} style={{ color: P.color }}>
+            <MovingIcon icon={P.icon} size={26} strokeWidth={1.9} trigger=".beta-chip" />
+            <span className="beta-chip-name">{P.label}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}

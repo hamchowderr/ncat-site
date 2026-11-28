@@ -73,6 +73,14 @@ describe("the beta page", () => {
     expect(text).not.toMatch(/Otaku Solutions|chowderr\.dev/i);
   });
 
+  it("shows the real platform logos it makes clips for, floating in the hero and in a moving strip", () => {
+    const { container } = render(<BetaPage />);
+    const strip = screen.getByRole("img", { name: /Clips made for TikTok, YouTube Shorts, Instagram Reels, LinkedIn, X and Facebook/ });
+    expect(strip.querySelectorAll(".beta-chip svg").length).toBe(12);
+    const floats = [...container.querySelectorAll<HTMLElement>(".beta-float")].map((f) => f.dataset.platform);
+    expect(new Set(floats)).toEqual(new Set(["TikTok", "YouTube", "Instagram", "LinkedIn", "X", "Facebook"]));
+  });
+
   it("uses icons and scroll effects, but never the sparkle icon", () => {
     const { container } = render(<BetaPage />);
     expect(container.querySelectorAll(".beta-icon svg").length).toBeGreaterThanOrEqual(16);

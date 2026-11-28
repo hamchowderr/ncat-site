@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarCheck, CreditCard, Mail, ShieldCheck } from "lucide-react";
-import { Aims, HeroGlow, HeroParallax, HorizontalSteps, Points, RoadStages, ScrollProgress, StickyShowcase } from "@/components/beta/BetaMotion";
+import { Aims, FloatingLogos, HeroGlow, PlatformStrip, HeroParallax, HorizontalSteps, Points, RoadStages, ScrollProgress, StickyShowcase } from "@/components/beta/BetaMotion";
 import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { Reveal } from "@/components/Reveal";
@@ -159,6 +159,7 @@ export function BetaHero() {
     <section className="beta-hero" aria-labelledby="beta-title">
       <ScrollProgress />
       <HeroGlow />
+      <FloatingLogos />
       <div className="wrap">
         <p className="beta-pill">
           <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
@@ -189,6 +190,7 @@ export function BetaHero() {
             <ShieldCheck size={16} strokeWidth={2.4} aria-hidden="true" /> Every application read by hand
           </li>
         </ul>
+        <PlatformStrip />
         <HeroParallax>
           <FeatureVideo dir="" name="agent-builds" label="Screen recording: someone describes a job to the agent, and it builds the automation from plain editing steps." />
         </HeroParallax>

@@ -5683,7 +5683,104 @@ html:has(.ea-dialog[open]) {
   margin-top: 18px;
   border-radius: 16px;
 }
-@media (max-width: 760px) {
+.beta-floats {
+  display: none;
+}
+@media (min-width: 1360px) {
+  .beta-floats {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+.beta-float {
+  position: absolute;
+  pointer-events: auto;
+  cursor: default;
+  filter: drop-shadow(0 10px 18px rgb(11 11 18 / 0.12));
+}
+.beta-float-bob {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beta-float-bob {
+    animation: beta-bob 6s ease-in-out infinite;
+  }
+}
+@keyframes beta-bob {
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+.beta-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+.beta-strip {
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  max-width: 980px;
+}
+.beta-strip-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+.beta-strip {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.beta-strip-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beta-strip-track {
+    animation: beta-marquee 28s linear infinite;
+  }
+  .beta-strip:hover .beta-strip-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes beta-marquee {
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beta-strip {
+    mask-image: none;
+  }
+  .beta-strip-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+  .beta-chip:nth-child(n + 7) {
+    display: none;
+  }
+}
+.beta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.beta-chip-name {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
   .beta-sticky {
     grid-template-columns: 1fr;
   }
@@ -5699,10 +5796,15 @@ html:has(.ea-dialog[open]) {
     display: block;
     margin-bottom: 16px;
   }
+  .beta-shot-text h3 {
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+  }
   .beta-shot-text p {
     margin-top: 6px;
     color: var(--soft);
   }
+}
+@media (max-width: 760px) {
   .beta-hscroll .beta-after {
     display: flex;
     gap: 16px;
