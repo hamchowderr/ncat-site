@@ -842,9 +842,10 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 });
 
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
-// and the licence note in the terms.
+// and the licence note in the terms. Chowderr 2026-11-28: /pricing names it too (the free NCA Toolkit,
+// in the free options, the roadmap and the beta answer).
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/pricing", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));

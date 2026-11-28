@@ -1,0 +1,138 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+// the whole page renders many motion pieces; give each test room on a busy machine
+vi.setConfig({ testTimeout: 30_000 });
+import { COMPARE, FOUNDING_PRICE, HOSTED, HOSTED_PLAN, PRICING_FAQ, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
+import { LAB, PricingLab, PricingSections } from "./Lab";
+
+/** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
+const LIVE = [
+  "Pay once. Own your version.",
+  "After every talk I heard the same thing: creators don’t want to rent one more tool.",
+  "you never pay for processing, only for the fine-tuned shell that runs it",
+  "Self-hosted",
+  "Beta",
+  "One-time purchase",
+  "takewon and the cohort come together as one purchase.",
+  "Join the beta",
+  ...SELF,
+  "Hosted",
+  "Credits",
+  "Details coming",
+  "Don’t want to run it yourself? We run it for you.",
+  "Tell me you’re interested",
+  ...HOSTED,
+  "social-clips",
+  "Free",
+  "A smaller version of the idea that you clone and run yourself. A good first step if you are not ready for takewon.",
+  "Video editing skills",
+  "Price to be announced",
+  "A plugin for Claude Code and other agents: cut silences, add captions, reframe to vertical and join clips, right on your computer.",
+  "Compared with a typical clipping app",
+  "Typical clipping app",
+  ...COMPARE.flat(),
+  "takewon is in beta, and I’m inviting testers a few at a time.",
+];
+
+const norm = (s: string) => s.replace(/\s+/g, " ");
+
+describe("pricing page", () => {
+  it("keeps every piece of information the live page has", () => {
+    const { container } = render(<PricingSections />);
+    const text = norm(container.textContent ?? "");
+    for (const line of LIVE) expect(text, line).toContain(norm(line));
+    // the beta form and the email route are still there
+    expect(container.querySelector("#early")).not.toBeNull();
+    expect(screen.getAllByRole("link", { name: "Join the beta" }).length).toBeGreaterThan(0);
+  });
+
+  it("shows the list price and the founding placeholder, never struck through", () => {
+    const { container } = render(<PricingSections />);
+    expect(container.textContent).toContain(FOUNDING_PRICE);
+    expect(container.textContent).toContain("$1,500");
+    expect(container.textContent).toContain("Mon Nov 30, 11:59 PM PT");
+    expect(container.querySelector("s, del, strike")).toBeNull();
+    for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
+  });
+
+  it("says the engine is free and that we help anyone set it up, beta testers included", () => {
+    const { container } = render(<PricingSections />);
+    const text = container.textContent ?? "";
+    expect(RUNGS[0]!.name).toBe("The editing engine");
+    expect(text).toMatch(/we help you set it up by email, beta testers included/);
+    expect(text).toMatch(/the free NCA Toolkit/);
+  });
+
+  it("answers where beta testers run it in the owner's words, with no bare No", () => {
+    const f = PRICING_FAQ.find((x) => x.q === "Where do beta testers run it?")!;
+    expect(f.a).toBe(
+      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code.",
+    );
+    expect(f.a).not.toMatch(/^No\b|\bTakewon\b/);
+  });
+
+  it("never ties the purchase to where it runs, and never calls hosted missing or later", () => {
+    const bad = /comes with the one-time purchase|no hosted|hosted (version |plan )?(is )?(planned|coming|later|next|not (built|ready) yet)|hosted[^.?!]*\b(planned|not yet)\b/i;
+    const { container, unmount } = render(<PricingSections />);
+    expect(container.textContent).not.toMatch(bad);
+    unmount();
+    for (const part of LAB)
+      for (const v of part.variants) {
+        const r = render(<v.C />);
+        expect(r.container.textContent, `${part.id} ${v.name}`).not.toMatch(bad);
+        r.unmount();
+      }
+    expect(JSON.stringify({ PRICING_FAQ, RUNGS })).not.toMatch(bad);
+  });
+
+  it("answers the buying questions", () => {
+    const { container } = render(<PricingSections />);
+    for (const f of PRICING_FAQ) expect(norm(container.textContent ?? "")).toContain(norm(f.q));
+  });
+});
+
+describe("every variant on /pricing/lab", () => {
+  for (const part of LAB)
+    for (const [i, v] of part.variants.entries())
+      it(`${part.title} ${i + 1} (${v.name}) renders, writes takewon lowercase and uses the server wording`, () => {
+        const { container } = render(<v.C />);
+        const text = container.textContent ?? "";
+        expect(text.length).toBeGreaterThan(20);
+        expect(text).not.toMatch(/\bTakewon\b/);
+        expect(text).not.toMatch(/no server (required|needed)|rented server|server you host|always-on/i);
+        for (const el of Array.from(container.querySelectorAll("[aria-label], [alt], [title]")))
+          for (const a of ["aria-label", "alt", "title"]) expect(el.getAttribute(a) ?? "").not.toMatch(/\bTakewon\b/);
+      });
+
+  it("the plans variants each carry both plans, every tick and both free options", () => {
+    for (const v of LAB.find((p) => p.id === "plans")!.variants) {
+      const { container, unmount } = render(<v.C />);
+      // the tabs variant shows one plan at a time; its other panels are checked through their tabs
+      if (v.name === "Tabs") {
+        expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Self-hosted", "Hosted", "Free options"]);
+        for (const s of SELF) expect(container.textContent).toContain(s);
+      } else {
+        for (const s of [...SELF, ...HOSTED, SELF_PLAN.desc, HOSTED_PLAN.desc, ...RUNGS.map((r) => r.text)]) expect(container.textContent, `${v.name}: ${s}`).toContain(s);
+      }
+      unmount();
+    }
+  });
+
+  it("the comparison variants each carry all eleven rows", () => {
+    for (const v of LAB.find((p) => p.id === "compare")!.variants) {
+      const { container, unmount } = render(<v.C />);
+      for (const [k, them, us] of COMPARE) for (const s of [k, them, us]) expect(container.textContent, `${v.name}: ${s}`).toContain(s);
+      unmount();
+    }
+  });
+
+  it("the lab page has a switcher for every section, the recommended one marked", () => {
+    render(<PricingLab />);
+    for (const p of LAB) {
+      const bar = screen.getByRole("group", { name: `${p.title} variants` });
+      expect(within(bar).getAllByRole("button")).toHaveLength(p.variants.length);
+      expect(within(bar).getAllByRole("button")[p.pick]).toHaveAttribute("aria-pressed", "true");
+    }
+  });
+});

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Engine, WAYS } from "./Engine";
 import { FAQ, Faq } from "./Faq";
 import { NoFees } from "./NoFees";
-import { PricingHero } from "./PricingHero";
+import { HeroStage } from "@/components/pricing/Hero";
 import { CASES, UseCases } from "./UseCases";
 
 const text = (n: React.ReactNode) => (typeof n === "string" ? n : "");
@@ -43,7 +43,7 @@ describe("Engine and shell", () => {
       <>
         <Engine />
         <NoFees />
-        <PricingHero />
+        <HeroStage />
         <Faq />
       </>,
     );
@@ -91,15 +91,17 @@ describe("FAQ and pricing", () => {
     expect(agent).toMatch(/many MCP clients/);
   });
 
-  it("puts the free engine on the fees and pricing copy without inventing a price", () => {
+  it("puts the free engine on the fees and pricing copy, with only the owner's prices", () => {
     const { container } = render(
       <>
         <NoFees />
-        <PricingHero />
+        <HeroStage />
       </>,
     );
     expect(container).toHaveTextContent(/You pay once for the shell around it, never for the processing/);
     expect(container).toHaveTextContent(/never pay for processing, only for the fine-tuned shell/);
-    expect(container.textContent).not.toMatch(/\$\d/);
+    // Chowderr 2026-11-28: $1,500 paid once, the founding price a placeholder until it is set
+    expect((container.textContent!.match(/\$\d[\d,]*\d/g) ?? []).every((p) => p === "$1,500")).toBe(true);
+    expect(container).toHaveTextContent("[FOUNDING_PRICE]");
   });
 });
