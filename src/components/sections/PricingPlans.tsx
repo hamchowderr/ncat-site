@@ -54,11 +54,11 @@ export function PricingPlans() {
           </article>
           <article className="plan">
             <h2>
-              Hosted <span className="plan-status">Planned</span>
+              Hosted <span className="plan-status">Beta</span>
             </h2>
             <p className="plan-price">Credits</p>
             <p className="plan-tba">Details coming</p>
-            <p className="plan-desc">Don’t want to manage a server? We run it for you.</p>
+            <p className="plan-desc">Don’t want to manage a server? We run it for you. It’s what beta testers use today.</p>
             {TRIAL ? (
               <a className="btn ghost" href={TRIAL}>
                 {TRIAL_LABEL}
