@@ -148,7 +148,7 @@ export function TryIt({ enabled = true, emails = false }: { enabled?: boolean; e
   const failed = (run && view?.stage === "failed") || lost;
 
   return (
-    <section className="try" id="try-it" aria-labelledby="try-title">
+    <section data-clip="Try it" className="try" id="try-it" aria-labelledby="try-title">
       <div className="wrap">
         <div className="sec-head">
           <h2 id="try-title">Drop in your first video, get into the beta sooner</h2>

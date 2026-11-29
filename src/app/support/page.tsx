@@ -19,7 +19,7 @@ export default function SupportPage() {
         </>
       }
     >
-      <h2>What to include</h2>
+      <h2 data-clip="Include">What to include</h2>
       <ul>
         <li>The email address on your Takewon account and your team&apos;s name.</li>
         <li>What you did, what you expected, and what happened instead.</li>
@@ -28,7 +28,7 @@ export default function SupportPage() {
       </ul>
       <p>Never send your password or a key. We will never ask for them.</p>
 
-      <h2>Look here first</h2>
+      <h2 data-clip="First">Look here first</h2>
       <ul>
         <li>
           <strong>A run failed:</strong> open it in the dashboard at <a href={APP_URL}>{APP_URL.replace("https://", "")}</a>. The step that stopped says why.
@@ -41,13 +41,13 @@ export default function SupportPage() {
         </li>
       </ul>
 
-      <h2>Privacy and your data</h2>
+      <h2 data-clip="Privacy">Privacy and your data</h2>
       <p>
         To get a copy of your data or delete your account, email us from the address on the account. The <Link href="/privacy">Privacy Policy</Link>{" "}
         explains what we keep and for how long.
       </p>
 
-      <h2>Security</h2>
+      <h2 data-clip="Security">Security</h2>
       <p>
         Found a security problem? Email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a> with &ldquo;Security&rdquo; in the subject. We reply quickly and
         credit you if you want.

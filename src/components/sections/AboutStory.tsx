@@ -46,7 +46,7 @@ export const CHAPTERS: { n: string; when: string; title: string; body: string; s
 
 export function AboutHero() {
   return (
-    <section className="about-hero" aria-labelledby="about-title">
+    <section data-clip="Intro" className="about-hero" aria-labelledby="about-title">
       <div className="wrap">
         <p className="about-kicker">Why this exists</p>
         <h1 id="about-title">
@@ -63,7 +63,7 @@ export function AboutHero() {
 
 export function AboutStory() {
   return (
-    <section className="story" aria-labelledby="story-title">
+    <section data-clip="Story" className="story" aria-labelledby="story-title">
       <div className="wrap">
         <h2 id="story-title" className="sr">
           The story
@@ -172,7 +172,7 @@ function ChapterScene({ name }: { name: (typeof CHAPTERS)[number]["scene"] }) {
 
 export function AboutQuote() {
   return (
-    <section className="about-quote" aria-label="What creators told me">
+    <section data-clip="Quote" className="about-quote" aria-label="What creators told me">
       <div className="wrap">
         <FillText className="about-fill" text="After every talk I heard the same thing: creators don’t want to [rent one more tool]. So you pay once and [own your version]." />
       </div>
@@ -182,7 +182,7 @@ export function AboutQuote() {
 
 export function AboutWho() {
   return (
-    <section className="who" aria-labelledby="who-title">
+    <section data-clip="Maker" className="who" aria-labelledby="who-title">
       <div className="wrap who-in">
         <Reveal className="who-text">
           <p className="about-kicker">Who’s behind it</p>

@@ -59,7 +59,7 @@ function useFillIn() {
 export function EarlyAccess() {
   const { ref, done } = useFillIn();
   return (
-    <section className="early" id="early" aria-labelledby="early-title">
+    <section data-clip="Beta" className="early" id="early" aria-labelledby="early-title">
       <div className="wrap">
         <div className="early-in">
           <h2 id="early-title">Join the beta</h2>
