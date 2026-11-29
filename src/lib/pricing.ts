@@ -49,7 +49,7 @@ export const HOSTED_PLAN = {
   status: "Beta",
   price: "Credits",
   tba: "Details coming",
-  desc: "Don’t want to run it yourself? We run it for you.",
+  desc: "Don’t want to run it yourself? We run it for you. It’s what beta testers use today.",
   cta: "Tell me you’re interested",
 } as const;
 

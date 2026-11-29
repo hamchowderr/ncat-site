@@ -18,7 +18,7 @@ function Ctas() {
 /** 1 · Price stage: the headline blurs in word by word over a grey stage holding the price and the time left. */
 export function HeroStage() {
   return (
-    <section className="pr-hero" aria-labelledby="pricing-title">
+    <section data-clip="Pricing" className="pr-hero" aria-labelledby="pricing-title">
       <div className="wrap pr-hero-in">
         <TextEffect as="h1" id="pricing-title" className="pr-h1" text={HERO_TITLE} step={0.09} />
         <BlurFade delay={0.35}>
@@ -39,7 +39,7 @@ export function HeroStage() {
 /** 2 · Copy and the real run: words and price on the left, a real recording of a run on its mat on the right. */
 export function HeroSplit() {
   return (
-    <section className="pr-hero is-split" aria-labelledby="pricing-title">
+    <section data-clip="Pricing" className="pr-hero is-split" aria-labelledby="pricing-title">
       <div className="wrap pr-hero-grid">
         <div className="pr-hero-copy">
           <TextEffect as="h1" id="pricing-title" className="pr-h1" text={HERO_TITLE} step={0.09} />
@@ -68,7 +68,7 @@ const FACTS = ["paid once", "no meter", "any team size", "your own code"] as con
 export function HeroNumber() {
   const open = useFoundingOpen();
   return (
-    <section className="pr-hero is-number" aria-labelledby="pricing-title">
+    <section data-clip="Pricing" className="pr-hero is-number" aria-labelledby="pricing-title">
       <div className="wrap pr-hero-in">
         <TextEffect as="h1" id="pricing-title" className="pr-h1" text={HERO_TITLE} step={0.09} />
         <BlurFade delay={0.3}>

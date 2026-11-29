@@ -24,6 +24,7 @@ const LITERAL_NAMES = [
   "drag Takewon from Applications", // the desktop app's installed name (its productName)
   "uninstall Takewon.", // the same name in Windows Installed apps
   "Takewon Site Prototype.html", // design prototype file name
+  "Takewon License", // the licence's own name, as its LICENSE file gives it
 ];
 
 const SKIP = new Set([
