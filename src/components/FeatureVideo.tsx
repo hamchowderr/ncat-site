@@ -7,14 +7,15 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /** Screens this narrow show the "Watch full screen" button under each recording. */
 export const PHONE = "(max-width: 640px)";
 
-type Props = { name: string; label: string; small?: boolean };
+/** `dir` is the folder under /media the recording sits in (features by default). */
+type Props = { name: string; label: string; small?: boolean; dir?: string };
 
 /**
  * A silent screen recording of the dashboard that plays while it is on screen and pauses
  * when it scrolls away. With reduced motion it stays on its first frame and shows controls,
  * so the visitor can still play it.
  */
-export function FeatureVideo({ name, label, small }: Props) {
+export function FeatureVideo({ name, label, small, dir = "features" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
 
@@ -53,8 +54,8 @@ export function FeatureVideo({ name, label, small }: Props) {
           if (window.matchMedia?.(PHONE).matches) full();
         }}
         ref={ref}
-        src={`/media/features/${name}.mp4`}
-        poster={`/media/features/${name}.jpg`}
+        src={`/media/${dir ? `${dir}/` : ""}${name}.mp4`}
+        poster={`/media/${dir ? `${dir}/` : ""}${name}.jpg`}
         aria-label={label}
         muted
         loop

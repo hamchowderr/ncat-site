@@ -21,7 +21,7 @@ export function CompareTable() {
   const ref = useRef<HTMLTableElement>(null);
   const { shown, armed } = useReveal(ref, { amount: 0.2 });
   return (
-    <section className="pr-sec pr-cmp" aria-labelledby="cmp-title">
+    <section data-clip="Compare" className="pr-sec pr-cmp" aria-labelledby="cmp-title">
       <div className="wrap">
         <h2 className="pr-h2 is-center" id="cmp-title">
           {COMPARE_TITLE}
@@ -71,7 +71,7 @@ export function CompareSwitch() {
     return () => window.clearTimeout(t);
   }, [armed, shown, touched]);
   return (
-    <section className="pr-sec pr-cmp" aria-labelledby="cmp-title">
+    <section data-clip="Compare" className="pr-sec pr-cmp" aria-labelledby="cmp-title">
       <div className="wrap">
         <h2 className="pr-h2 is-center" id="cmp-title">
           {COMPARE_TITLE}
@@ -124,7 +124,7 @@ export function CompareSwitch() {
 /** 3 · Grouped: the same eleven rows in four groups (paying, running, owning, help), each answer pair side by side. */
 export function CompareGrouped() {
   return (
-    <section className="pr-sec pr-cmp" aria-labelledby="cmp-title">
+    <section data-clip="Compare" className="pr-sec pr-cmp" aria-labelledby="cmp-title">
       <div className="wrap">
         <h2 className="pr-h2 is-center" id="cmp-title">
           {COMPARE_TITLE}

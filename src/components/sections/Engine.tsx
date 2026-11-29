@@ -35,7 +35,7 @@ export const WAYS: { name: string; how: string; leaves: string; ours?: boolean }
 
 export function Engine() {
   return (
-    <section className="engine" id="engine" aria-labelledby="engine-title">
+    <section data-clip="Engine" className="engine" id="engine" aria-labelledby="engine-title">
       <div className="wrap">
         <div className="engine-in">
           <figure className="engine-pic">
