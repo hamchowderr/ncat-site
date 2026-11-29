@@ -845,7 +845,7 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 // and the licence note in the terms. Chowderr 2026-11-28: /pricing names it too (the free NCA Toolkit,
 // in the free options, the roadmap and the beta answer).
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/beta", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -905,4 +905,70 @@ test("the AI install prompts fit the page, with no box wider than the screen", a
     expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+});
+
+test("the terms give the source-available licence, and the beta FAQ says the code can be read", async ({ page }) => {
+  await page.goto("/terms");
+  const licence = page.locator("h2", { hasText: /^Licence$/ }).locator("xpath=following-sibling::p[1]");
+  await expect(licence).toContainText("source-available, not open source");
+  await expect(licence).toContainText("Sustainable Use License");
+  await expect(page.locator("body")).not.toContainText("Affero");
+
+  await page.goto("/beta");
+  await expect(page.getByText("Can I see the code?")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("AGPL");
+});
+
+test.describe("footer timeline", () => {
+  const expected: Record<string, string[]> = {
+    "/": ["Intro", "Proof", "How", "Once", "Ready-mades", "Around", "Try it", "Feeds", "Who", "Fees", "FAQ", "Beta", "End"],
+    "/pricing": ["Pricing", "Plans", "Beta", "End"],
+    "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
+  };
+
+  for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/docs/ai-apps"]) {
+    test(`${path} has the timeline, its playhead follows the scroll and the page end is never under it`, async ({ page }) => {
+      await page.goto(path);
+      const bar = page.getByTestId("timeline");
+      await expect(bar).toBeVisible();
+      const clips = bar.getByRole("navigation", { name: "Page sections" }).locator("button");
+      await expect(clips.last()).toHaveText("End");
+      if (expected[path]) await expect(clips).toHaveText(expected[path]);
+      const head = bar.locator(".tl-head");
+      const x0 = (await head.boundingBox())!.x;
+      // scroll the way a person does: the beta page's stacked cards hold the scroll until they have passed
+      await expect
+        .poll(async () => {
+          await page.mouse.wheel(0, 2000);
+          return page.evaluate(() => Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2);
+        }, { timeout: 30_000, intervals: [150] })
+        .toBe(true);
+      await expect.poll(async () => (await head.boundingBox())!.x).toBeGreaterThan(x0 + 100);
+      await expect(clips.last()).toHaveAttribute("aria-current", "location");
+      await expect(bar.locator(".tl-time")).not.toHaveText("00:00:00:00");
+      // the last line of the footer sits above the bar, not behind it
+      const barTop = (await bar.boundingBox())!.y;
+      const footBottom = await page.locator("footer.foot").evaluate((f) => f.getBoundingClientRect().bottom);
+      expect(footBottom).toBeLessThanOrEqual(barTop + 1);
+      expect(await bar.textContent()).not.toMatch(/toolkit/i);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    });
+  }
+
+  test("clicking a clip jumps to its section", async ({ page, isMobile }) => {
+    test.skip(isMobile, "on phones the clips fold into a progress line");
+    await page.goto("/");
+    await page.getByRole("button", { name: "Go to FAQ" }).click();
+    await expect(page.locator("#faq")).toBeInViewport();
+    await expect(page.getByRole("button", { name: "Go to FAQ" })).toHaveAttribute("aria-current", "location");
+  });
+
+  test("on a phone it is a slim progress line with no labels", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone layout");
+    await page.goto("/");
+    const bar = page.getByTestId("timeline");
+    expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(48);
+    await expect(bar.locator(".tl-clip span").first()).toBeHidden();
+    await expect(bar.getByRole("link", { name: "Join the beta" })).toBeVisible();
+  });
 });

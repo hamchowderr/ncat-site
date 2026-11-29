@@ -83,7 +83,7 @@ function Rungs({ className }: { className?: string }) {
 /** 1 · Two cards: the self-hosted card on the one violet wash lights up under the pointer, ticks come in one by one; the free options follow. */
 export function PlansCards() {
   return (
-    <section className="pr-sec pr-plans" aria-label="Plans">
+    <section data-clip="Plans" className="pr-sec pr-plans" aria-label="Plans">
       <div className="wrap">
         <div className="pr-plans-two">
           <BlurFade>
@@ -107,7 +107,7 @@ export function PlansCards() {
 /** 2 · Tabs: one plan at a time in a wide card, the next sliding in from the side you picked. */
 export function PlansTabs() {
   return (
-    <section className="pr-sec pr-plans" aria-label="Plans">
+    <section data-clip="Plans" className="pr-sec pr-plans" aria-label="Plans">
       <div className="wrap">
         <DirectionAwareTabs
           label="Plans"
@@ -141,7 +141,7 @@ export function PlansTabs() {
 /** 3 · Ladder: free options, then self-hosted in the middle with a light running round it, then hosted. */
 export function PlansLadder() {
   return (
-    <section className="pr-sec pr-plans" aria-label="Plans">
+    <section data-clip="Plans" className="pr-sec pr-plans" aria-label="Plans">
       <div className="wrap pr-ladder">
         <div className="pr-ladder-side">
           <p className="pr-ladder-step">Smaller first steps</p>

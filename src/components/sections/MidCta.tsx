@@ -76,7 +76,7 @@ export function MidCta() {
   }, []);
 
   return (
-    <section className="mid-cta" aria-labelledby="mid-cta-title">
+    <section data-clip="Once" className="mid-cta" aria-labelledby="mid-cta-title">
       <div className="wrap">
         <div className="mid-cta-in" ref={ref}>
           <FactoryLine />

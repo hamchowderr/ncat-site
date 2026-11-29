@@ -72,6 +72,6 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    remote: chowderr/ncat-site
+    remote: "https://doltremoteapi.dolthub.com/chowderr/ncat-site"
 validation:
     on-create: error
