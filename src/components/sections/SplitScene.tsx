@@ -321,7 +321,7 @@ export function SplitScene() {
   }, [live]);
 
   return (
-    <section ref={root} className={`split${live ? " is-live" : ""}`} id="how-it-works" aria-labelledby="split-title">
+    <section data-clip="How" ref={root} className={`split${live ? " is-live" : ""}`} id="how-it-works" aria-labelledby="split-title">
       <div className="split-pin">
         <div className="wrap split-head">
           <h2 id="split-title">One recording in. A clip for every feed out.</h2>

@@ -33,7 +33,7 @@ const COMPARE: [string, string, string][] = [
 
 export function PricingPlans() {
   return (
-    <section className="plans-sec" aria-label="Plans">
+    <section data-clip="Plans" className="plans-sec" aria-label="Plans">
       <div className="wrap">
         <div className="plans">
           <article className="plan main">

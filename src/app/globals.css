@@ -5827,6 +5827,193 @@ html:has(.ea-dialog[open]) {
   }
 }
 
+/* ---------- Footer timeline: the page as an edit, fixed along the bottom of every page ---------- */
+:root {
+  --tl-h: 52px;
+}
+body {
+  padding-bottom: calc(var(--tl-h) + env(safe-area-inset-bottom, 0px));
+}
+.tl {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: #0b0b12;
+  color: #fff;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tl-in {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--tl-h);
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+}
+.tl-time {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #fff;
+  min-width: 11ch;
+}
+.tl-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 3px;
+  height: 30px;
+  align-items: stretch;
+}
+.tl-clip {
+  /* each clip starts at its label's width, then the spare room is shared by section length */
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.56);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.tl-clip span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tl-clip:hover {
+  background: rgb(255 255 255 / 0.13);
+  color: #fff;
+}
+.tl-clip[aria-current] {
+  background: rgb(91 61 245 / 0.42);
+  color: #fff;
+}
+.tl-clip:focus-visible {
+  outline: 2px solid #a996fb;
+  outline-offset: 2px;
+}
+.tl-line {
+  display: none;
+}
+.tl-head {
+  position: absolute;
+  top: -8px;
+  bottom: -4px;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #a996fb;
+  pointer-events: none;
+  will-change: transform;
+}
+.tl-head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 6px solid #a996fb;
+  border-bottom: 0;
+}
+.tl-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+.tl-cta:hover {
+  background: var(--accent-hover);
+}
+.tl-cta:focus-visible {
+  outline: 2px solid #a996fb;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-clip,
+  .tl-cta {
+    transition: none;
+  }
+}
+/* Phones: the clips fold into a thin progress line, so the bar stays small. */
+@media (max-width: 640px) {
+  :root {
+    --tl-h: 44px;
+  }
+  .tl-in {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .tl-time {
+    font-size: 12px;
+  }
+  .tl-track {
+    height: 4px;
+    gap: 2px;
+  }
+  .tl-clip {
+    flex-basis: 0;
+    padding: 0;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.18);
+    /* the 4px line is too small to tap; the sections are a scroll away */
+    pointer-events: none;
+  }
+  .tl-clip span {
+    display: none;
+  }
+  .tl-clip[aria-current] {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .tl-line {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .tl-line span {
+    display: block;
+    height: 100%;
+    background: #a996fb;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .tl-head {
+    top: -5px;
+    bottom: -5px;
+  }
+  .tl-head::before {
+    display: none;
+  }
+  .tl-cta {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
 /* ---------- Phones: a layout made for the phone, not the desktop rows stacked ----------
    Desktop is untouched. The feature tiles become one soft grouped list: each row is an icon and a title
    that opens to its recording and words (the first starts open). Recordings keep the whole window and
@@ -6348,4 +6535,5 @@ html:has(.ea-dialog[open]) {
     gap: 16px;
   }
 }
+
 

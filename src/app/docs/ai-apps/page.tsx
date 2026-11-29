@@ -55,13 +55,13 @@ export default function AiAppsPage() {
         </>
       }
     >
-      <h2>Before you start</h2>
+      <h2 data-clip="Before">Before you start</h2>
       <p>
         You need a Takewon account and a team. The app acts as you, in the one team you pick when you allow it, and can do only what your account can do
         there.
       </p>
 
-      <h2>The address</h2>
+      <h2 data-clip="Address">The address</h2>
       <p>Every app uses the same address:</p>
       <p>
         <code>{MCP_URL}</code>
@@ -71,7 +71,7 @@ export default function AiAppsPage() {
         <a href={`${APP_URL}/settings/mcp`}>{APP_URL.replace("https://", "")}/settings/mcp</a>.
       </p>
 
-      <h2>Connect an app</h2>
+      <h2 data-clip="Connect">Connect an app</h2>
       <h3>Claude</h3>
       <ol>
         <li>On the web or in the desktop app, open Settings, then Connectors, and choose Add custom connector.</li>
@@ -97,7 +97,7 @@ export default function AiAppsPage() {
       </ol>
       <p>Every app signs in this way. There are no API keys to make or look after.</p>
 
-      <h2>What you can ask</h2>
+      <h2 data-clip="Ask">What you can ask</h2>
       <ul>
         <li>&ldquo;Run my captions automation on my latest upload.&rdquo;</li>
         <li>&ldquo;How did that run go?&rdquo; The finished files come back as links, and play in the chat where the app supports it.</li>
@@ -106,7 +106,7 @@ export default function AiAppsPage() {
       </ul>
       <p>Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. Only creating a draft runs without asking.</p>
 
-      <h2>Every tool</h2>
+      <h2 data-clip="Tools">Every tool</h2>
       {TOOLS.map((t) => (
         <table className="doc-table" key={t.group} aria-label={t.group}>
           <thead>
@@ -126,20 +126,20 @@ export default function AiAppsPage() {
         </table>
       ))}
 
-      <h2>What it doesn&apos;t do</h2>
+      <h2 data-clip="Limits">What it doesn&apos;t do</h2>
       <ul>
         <li>It doesn&apos;t post to social networks. Runs give you files; you post them.</li>
         <li>It doesn&apos;t make videos from a text prompt. It works on your team&apos;s own recordings.</li>
         <li>It can&apos;t reach another team, or anything your account can&apos;t.</li>
       </ul>
 
-      <h2>Remove access</h2>
+      <h2 data-clip="Remove">Remove access</h2>
       <p>
         Under Settings, MCP in the dashboard, every app you allowed is listed. Remove one and it stops working at once. Removing the connector in the app
         does the same from that side.
       </p>
 
-      <h2>Help</h2>
+      <h2 data-clip="Help">Help</h2>
       <p>
         Something not working? Email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>, or see <Link href="/support">Support</Link>. How we handle data from AI
         apps is in the <Link href="/privacy">Privacy Policy</Link>.
