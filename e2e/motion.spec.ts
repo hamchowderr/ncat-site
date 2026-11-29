@@ -179,7 +179,7 @@ test("the clip changes shape for each platform you pick", async ({ page }) => {
   const frame = page.locator(".shift-frame");
   await frame.scrollIntoViewIfNeeded();
   await page.getByRole("tab", { name: "Instagram" }).click();
-  await page.getByRole("button", { name: "Feed" }).click();
+  await page.getByRole("button", { name: "Feed", exact: true }).click();
   await expect(page.locator(".shift-line")).toHaveText("Instagram Feed clips come out Portrait 4:5, up to 3 min each.");
   await expect.poll(async () => { const b = (await frame.boundingBox())!; return Math.round((b.width / b.height) * 100) / 100; }).toBe(0.8);
   await page.getByRole("tab", { name: "YouTube" }).click();

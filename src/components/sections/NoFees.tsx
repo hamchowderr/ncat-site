@@ -33,7 +33,7 @@ function Month({ name }: { name: string }) {
 
 export function NoFees() {
   return (
-    <section className="fees" aria-labelledby="fees-title">
+    <section data-clip="Fees" className="fees" aria-labelledby="fees-title">
       <div className="wrap">
         <div className="fees-stage">
           <Reveal className="fees-text">
