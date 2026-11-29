@@ -105,6 +105,208 @@ export type Media =
   | { kind: "scene"; name: "chat" | "clients" | "files" | "tours" }
   | { kind: "art"; name: "repo" | "updates" | "licence" | "setup" | "cohort" | "ffmpeg" | "guarantee" | "skills" };
 
+const feature = (name: string, label: string): Media => ({ kind: "video", src: `/media/features/${name}.mp4`, poster: `/media/features/${name}.jpg`, label });
+const image = (src: string, label: string): Media => ({ kind: "image", src, label });
+const scene = (name: "chat" | "clients" | "files" | "tours"): Media => ({ kind: "scene", name });
+const art = (name: "repo" | "updates" | "licence" | "setup" | "cohort" | "ffmpeg" | "guarantee" | "skills"): Media => ({ kind: "art", name });
+
+export const GET_GROUPS = ["The software", "What it does", "Getting it running", "Learning it", "Guarantee"] as const;
+export type GetGroup = (typeof GET_GROUPS)[number];
+
+/**
+ * Everything you get, once each: direction B's list (the owner liked it), every feature the site
+ * already shows (the home page sections and their recordings), and the offer items from the brief.
+ */
+export const GET: { group: GetGroup; title: string; text: string; status: Status; media: Media }[] = [
+  {
+    group: "The software",
+    title: "Your own copy of takewon",
+    text: "Runs on your own Mac, Windows or Linux computer, or on a server you own. Automations run while that machine is on.",
+    status: "Beta",
+    media: { kind: "video", src: "/media/live-run.mp4", poster: "/media/live-run.jpg", label: "A run in takewon: each step lights up as it finishes" },
+  },
+  { group: "The software", title: "Unlimited runs, no meter", text: "Plain editing steps use no AI, so there is no AI fee per video.", status: "Beta", media: feature("runs", "The runs page") },
+  { group: "The software", title: "One price for your whole team", text: "Team workspace, brand set once, approvals and alerts.", status: "Beta", media: feature("review", "The review room") },
+  {
+    group: "The software",
+    title: "Your own agent and skills",
+    text: "An agent inside your own copy: add skills as folders, edit its guide, pick the model on your own API key, and connect other AI apps.",
+    status: "Included",
+    media: art("skills"),
+  },
+  { group: "The software", title: "The private code repository", text: "Access to the private code repository once you buy.", status: "Included", media: art("repo") },
+  { group: "The software", title: "Updates for good", text: "Every update, for good, when you buy at the founding price.", status: "Included", media: art("updates") },
+  { group: "The software", title: "A written licence for client work", text: "A written licence that lets you run takewon for your clients.", status: "Included", media: art("licence") },
+  {
+    group: "What it does",
+    title: "Start from a ready-made automation",
+    text: "Starter automations for clips, captions, transcripts or audio: pick one and switch it on. Every step sits on a canvas you can read and change.",
+    status: "Included",
+    media: feature("templates", "Starting an automation from a template"),
+  },
+  {
+    group: "What it does",
+    title: "The agent that sets up your automations",
+    text: "Describe the job; the agent builds the automation from plain editing steps, tests it on a real recording and turns it on when you say so.",
+    status: "Beta",
+    media: { kind: "video", src: "/media/agent-builds.mp4", poster: "/media/agent-builds.jpg", label: "The agent building an automation" },
+  },
+  {
+    group: "What it does",
+    title: "Every new recording runs by itself",
+    text: "An automation starts when a file is uploaded, lands in a watched folder, a schedule comes round or another tool calls it with a webhook.",
+    status: "Beta",
+    media: feature("runs", "Runs starting on their own"),
+  },
+  { group: "What it does", title: "On a schedule, in your time zone", text: "Run it every morning or every Friday at 9. The canvas shows what starts it and when it last ran.", status: "Beta", media: feature("schedule", "A scheduled automation") },
+  {
+    group: "What it does",
+    title: "Meeting recordings come in by themselves",
+    text: "Connect Zoom, Google Meet or Microsoft Teams once. When a recorded meeting ends, its video lands in Uploads and starts your automation.",
+    status: "Beta",
+    media: feature("zoom", "A meeting recording arriving in Uploads"),
+  },
+  {
+    group: "What it does",
+    title: "A clip for every feed",
+    text: "Vertical clips that keep whoever is talking in frame, moving gently when they move and switching when someone else speaks.",
+    status: "Beta",
+    media: feature("follow", "A vertical clip following the speaker"),
+  },
+  {
+    group: "What it does",
+    title: "Best moments and chapters",
+    text: "Chapters and show notes for a YouTube description, and the strongest moments as clips, each starting and ending on whole words.",
+    status: "Beta",
+    media: feature("moments", "Best moments and chapters"),
+  },
+  {
+    group: "What it does",
+    title: "Your own steps",
+    text: "When no ready-made step does what you need, describe it. The agent writes the step, tries it on one of your files and saves it for your team.",
+    status: "Beta",
+    media: feature("steps", "Writing a new step"),
+  },
+  {
+    group: "What it does",
+    title: "Approvals, with comments pinned to the moment",
+    text: "Add an approval step anywhere. The run pauses, the right people get an alert, and they comment on the exact moment and approve or ask for changes.",
+    status: "Beta",
+    media: feature("review", "Approving a clip in the review room"),
+  },
+  {
+    group: "What it does",
+    title: "Export to your editor",
+    text: "Timelines for Premiere Pro and DaVinci Resolve with every cut adjustable, and CapCut clip packs, because CapCut can’t import a timeline. Final Cut Pro is coming.",
+    status: "Beta",
+    media: feature("editors", "Cuts opening in an editor"),
+  },
+  { group: "What it does", title: "Your brand, set once", text: "Logo, colour, font and music are saved in settings and used by every step that needs them.", status: "Beta", media: feature("brand", "Setting your brand once") },
+  { group: "What it does", title: "Caption style presets", text: "Caption styles to pick from, used on every clip.", status: "Included", media: image("/media/pricing/caption-presets.jpg", "The Captions page with its caption styles") },
+  {
+    group: "What it does",
+    title: "Organized in your own storage",
+    text: "Every upload and every output is filed in your bucket, with its length, picture size and the run that made it.",
+    status: "Beta",
+    media: feature("files", "Files in your storage"),
+  },
+  {
+    group: "What it does",
+    title: "Find any moment by what was said",
+    text: "Every file is transcribed once, so you can search the words, jump to the moment, and tag, star and sort what you keep.",
+    status: "Beta",
+    media: feature("library", "Searching the library"),
+  },
+  {
+    group: "What it does",
+    title: "Plan what goes out on a calendar",
+    text: "See what posts when and when your automations run. Set repeating slots, queue posts into them and drag anything to another day.",
+    status: "Beta",
+    media: feature("calendar", "The calendar"),
+  },
+  {
+    group: "What it does",
+    title: "Retries, then an alert",
+    text: "If the editing engine is busy or offline, the step waits and tries again. If it still fails you get an alert saying what went wrong.",
+    status: "Beta",
+    media: feature("alerts", "An alert after a failed step"),
+  },
+  {
+    group: "What it does",
+    title: "Use it from the AI apps you already use",
+    text: "takewon is an MCP server: connect Claude, ChatGPT, Cursor or n8n to see your uploads and runs, build automations as drafts and start runs.",
+    status: "Beta",
+    media: feature("mcp", "takewon used from an AI app"),
+  },
+  {
+    group: "What it does",
+    title: "The agent in your team chat",
+    text: "Tag it in Slack, Discord, Microsoft Teams or Telegram and it answers there, with Approve and Send back on each alert.",
+    status: "Beta",
+    media: scene("chat"),
+  },
+  {
+    group: "What it does",
+    title: "Clients and a client portal",
+    text: "Group work by client, track each project’s deliverables, and give clients one link to review and approve their own.",
+    status: "Beta",
+    media: scene("clients"),
+  },
+  { group: "What it does", title: "Big files and versions", text: "Upload files over 5 GB in parts, and compare two versions of a review clip side by side.", status: "Beta", media: scene("files") },
+  { group: "What it does", title: "Guided tours", text: "New teammates get a short tour of each page the first time they open it.", status: "Beta", media: scene("tours") },
+  {
+    group: "What it does",
+    title: "Posting to the networks",
+    text: "takewon does not post to the networks itself yet. It plans posts on a calendar and can hand finished files to a tool that posts.",
+    status: "Not built yet",
+    media: feature("calendar", "The calendar"),
+  },
+  {
+    group: "Getting it running",
+    title: "Docs and AI install instructions",
+    text: "Docs on takewon.com, plus AI install instructions for your own computer (Mac, Windows or Linux) or a cloud server you own.",
+    status: "Included",
+    media: image("/media/pricing/docs-install-with-ai.png", "The install-with-AI docs page and its prompt for your own computer"),
+  },
+  {
+    group: "Getting it running",
+    title: "Help setting up the free engine",
+    text: "The editing engine under takewon is free and open source. Run your own copy on your own computer or a server you own and we help you set it up by email, beta testers included.",
+    status: "Included",
+    media: art("setup"),
+  },
+  {
+    group: "Getting it running",
+    title: "Setup help by email from Chowderr",
+    text: "Help by email from Chowderr setting it up and making sure everything runs, on your computer or a server you own. His address is in your purchase email.",
+    status: "Included",
+    media: art("setup"),
+  },
+  {
+    group: "Learning it",
+    title: "A 4-week group cohort, recorded",
+    text: "A 4-week group cohort with Chowderr to build out your version. Every session is recorded.",
+    status: "Included",
+    media: art("cohort"),
+  },
+  {
+    group: "Learning it",
+    title: "A course on takewon, inside and out",
+    text: "Short lessons on every part of the app, from getting set up to the review room.",
+    status: "Included",
+    media: { kind: "video", src: "/watch/18-the-review-room.mp4", poster: "/media/pricing/course-lesson.jpg", label: "A lesson from the course: the review room" },
+  },
+  { group: "Learning it", title: "An FFmpeg course", text: "How the editing engine under every run works, so you can shape your own steps.", status: "Included", media: art("ffmpeg") },
+  { group: "Learning it", title: "3 months of Otaku Membership", text: "Three months of Otaku Membership, included.", status: "Included", media: image("/media/pricing/membership.jpg", "The Otaku Solutions Membership page") },
+  {
+    group: "Guarantee",
+    title: "It runs, or your money back",
+    text: "If it does not run, you get your money back. You can also ask for a refund any time before the first cohort session.",
+    status: "Included",
+    media: art("guarantee"),
+  },
+];
+
 /** What a Claude plan costs a year per person (claude.com/pricing, read 2026-11-28). */
 export const AI_PLANS = [
   { id: "pro", name: "Claude Pro", perYear: 200, note: "$200 billed once a year" },
@@ -127,6 +329,47 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "What about the hosted version?", a: "It is what beta testers use today, at app.takewon.com: we run takewon for you. You will pay for what you process with credits, with starting credits included for now. Details are coming." },
   { q: "Can I finish a clip in my own editor?", a: "Yes. An Export for editors step makes timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro with every cut adjustable, plus CapCut-ready clip packs, because CapCut can’t import a timeline. Caption files come with them." },
   { q: "Do I need n8n?", a: "No. Automations run inside the shell itself. If you already use n8n, it can still start an automation." },
+];
+
+/** Where takewon is going, in order. Only dates that are set appear; nothing has a guessed date or duration. */
+export type RoadmapWhen = "Now" | "Next" | "Later";
+export const ROADMAP_TITLE = "Where takewon is going";
+export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: string; items: string[] }[] = [
+  {
+    id: "engine",
+    when: "Now",
+    title: "The free engine, with setup help",
+    text: "The engine, the free NCA Toolkit, runs on your own computer or a server you own, and we help you set it up. During the beta you can use ours.",
+    items: ["The NCA Toolkit, free and open source", "Setup help by email, beta testers included", "Our engine to use during the beta"],
+  },
+  {
+    id: "hosted",
+    when: "Now",
+    title: "Hosted, at app.takewon.com",
+    text: "takewon run for you at app.takewon.com. It is what beta testers use today. You will pay for what you process with credits, with starting credits included for now.",
+    items: ["takewon in beta at app.takewon.com", "We run it for you", "Credits, with starting credits included for now"],
+  },
+  {
+    id: "founding",
+    when: "Now",
+    title: "The founding purchase",
+    text: `${PURCHASE_LINE} ${FOUNDING_PRICE} until ${FOUNDING_ENDS_LABEL}, then ${LIST_PRICE_LABEL}, paid once.`,
+    items: ["Updates for good at the founding price", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
+  },
+  {
+    id: "editions",
+    when: "Next",
+    title: "Editions",
+    text: "A free core edition, a free registration key, and the one-time paid key that turns on the team features.",
+    items: ["Free core", "Free registration key", "One-time paid key for team features"],
+  },
+  {
+    id: "features",
+    when: "Later",
+    title: "Next features",
+    text: "What the site and the product notes list as not built yet or coming.",
+    items: ["Final Cut Pro export (coming)", "Posting to the networks (not built yet)"],
+  },
 ];
 
 /**

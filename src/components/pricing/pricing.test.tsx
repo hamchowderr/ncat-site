@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // the whole page renders many motion pieces; give each test room on a busy machine
 vi.setConfig({ testTimeout: 30_000 });
-import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_PRICE, HOSTED, HOSTED_PLAN, PRICING_FAQ, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
+import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
 import { LAB, PricingLab, PricingSections } from "./Lab";
 
 /** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
@@ -56,12 +56,47 @@ describe("pricing page", () => {
     for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
   });
 
+  it("lists what you get with a status on every part", () => {
+    render(<PricingSections />);
+    const list = screen.getByRole("tablist", { name: "What you get" });
+    const tabs = within(list).getAllByRole("tab");
+    expect(tabs).toHaveLength(GET.length);
+    for (const [i, g] of GET.entries()) {
+      expect(tabs[i]).toHaveTextContent(g.title);
+      expect(tabs[i]).toHaveTextContent(g.status);
+    }
+  });
+
+  it("lists every part once: direction B's items, every feature the site shows, and the offer items", () => {
+    const titles = GET.map((g) => g.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    // direction B on the 42 board, which the owner liked
+    for (const t of ["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team", "Export to your editor", "The private code repository", "Setup help by email from Chowderr", "Docs and AI install instructions", "A 4-week group cohort, recorded", "Posting to the networks"])
+      expect(titles, t).toContain(t);
+    // every feature recording on the home page has its part
+    const srcs = GET.map((g) => (g.media.kind === "video" ? g.media.src : ""));
+    for (const v of ["templates", "runs", "review", "editors", "brand", "files", "alerts", "schedule", "zoom", "library", "calendar", "moments", "follow", "steps", "mcp"])
+      expect(srcs, v).toContain(`/media/features/${v}.mp4`);
+    // the offer items from the brief
+    for (const t of ["Updates for good", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
+      expect(titles, t).toContain(t);
+    // owner 2026-11-28: everything a buyer gets is "Included"; only software features carry Beta or Not built yet
+    expect(GET.some((g) => g.status === "[status]")).toBe(false);
+    for (const g of GET.filter((x) => x.group !== "What it does" || x.title === "Start from a ready-made automation" || x.title === "Caption style presets"))
+      if (!["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team"].includes(g.title)) expect(g.status, g.title).toBe("Included");
+    expect(GET.find((g) => g.title === "Posting to the networks")!.status).toBe("Not built yet");
+    // grouped, and each group shown as a heading in the list
+    const { container } = render(<PricingSections />);
+    expect(Array.from(container.querySelectorAll(".pr-get-group")).map((e) => e.textContent)).toEqual(["The software", "What it does", "Getting it running", "Learning it", "Guarantee"]);
+  });
+
   it("says the engine is free and that we help anyone set it up, beta testers included", () => {
     const { container } = render(<PricingSections />);
     const text = container.textContent ?? "";
     expect(RUNGS[0]!.name).toBe("The editing engine");
     expect(text).toMatch(/we help you set it up by email, beta testers included/);
     expect(text).toMatch(/the free NCA Toolkit/);
+    expect(GET.find((g) => g.title === "Help setting up the free engine")!.status).toBe("Included");
   });
 
   it("answers where beta testers run it in the owner's words, with no bare No", () => {
@@ -70,6 +105,24 @@ describe("pricing page", () => {
       "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code.",
     );
     expect(f.a).not.toMatch(/^No\b|\bTakewon\b/);
+  });
+
+  it("every part of what you get has a real picture, never an empty slot", () => {
+    for (const g of GET) expect(["video", "image", "scene", "art"], g.title).toContain(g.media.kind);
+  });
+
+  it("puts the roadmap after what you get, in order, with no guessed dates", () => {
+    const { container } = render(<PricingSections />);
+    const ids = Array.from(container.querySelectorAll("section[aria-labelledby]")).map((e) => e.getAttribute("aria-labelledby"));
+    expect(ids.indexOf("road-title")).toBe(ids.indexOf("get-title") + 1);
+    expect(ROADMAP.map((r) => r.when)).toEqual(["Now", "Now", "Now", "Next", "Later"]);
+    // owner 2026-11-28: hosted exists now, at app.takewon.com
+    expect(ROADMAP.find((r) => r.id === "hosted")!.when).toBe("Now");
+    const text = ROADMAP.map((r) => [r.title, r.text, ...r.items].join(" ")).join(" ");
+    expect(text).not.toMatch(/\bTakewon\b/);
+    // the only date allowed is the end of the founding price
+    const dates = text.replace("Mon Nov 30, 11:59 PM PT", "").match(/\b(Q[1-4]|20\d\d|Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(tember)?|Oct(ober)?|Nov(ember)?|Dec(ember)?|weeks? \d|months?|spring|summer|autumn|fall|winter)\b/i);
+    expect(dates).toBeNull();
   });
 
   it("never ties the purchase to where it runs, and never calls hosted missing or later", () => {
@@ -83,7 +136,7 @@ describe("pricing page", () => {
         expect(r.container.textContent, `${part.id} ${v.name}`).not.toMatch(bad);
         r.unmount();
       }
-    expect(JSON.stringify({ PRICING_FAQ, RUNGS })).not.toMatch(bad);
+    expect(JSON.stringify({ ROADMAP, PRICING_FAQ, GET, RUNGS })).not.toMatch(bad);
   });
 
   it("shows your own agent right after one recording in, with what you control, and says so in the table and the list", () => {
@@ -98,6 +151,8 @@ describe("pricing page", () => {
       expect(r[1]).toBe("No");
       expect(r[2]).toMatch(/^Yes/);
     }
+    const g = GET.find((x) => x.title === "Your own agent and skills")!;
+    expect([g.group, g.status]).toEqual(["The software", "Included"]);
     expect(text).not.toMatch(/\bTakewon\b/);
   });
 

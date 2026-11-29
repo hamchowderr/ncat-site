@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { COMPARE, FOUNDING_PRICE, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
+import { COMPARE, FOUNDING_PRICE, GET, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
 
 const norm = (s: string) => s.replace(/\s+/g, " ");
 
@@ -22,6 +22,27 @@ test("the founding placeholder and the list price show, and no price is struck t
   await expect(page.locator(".pr-hero [role=timer]")).toBeVisible();
   const struck = await page.evaluate(() => Array.from(document.querySelectorAll("main *")).filter((e) => getComputedStyle(e).textDecorationLine.includes("line-through")).length);
   expect(struck).toBe(0);
+});
+
+test("what you get shows every part with its status, and picking one swaps the panel", async ({ page, isMobile }) => {
+  await page.goto("/pricing");
+  // nothing moves on by itself: the first part is still picked after a wait
+  const first = page.getByRole("tablist", { name: "What you get" }).getByRole("tab").first();
+  await first.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5000);
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+  await expect(tabs).toHaveCount(GET.length);
+  await tabs.nth(5).click();
+  await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
+  if (isMobile) {
+    // on a phone the picked part opens under its own row
+    await expect(tabs.nth(5).locator("xpath=..").locator(".pr-get-inline")).toContainText(GET[5]!.text);
+    await expect(page.locator(".pr-get-inline")).toHaveCount(1);
+  } else {
+    await expect(page.locator("#get-panel h3", { hasText: GET[5]!.title })).toBeVisible();
+    await expect(page.locator("#get-panel h3")).toHaveCount(1);
+  }
 });
 
 test("the team slider grows the AI plan bill while takewon stays one payment", async ({ page }) => {
@@ -70,6 +91,11 @@ test.describe("with reduced motion", () => {
     await expect(page.locator(".pr-calc-col").first()).toContainText("$600");
     const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
     expect(playing).toBe(0);
+    // the what-you-get list never moves on by itself
+    const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+    await tabs.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(5000);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   });
 });
 

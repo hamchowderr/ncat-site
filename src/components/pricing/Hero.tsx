@@ -11,6 +11,9 @@ function Ctas() {
       <a className="btn primary" href="#early">
         Join the beta
       </a>
+      <a className="btn ghost" href="#get">
+        See what you get
+      </a>
     </div>
   );
 }

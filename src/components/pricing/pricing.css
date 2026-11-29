@@ -1212,6 +1212,208 @@
   background: var(--accent);
 }
 
+/* ---------- what you get ---------- */
+.pr-get-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: start;
+}
+.pr-get-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pr-get-list button {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--soft);
+  font: 600 15px/20px var(--text);
+  transition:
+    background 0.35s var(--pr-ease),
+    color 0.35s var(--pr-ease),
+    transform 0.5s var(--pr-spring),
+    box-shadow 0.35s var(--pr-ease);
+}
+.pr-get-list button:hover {
+  background: var(--panel-2);
+}
+.pr-get-list button[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  transform: translateX(6px);
+  box-shadow: 0 12px 30px -12px rgb(41 24 140 / 0.35);
+}
+.pr-get-list button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pr-get-n {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  font: 700 14px/1 var(--display);
+  color: var(--mute);
+  transition:
+    background 0.3s var(--pr-ease),
+    color 0.3s var(--pr-ease);
+}
+.pr-get-list button[aria-selected="true"] .pr-get-n {
+  background: var(--accent);
+  color: #fff;
+}
+.pr-get-panel {
+  position: sticky;
+  top: 96px;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.pr-get-swap {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.pr-get-swap .pr-media {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.pr-get-swap h3 {
+  font-size: 24px;
+  line-height: 32px;
+}
+.pr-get-swap p {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pr-tpanel {
+  position: relative;
+}
+
+.pr-bento {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+.pr-bento-cell {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  transition:
+    transform 0.5s var(--pr-spring),
+    background 0.3s var(--pr-ease);
+}
+.pr-bento-cell:hover {
+  transform: translateY(-4px);
+  background: var(--panel-2);
+}
+.pr-bento-cell.is-big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.pr-bento-group {
+  font: 700 13px/16px var(--display);
+  color: var(--accent);
+}
+.pr-bento-text {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.pr-bento-text h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.pr-bento-cell.is-big .pr-bento-text h3 {
+  font-size: 24px;
+  line-height: 32px;
+}
+.pr-bento-text p {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.pr-sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+.pr-sticky-list {
+  display: grid;
+  gap: 0;
+}
+.pr-sticky-item {
+  padding: 40px 0;
+  min-height: 46vh;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+.pr-sticky-item h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+.pr-sticky-item > p:not(.pr-sticky-n) {
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 26px;
+  max-width: 40ch;
+}
+.pr-sticky-n {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 14px/1 var(--display);
+  color: var(--accent);
+}
+.pr-sticky-media {
+  position: sticky;
+  top: calc(50vh - 200px);
+  align-self: start;
+  margin-top: 20vh;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+.pr-sticky-inline {
+  display: none;
+}
+.pr-get-inline {
+  display: grid;
+  gap: 12px;
+  padding: 12px 4px 8px;
+}
+.pr-get-inline p {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 22px;
+}
 /* the hero is on screen when the page opens: its words blur in with CSS, so nothing painted is hidden again */
 @media (prefers-reduced-motion: no-preference) {
   .pr-hero .pr-te-w {
@@ -1724,6 +1926,31 @@
   .pr-ladder > .pr-plan.is-main {
     order: -1;
   }
+  .pr-get-panel {
+    display: none;
+  }
+  .pr-get-list button[aria-selected="true"] {
+    transform: none;
+  }
+  .pr-sticky-media {
+    display: none;
+  }
+  .pr-sticky-inline {
+    display: block;
+    margin-top: 8px;
+  }
+  .pr-sticky-item {
+    min-height: 0;
+    padding: 24px 0;
+    opacity: 1 !important;
+  }
+  .pr-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pr-bento-cell.is-big {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
   .pr-faq-panel {
     position: static;
   }
@@ -1840,6 +2067,20 @@
   .pr-seats-side,
   .pr-years {
     padding: 20px 16px;
+  }
+  .pr-get-list button {
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 12px;
+  }
+  .pr-get-list .pr-chip {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .pr-get-panel {
+    padding: 12px;
+  }
+  .pr-bento {
+    grid-template-columns: 1fr;
   }
   /* the table becomes one block per row: the question, then the two answers side by side */
   .pr-cmp-table thead {
@@ -2222,6 +2463,277 @@
   }
   50% {
     transform: scale(1.04);
+  }
+}
+
+/* ---------- roadmap ---------- */
+.pr-when {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 600 12px/1 var(--text);
+}
+.pr-when.is-now {
+  background: var(--accent);
+  color: #fff;
+}
+.pr-when.is-next {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.pr-when.is-later {
+  background: var(--panel);
+  color: var(--soft);
+}
+.pr-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 12px/1 var(--text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-here {
+    animation: pr-here 2s var(--pr-ease) infinite;
+  }
+}
+@keyframes pr-here {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(91 61 245 / 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 8px rgb(91 61 245 / 0);
+  }
+}
+.pr-road-items {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+.pr-road-items li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.pr-road-items svg {
+  color: var(--accent);
+  flex: none;
+}
+.pr-road-line {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pr-road-line ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 32px;
+}
+.pr-road-track {
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pr-road-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  background: var(--accent);
+}
+.pr-road-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding-left: 48px;
+}
+.pr-road-dot {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--line);
+}
+.pr-road-stage.is-now .pr-road-dot {
+  box-shadow: inset 0 0 0 5px var(--accent);
+}
+.pr-road-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.pr-road-body {
+  padding: 20px 24px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+.pr-road-stage.is-now .pr-road-body {
+  background: var(--accent-soft);
+}
+.pr-road-body h3,
+.pr-road-card h3 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.pr-road-body > p,
+.pr-road-card > p {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pr-road-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.pr-road-lane {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+.pr-road-lane.is-now {
+  background: var(--accent-soft);
+}
+.pr-road-lane-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pr-road-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.pr-road-stack {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 860px;
+  display: grid;
+}
+.pr-road-fold {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: 0 -1px 0 #fff, 0 10px 24px -16px rgb(11 11 18 / 0.35);
+}
+.pr-road-fold + .pr-road-fold {
+  margin-top: -12px;
+}
+.pr-road-fold.is-now {
+  background: var(--accent-soft);
+}
+.pr-road-fold[data-open] {
+  margin-bottom: 20px;
+}
+.pr-road-fold h3 {
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.pr-road-fold button {
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 24px 28px;
+  text-align: left;
+  font: 700 20px/26px var(--display);
+  color: var(--ink);
+}
+.pr-road-fold button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-lg);
+}
+.pr-road-n {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  font-size: 14px;
+}
+.pr-road-t {
+  flex: 1;
+}
+.pr-road-chev {
+  flex: none;
+  transition: transform 0.3s var(--pr-ease);
+}
+.pr-road-fold[data-open] .pr-road-chev {
+  transform: rotate(180deg);
+}
+.pr-road-fold-body {
+  overflow: hidden;
+  padding: 0 24px 0 68px;
+}
+.pr-road-fold-body > p {
+  color: var(--soft);
+}
+.pr-road-fold-body .pr-road-items {
+  padding-bottom: 24px;
+}
+@media (max-width: 900px) {
+  .pr-rungs {
+    grid-template-columns: 1fr;
+  }
+  .pr-road-stage {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pr-road-side {
+    position: static;
+  }
+  .pr-road-board {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pr-road-fold button {
+    flex-wrap: wrap;
+    padding: 20px 16px 24px;
+    font-size: 18px;
+  }
+  .pr-road-fold-body {
+    padding: 0 16px;
+  }
+  .pr-art-weeks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

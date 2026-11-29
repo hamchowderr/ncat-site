@@ -8,6 +8,8 @@ import { CompareGrouped, CompareSwitch, CompareTable } from "./Compare";
 import { CloseForm, CloseRecap, FaqAccordion, FaqSplit } from "./FaqClose";
 import { HeroNumber, HeroSplit, HeroStage } from "./Hero";
 import { PlansCards, PlansLadder, PlansTabs } from "./Plans";
+import { GetBento, GetPanel, GetSticky } from "./WhatYouGet";
+import { RoadBoard, RoadTimeline, RoadUnfold } from "./Roadmap";
 
 type Variant = { name: string; source: string; C: ComponentType };
 export type LabPart = { id: string; title: string; pick: number; variants: Variant[] };
@@ -62,6 +64,26 @@ export const LAB: LabPart[] = [
       { name: "Bars", source: "Board direction B, ported; Origin UI slider with reference labels; Magic UI Number Ticker", C: CalcBars },
       { name: "Seats", source: "Origin UI slider; motion layout animation; Magic UI Number Ticker", C: CalcSeats },
       { name: "Years", source: "Origin UI slider; motion path drawing; Magic UI Number Ticker", C: CalcYears },
+    ],
+  },
+  {
+    id: "get",
+    title: "What you get",
+    pick: 0,
+    variants: [
+      { name: "List and panel", source: "Board direction B, ported; Motion Primitives Transition Panel", C: GetPanel },
+      { name: "Bento", source: "Magic UI Bento Grid, Blur Fade", C: GetBento },
+      { name: "Sticky", source: "Aceternity Sticky Scroll Reveal", C: GetSticky },
+    ],
+  },
+  {
+    id: "roadmap",
+    title: "Roadmap",
+    pick: 0,
+    variants: [
+      { name: "Timeline", source: "Aceternity UI Timeline; Magic UI Blur Fade", C: RoadTimeline },
+      { name: "Board", source: "Magic UI Blur Fade; Now, Next and Later lanes", C: RoadBoard },
+      { name: "Unfold", source: "Motion Primitives Disclosure; motion layout", C: RoadUnfold },
     ],
   },
   {
