@@ -725,7 +725,8 @@ test("every page writes takewon lowercase, in its text, labels, title and share 
     const text = await page.locator("body").innerText();
     const labels = await page.$$eval("[aria-label], [alt], [title]", (els) => els.map((e) => [e.getAttribute("aria-label"), e.getAttribute("alt"), e.getAttribute("title")].filter(Boolean).join(" ")));
     const meta = await page.$$eval("meta[content]", (els) => els.map((e) => e.getAttribute("content") ?? ""));
-    for (const words of [text, await page.title(), ...labels, ...meta]) expect(words, path).not.toMatch(/\bTakewon\b/);
+    // "Takewon License" is the licence's own name, as its LICENSE file gives it
+    for (const words of [text, await page.title(), ...labels, ...meta]) expect(words, path).not.toMatch(/\bTakewon\b(?! License)/);
     expect(await page.title(), path).toMatch(/takewon/);
   }
 });
