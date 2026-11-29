@@ -28,4 +28,17 @@ describe("licence wording on the site", () => {
     );
     expect(offenders).toEqual([]);
   });
+
+  it("never says the code is private: Takewon's repository is public and source-available", () => {
+    const offenders = files(SRC).filter((file) => /private (code )?repositor/i.test(readFileSync(file, "utf8")));
+    expect(offenders).toEqual([]);
+  });
+
+  it("says what a licence key unlocks wherever buying is explained", () => {
+    for (const name of ["components/sections/Faq.tsx", "components/sections/PricingPlans.tsx"]) {
+      const text = readFileSync(join(SRC, name), "utf8");
+      expect(text, name).toMatch(/licence key/);
+      expect(text, name).toMatch(/team members, more than one team, approvals and client review/);
+    }
+  });
 });

@@ -44,7 +44,7 @@ export function NoFees() {
             </p>
             <ul className="ticks">
               <li>Self-host it on your own server for unlimited runs with no meter</li>
-              <li>Your own version with access to the code, not another subscription</li>
+              <li>Your own version, with code you can read and change, not another subscription</li>
               <li>One price whatever the size of your team</li>
             </ul>
             <Link className="btn ghost" href="/pricing">

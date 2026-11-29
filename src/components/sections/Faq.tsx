@@ -16,7 +16,11 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What does “own it” mean?",
-    a: "You pay once and get your own version. The code lives in a private repository, and you get access to it when you buy. If you need your own copy to change, you get that the same way. For now, updates are included. The price doesn’t change with the size of your team.",
+    a: "You pay once and get a licence key for your own copy. Takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team.",
+  },
+  {
+    q: "Can I read and change the code?",
+    a: "Yes. Takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan.",
   },
   {
     q: "Where does the AI come in?",
