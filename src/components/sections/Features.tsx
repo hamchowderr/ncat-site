@@ -79,7 +79,7 @@ export const LEAD_TEXT =
 
 export function Features() {
   return (
-    <section className="features" id="features" aria-labelledby="features-title">
+    <section data-clip="Ready-mades" className="features" id="features" aria-labelledby="features-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <h2 id="features-title">

@@ -3,6 +3,7 @@ import { Archivo, Geist, JetBrains_Mono } from "next/font/google";
 import { Announce } from "@/components/sections/Announce";
 import { Footer } from "@/components/sections/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TimelineBar } from "@/components/TimelineBar";
 import { isIndexable } from "./robots";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <Footer />
+        <TimelineBar />
       </body>
     </html>
   );
