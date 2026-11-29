@@ -4,7 +4,7 @@ import { ShapeShifter } from "@/components/ShapeShifter";
 
 export function PlatformExpert() {
   return (
-    <section className="platforms" aria-labelledby="platforms-title">
+    <section data-clip="Feeds" className="platforms" aria-labelledby="platforms-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <p className="agent-badge">

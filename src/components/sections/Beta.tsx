@@ -159,7 +159,7 @@ export const SHOWCASE: { video: string; title: string; body: string; alt: string
 
 export function BetaHero() {
   return (
-    <section className="beta-hero" aria-labelledby="beta-title">
+    <section data-clip="Intro" className="beta-hero" aria-labelledby="beta-title">
       <ScrollProgress />
       <HeroGlow />
       <FloatingLogos />
@@ -205,7 +205,7 @@ export function BetaHero() {
 
 export function BetaNow() {
   return (
-    <section className="beta-sec" id="now" aria-labelledby="now-title">
+    <section data-clip="Testing" className="beta-sec" id="now" aria-labelledby="now-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <p className="beta-eyebrow">In the beta now</p>
@@ -222,7 +222,7 @@ export function BetaNow() {
 
 export function BetaDeal() {
   return (
-    <section className="beta-sec" id="deal" aria-labelledby="deal-title">
+    <section data-clip="Deal" className="beta-sec" id="deal" aria-labelledby="deal-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <p className="beta-eyebrow">The deal</p>
@@ -246,7 +246,7 @@ export function BetaDeal() {
 
 export function BetaAfter() {
   return (
-    <section className="beta-sec" id="after" aria-labelledby="after-title">
+    <section data-clip="Steps" className="beta-sec" id="after" aria-labelledby="after-title">
       <div className="wrap">
         <HorizontalSteps steps={AFTER}>
           <Reveal className="sec-head">
@@ -263,7 +263,7 @@ export function BetaRoadmap() {
   const stages = ROADMAP.slice(0, 3);
   const never = ROADMAP[3];
   return (
-    <section className="beta-sec beta-roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <section data-clip="Roadmap" className="beta-sec beta-roadmap" id="roadmap" aria-labelledby="roadmap-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <p className="beta-eyebrow">The goal</p>
@@ -294,7 +294,7 @@ export function BetaRoadmap() {
 
 export function BetaFaq() {
   return (
-    <section className="faq" id="beta-faq" aria-labelledby="beta-faq-title">
+    <section data-clip="FAQ" className="faq" id="beta-faq" aria-labelledby="beta-faq-title">
       <div className="wrap faq-in">
         <Reveal className="sec-head">
           <h2 id="beta-faq-title">Beta questions</h2>
@@ -323,7 +323,7 @@ export function BetaFaq() {
 /** The beta form itself, right on the page. Every "Join the beta" link (#early) lands here. */
 export function BetaApply() {
   return (
-    <section className="early beta-apply" id="early" aria-labelledby="apply-title">
+    <section data-clip="Apply" className="early beta-apply" id="early" aria-labelledby="apply-title">
       <div className="wrap beta-apply-in">
         <div className="beta-apply-text">
           <p className="beta-eyebrow">Apply</p>
