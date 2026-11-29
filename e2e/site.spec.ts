@@ -923,7 +923,7 @@ test("the terms give the source-available licence, and the beta FAQ says the cod
 test.describe("footer timeline", () => {
   const expected: Record<string, string[]> = {
     "/": ["Intro", "Proof", "How", "Once", "Ready-mades", "Around", "Try it", "Feeds", "Who", "Fees", "FAQ", "Beta", "End"],
-    "/pricing": ["Pricing", "Plans", "Beta", "End"],
+    "/pricing": ["Pricing", "Plans", "Compare", "FAQ", "Beta", "End"],
     "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
   };
 
