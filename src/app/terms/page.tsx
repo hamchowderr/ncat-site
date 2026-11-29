@@ -1,4 +1,4 @@
-import { COMPANY, CONTACT_EMAIL, CONTACT_HREF, LEGAL_UPDATED } from "@/lib/contact";
+import { COMPANY, CONTACT_EMAIL, CONTACT_HREF, TERMS_UPDATED } from "@/lib/contact";
 import Link from "next/link";
 import { DocPage, docMetadata } from "@/components/DocPage";
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <DocPage
       title="Terms of Service"
-      updated={LEGAL_UPDATED}
+      updated={TERMS_UPDATED}
       lead={
         <>
           These terms are an agreement between you and {COMPANY} (&ldquo;we&rdquo;) for using Takewon: the website, the dashboard, the agent and the
@@ -48,10 +48,13 @@ export default function TermsPage() {
         keeps access until the end of the paid month. A one-time purchase is paid once. Free trials end on their own and never charge you.
       </p>
 
-      <h2>Open source</h2>
+      <h2>Licence</h2>
       <p>
-        Takewon&apos;s code is open source under the GNU Affero General Public License, version 3 or later, and the toolkit it drives has its own open
-        source licence. Those licences, not these terms, cover what you may do with the code. These terms cover the hosted service we run.
+        Takewon&apos;s code is source-available, not open source. Its core is under the Sustainable Use License, version 1.0, and its paid features are
+        under the Takewon License, which needs a paid licence key or a hosted plan. You may read the code, change it and run it for your own business
+        or personal use; you may not sell it, host it for others as a paid service or remove its notices. Copies published before this change keep the
+        licence they were published under. The toolkit it drives has its own open source licence. Those licences, not these terms, cover what you may do
+        with the code. These terms cover the hosted service we run.
       </p>
 
       <h2>Other services</h2>

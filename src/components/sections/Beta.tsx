@@ -46,7 +46,7 @@ export const AIMS: { title: string; body: string }[] = [
   },
   {
     title: "It’s yours",
-    body: "Open source. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own server.",
+    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own server.",
   },
 ];
 
@@ -102,7 +102,10 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
     q: "Do I need my own server for the beta?",
     a: `No. Beta testers use Takewon at ${APP_HOST}, and it runs for you. Running it on your own server comes with the one-time purchase.`,
   },
-  { q: "Is it open source?", a: "Yes, under AGPL-3.0. Owning your version means you can read the code and change it." },
+  {
+    q: "Can I see the code?",
+    a: "Yes. Takewon is source-available: anyone can read the code, and an owned copy can be changed and run for your own business. It isn’t open source, so it can’t be resold or hosted for others, and paid features need a licence key.",
+  },
   {
     q: "Can I just sign up?",
     a: (
