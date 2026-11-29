@@ -46,7 +46,7 @@ export const AIMS: { title: string; body: string }[] = [
   },
   {
     title: "It’s yours",
-    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own server.",
+    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own computer or a server you own.",
   },
 ];
 
@@ -100,7 +100,7 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Do I need my own server for the beta?",
-    a: `No. Beta testers use takewon at ${APP_HOST}, and it runs for you. Running it on your own server comes with the one-time purchase.`,
+    a: `No. Beta testers use takewon at ${APP_HOST}, and it runs for you. Running it on your own computer or a server you own comes with the one-time purchase.`,
   },
   {
     q: "Can I see the code?",
