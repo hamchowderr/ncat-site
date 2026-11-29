@@ -22,7 +22,7 @@ export function Hero() {
   }, [reduce]);
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section data-clip="Intro" className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-top">
         <HeroIcons />
         <p className="slogan">

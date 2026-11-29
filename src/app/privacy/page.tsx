@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </>
       }
     >
-      <h2>What we collect</h2>
+      <h2 data-clip="Collect">What we collect</h2>
       <table className="doc-table">
         <thead>
           <tr>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
         We do not sell your information, use it for advertising, or use your content to train AI models. We only use it to run takewon for you.
       </p>
 
-      <h2>AI chat apps</h2>
+      <h2 data-clip="AI apps">AI chat apps</h2>
       <p>
         When you connect an AI chat app (such as Claude or ChatGPT) to takewon, that app sends us only what it needs for the tool it calls: for example
         which automation to start or which approval to decide. It can only reach the team you chose when you allowed it, and only what your account
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
         history or other conversations. You can remove an app&apos;s access at any time under Settings, MCP in the dashboard.
       </p>
 
-      <h2>Who helps us run takewon</h2>
+      <h2 data-clip="Helpers">Who helps us run takewon</h2>
       <p>We share information only with the services that run takewon for us, and only what each one needs:</p>
       <ul>
         <li>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
       </ul>
       <p>We may also share information when the law requires it, or to protect people from harm.</p>
 
-      <h2>How long we keep it</h2>
+      <h2 data-clip="Keeping">How long we keep it</h2>
       <ul>
         <li>Your account, team, automations and content: for as long as the account exists. A file or automation you delete in the dashboard is removed.</li>
         <li>When an account is deleted, we remove its data within 30 days, except what the law requires us to keep.</li>
@@ -122,26 +122,26 @@ export default function PrivacyPage() {
       </ul>
       <p>If you run your own copy of takewon on your own computer or a server you own, your data stays there and this policy covers only what you send us directly.</p>
 
-      <h2>Your choices</h2>
+      <h2 data-clip="Choices">Your choices</h2>
       <p>
         You can see and change your account details under Account settings, and delete your own content in the dashboard. To get a copy of your data, or
         to delete your account and everything in it, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a> from the address on the account. We answer within 30
         days. Depending on where you live, you may have further rights over your information; ask us and we will help.
       </p>
 
-      <h2>Security</h2>
+      <h2 data-clip="Security">Security</h2>
       <p>
         Traffic is encrypted, passwords and keys are stored only as hashes, connection tokens are encrypted, and each team&apos;s data is kept apart.
         No system is perfectly safe; if something goes wrong that affects your information, we will tell you.
       </p>
 
-      <h2>Children</h2>
+      <h2 data-clip="Children">Children</h2>
       <p>takewon is not for children under 13, and we do not knowingly collect their information.</p>
 
-      <h2>Changes</h2>
+      <h2 data-clip="Changes">Changes</h2>
       <p>If we change this policy, we update the date at the top, and we email account holders about any change that matters.</p>
 
-      <h2>Contact</h2>
+      <h2 data-clip="Contact">Contact</h2>
       <p>
         Questions about privacy: <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
       </p>
