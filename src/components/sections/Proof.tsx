@@ -15,7 +15,7 @@ const FEEDS = [
 
 export function Proof() {
   return (
-    <section className="proof" aria-labelledby="proof-title">
+    <section data-clip="Proof" className="proof" aria-labelledby="proof-title">
       <div className="wrap">
         <h2 className="proof-lead" id="proof-title">
           Shown to creators and media teams at
