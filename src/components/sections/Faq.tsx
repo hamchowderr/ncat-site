@@ -44,7 +44,7 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
 
 export function Faq() {
   return (
-    <section className="faq" id="faq" aria-labelledby="faq-title">
+    <section data-clip="FAQ" className="faq" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq-in">
         <Reveal className="sec-head">
           <h2 id="faq-title">Got questions?</h2>

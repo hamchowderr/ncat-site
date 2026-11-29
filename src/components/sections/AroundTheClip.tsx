@@ -154,7 +154,7 @@ export const ALSO: { title: string; body: string; scene: AlsoSceneName; logos?: 
 
 export function AroundTheClip() {
   return (
-    <section className="around" id="around" aria-labelledby="around-title">
+    <section data-clip="Around" className="around" id="around" aria-labelledby="around-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <h2 id="around-title">Everything around the clip, too</h2>

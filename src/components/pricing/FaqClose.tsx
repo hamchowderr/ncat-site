@@ -29,7 +29,7 @@ export function FaqAccordion() {
   const [open, setOpen] = useState(0);
   const reduce = useReducedMotion();
   return (
-    <section className="pr-sec pr-faq" aria-labelledby="pfaq-title">
+    <section data-clip="FAQ" className="pr-sec pr-faq" aria-labelledby="pfaq-title">
       <div className="wrap pr-faq-in">
         <Head />
         <div className="pr-acc">
@@ -65,7 +65,7 @@ export function FaqAccordion() {
 export function FaqSplit() {
   const [i, setI] = useState(0);
   return (
-    <section className="pr-sec pr-faq" aria-labelledby="pfaq-title">
+    <section data-clip="FAQ" className="pr-sec pr-faq" aria-labelledby="pfaq-title">
       <div className="wrap">
         <Head />
         <div className="pr-faq-split">
@@ -111,7 +111,7 @@ export function CloseForm() {
 export function CloseRecap() {
   return (
     <>
-      <section className="pr-sec pr-recap" aria-label="Price">
+      <section data-clip="Price" className="pr-sec pr-recap" aria-label="Price">
         <div className="wrap">
           <div className="pr-recap-in">
             <BorderBeam size={160} duration={10} />
