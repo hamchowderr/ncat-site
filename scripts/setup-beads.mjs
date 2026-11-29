@@ -33,14 +33,6 @@ export function looksLikeJwk(text) {
   }
 }
 
-/** The DoltHub address under sync.remote in .beads/config.yaml. */
-export function remoteUrl(config) {
-  const url = config.match(/^sync:\s*\n\s+remote:\s*"?([^"\n]+)"?\s*$/m)?.[1];
-  if (!url || !/^https:\/\/doltremoteapi\.dolthub\.com\//.test(url))
-    throw new Error("Set sync.remote in .beads/config.yaml to the DoltHub address of the issues.");
-  return url;
-}
-
 function run(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", ...opts });
 }
@@ -68,16 +60,10 @@ function main() {
 
   const root = fileURLToPath(new URL("..", import.meta.url));
   const env = { ...process.env, BD_NON_INTERACTIVE: "1" };
-  const db = JSON.parse(readFileSync(join(root, ".beads", "metadata.json"), "utf8")).dolt_database;
-  const home = join(root, ".beads", "embeddeddolt");
-  if (existsSync(join(home, db))) {
-    run("bd", ["dolt", "pull"], { cwd: root, env });
-  } else {
-    // A plain clone into the folder bd reads. Not `bd init`: that commits .beads and
-    // .claude files to the current git branch on its own.
-    mkdirSync(home, { recursive: true });
-    run("dolt", ["clone", remoteUrl(readFileSync(join(root, ".beads", "config.yaml"), "utf8")), db], { cwd: home });
-  }
+  // Beads' own set-up for a fresh clone: clones from sync.remote, never deletes issues and
+  // never commits to git (unlike `bd init`). Then pull, in case the copy here is older.
+  run("bd", ["bootstrap"], { cwd: root, env });
+  run("bd", ["dolt", "pull"], { cwd: root, env });
   const issues = JSON.parse(run("bd", ["list", "--all", "--json"], { cwd: root, env }));
   console.log(`Beads ready: ${issues.length} issues. Try \`bd ready\`.`);
 }

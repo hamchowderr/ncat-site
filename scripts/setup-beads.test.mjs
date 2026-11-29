@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { credsFile, looksLikeJwk, remoteUrl } from "./setup-beads.mjs";
+import { credsFile, looksLikeJwk } from "./setup-beads.mjs";
 
 test("the key file is named after the key id under ~/.dolt/creds", () => {
   assert.equal(credsFile("/home/me", "m43m5420e9pd"), "/home/me/.dolt/creds/m43m5420e9pd.jwk");
@@ -32,8 +32,3 @@ test("every Claude session starts by getting the issues from DoltHub", async () 
   assert.ok(start.some((c) => /scripts\/setup-beads\.mjs"? --hook$/.test(c)));
 });
 
-test("the clone address is read from sync.remote, and only a DoltHub one is used", () => {
-  assert.equal(remoteUrl('sync:\n    remote: "https://doltremoteapi.dolthub.com/chowderr/ncat-site"\n'), "https://doltremoteapi.dolthub.com/chowderr/ncat-site");
-  assert.throws(() => remoteUrl("sync:\n    remote: chowderr/ncat-site\n"));
-  assert.throws(() => remoteUrl(""));
-});
