@@ -47,7 +47,15 @@ describe("the privacy, terms, support and AI apps pages", () => {
     const { container } = render(<AiApps />);
     expect(MCP_URL).toBe("https://mcp.takewon.com/mcp");
     expect(container).toHaveTextContent(MCP_URL);
-    expect(container.querySelectorAll(".doc-table tbody tr")).toHaveLength(17);
+    expect(container.querySelectorAll(".doc-table tbody tr")).toHaveLength(26);
+    // the storyboard, carousel and support tools the app added
+    for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask Takewon support"]) {
+      expect(container).toHaveTextContent(tool);
+    }
+    expect(screen.getByRole("link", { name: "Settings, Integrations, AI Apps" })).toHaveAttribute(
+      "href",
+      "https://app.takewon.com/settings/integrations?tab=ai-apps",
+    );
   });
 
   it("has every app sign in, n8n included, and never asks for an API key", async () => {
