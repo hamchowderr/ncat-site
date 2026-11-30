@@ -41,6 +41,25 @@ const TOOLS: { group: string; items: [string, string][] }[] = [
       ["Approve or send back", "Decides waiting work, with a reason when sending back."],
     ],
   },
+  {
+    group: "Storyboards",
+    items: [
+      ["List projects", "The team's projects, and whether each has a storyboard."],
+      ["Read a storyboard", "Its script, and where each take stands."],
+      ["Write a storyboard", "Plans a video from a script, line by line."],
+      ["Storyboard from an upload", "Adds the lines said in a recording, retakes left out."],
+      ["Match recorded takes", "Puts each recorded take on its line, the best take when a line was said twice."],
+      ["Make the storyboard's video", "Joins the takes, in order, into one finished video."],
+    ],
+  },
+  {
+    group: "Carousels and help",
+    items: [
+      ["Draw a carousel", "Instagram slides and a LinkedIn PDF in your brand, from slides written as text."],
+      ["Check a carousel", "Whether it is still drawing, and its files when done."],
+      ["Ask Takewon support", "Sends a question to the people who run Takewon, after showing it to you."],
+    ],
+  },
 ];
 
 export default function AiAppsPage() {
@@ -67,8 +86,8 @@ export default function AiAppsPage() {
         <code>{MCP_URL}</code>
       </p>
       <p>
-        The dashboard shows it too, with steps for each app, under Settings, MCP at{" "}
-        <a href={`${APP_URL}/settings/mcp`}>{APP_URL.replace("https://", "")}/settings/mcp</a>.
+        The dashboard shows it too, with steps for each app, under{" "}
+        <a href={`${APP_URL}/settings/integrations?tab=ai-apps`}>Settings, Integrations, AI Apps</a>.
       </p>
 
       <h2 data-clip="Connect">Connect an app</h2>
@@ -104,7 +123,7 @@ export default function AiAppsPage() {
         <li>&ldquo;Is anything waiting for my review?&rdquo;</li>
         <li>&ldquo;Build an automation that adds captions and a vertical crop to every new upload.&rdquo;</li>
       </ul>
-      <p>Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. Only creating a draft runs without asking.</p>
+      <p>Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. Only adding something new runs without asking: a draft, the lines from a recording on a storyboard, a storyboard&apos;s video or a carousel.</p>
 
       <h2 data-clip="Tools">Every tool</h2>
       {TOOLS.map((t) => (
