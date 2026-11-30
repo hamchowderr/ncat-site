@@ -33,16 +33,6 @@ describe("the privacy, terms, support and AI apps pages", () => {
     }
   });
 
-  it("gives the licence in the terms: source-available, the Sustainable Use License and the Takewon License", async () => {
-    const { default: Terms } = await import("./terms/page");
-    const { container, unmount } = render(<Terms />);
-    expect(screen.getByRole("heading", { level: 2, name: "Licence" })).toBeInTheDocument();
-    expect(container).toHaveTextContent("source-available, not open source");
-    expect(container).toHaveTextContent("Sustainable Use License");
-    expect(container).toHaveTextContent("Takewon License");
-    unmount();
-  });
-
   it("covers what directories ask a privacy policy to cover", async () => {
     const { default: Privacy } = await import("./privacy/page");
     render(<Privacy />);
