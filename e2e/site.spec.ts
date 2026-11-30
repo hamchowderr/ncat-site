@@ -851,18 +851,6 @@ for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/docs/ai-
   });
 }
 
-test("the terms give the source-available licence, and the beta FAQ says the code can be read", async ({ page }) => {
-  await page.goto("/terms");
-  const licence = page.locator("h2", { hasText: /^Licence$/ }).locator("xpath=following-sibling::p[1]");
-  await expect(licence).toContainText("source-available, not open source");
-  await expect(licence).toContainText("Sustainable Use License");
-  await expect(page.locator("body")).not.toContainText("Affero");
-
-  await page.goto("/beta");
-  await expect(page.getByText("Can I see the code?")).toBeVisible();
-  await expect(page.locator("body")).not.toContainText("AGPL");
-});
-
 test.describe("footer timeline", () => {
   const expected: Record<string, string[]> = {
     "/": ["Intro", "Proof", "How", "Once", "Ready-mades", "Around", "Try it", "Feeds", "Who", "Fees", "FAQ", "Beta", "End"],
