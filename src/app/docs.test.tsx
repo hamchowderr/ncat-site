@@ -59,12 +59,31 @@ describe("the privacy, terms, support and docs pages", () => {
     }
   });
 
+  it("lists what the app keeps today and every service that helps run it", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    const rows = [...container.querySelectorAll("tbody tr td:first-child")].map((td) => td.textContent);
+    for (const row of ["Site sign-ins", "Files from this computer", "Product news"]) expect(rows).toContain(row);
+    for (const name of ["toSend", "Anthropic", "FluentCRM", "PostHog"]) expect(container).toHaveTextContent(name);
+    // chat voice notes and MCP keys were removed from the app
+    expect(container).not.toHaveTextContent(/voice note/i);
+    expect(container).not.toHaveTextContent(/keys your team made/);
+  });
+
   it("gives the AI apps the one MCP address and lists every tool", async () => {
     const { default: AiApps } = await import("./docs/ai-apps/page");
     const { container } = render(<AiApps />);
     expect(MCP_URL).toBe("https://mcp.takewon.com/mcp");
     expect(container).toHaveTextContent(MCP_URL);
-    expect(container.querySelectorAll(".doc-table tbody tr")).toHaveLength(17);
+    expect(container.querySelectorAll(".doc-table tbody tr")).toHaveLength(26);
+    // the storyboard, carousel and support tools the app added
+    for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask takewon support"]) {
+      expect(container).toHaveTextContent(tool);
+    }
+    expect(screen.getByRole("link", { name: "Settings, Integrations, AI Apps" })).toHaveAttribute(
+      "href",
+      "https://app.takewon.com/settings/integrations?tab=ai-apps",
+    );
   });
 
   it("has every app sign in, n8n included, and never asks for an API key", async () => {
