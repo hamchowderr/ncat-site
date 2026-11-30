@@ -10,7 +10,7 @@ const SELF = [
   "Team workspace, brand set once, approvals and alerts",
   "Export to Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut",
   "One price for your whole team, whatever its size",
-  "Access to the private code repository once you buy",
+  "A licence key for the paid features: team members, more than one team, approvals and client review",
   "Updates included, for now",
   "A 4-week group cohort with Chowderr to build out your version",
 ];
@@ -26,7 +26,7 @@ const COMPARE: [string, string, string][] = [
   ["A visual canvas of every automation", "No", "Yes"],
   ["Approval steps before anything goes out", "No", "Yes"],
   ["Price goes up with team size", "Yes, per seat", "No, one price"],
-  ["Access to the code", "No", "Yes, once you buy"],
+  ["Read and change the code", "No", "Yes, it’s source-available"],
   ["Files in your own storage", "No", "Yes, when self-hosted"],
   ["Hands-on help building your version", "Support tickets", "4-week group cohort with Chowderr"],
 ];
