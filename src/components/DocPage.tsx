@@ -29,7 +29,7 @@ export function docMetadata(title: string, description: string, path: string): M
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Takewon", title: `${title} · Takewon`, description, url: path },
-    twitter: { card: "summary", title: `${title} · Takewon`, description, creator: "@hamchowderr" },
+    openGraph: { type: "website", siteName: "takewon", title: `${title} · takewon`, description, url: path },
+    twitter: { card: "summary", title: `${title} · takewon`, description, creator: "@hamchowderr" },
   };
 }

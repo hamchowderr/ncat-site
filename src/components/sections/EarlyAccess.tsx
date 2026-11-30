@@ -55,7 +55,7 @@ function useFillIn() {
   return { ref, done };
 }
 
-/** The close of the page: one clear ask, the four steps of the form shown as they are, with email as the quieter second route. */
+/** The close of the page: one clear ask, the steps of the form shown as they are, with email as the quieter second route. */
 export function EarlyAccess() {
   const { ref, done } = useFillIn();
   return (
@@ -64,7 +64,7 @@ export function EarlyAccess() {
         <div className="early-in">
           <h2 id="early-title">Join the beta</h2>
           <p className="early-lede">
-            Takewon is in beta, and I’m inviting testers a few at a time. Three short steps, about two minutes. Tap an answer to start with it picked, and I reply to everyone myself. <Link href="/beta">What the beta involves</Link>
+            takewon is in beta, and I’m inviting testers a few at a time. Three short steps, about two minutes. Tap an answer to start with it picked, and I reply to everyone myself. <Link href="/beta">What the beta involves</Link>
           </p>
           <ol className="early-steps" ref={ref}>
             {STEPS.map((s, i) => (

@@ -10,7 +10,7 @@ import { ROADMAP } from "@/components/sections/Beta";
 describe("the beta page", () => {
   it("has one heading and the motto, word for word", () => {
     render(<BetaPage />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Help build Takewon.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Help build takewon.");
     expect(document.body.textContent).toContain("Your content, social media ready.");
   });
 
@@ -53,6 +53,16 @@ describe("the beta page", () => {
     const later = ROADMAP.filter((r) => r.stage !== "Live in the beta").flatMap((r) => r.items);
     expect(later.some((it) => /hosted version, so/i.test(it))).toBe(false);
     expect(ROADMAP.find((r) => r.stage === "At launch")!.note).toMatch(/Prices are announced at launch/);
+  });
+
+  it("lists what shipped in the app since the page went up, and sends problems to Get Help", () => {
+    const live = ROADMAP.find((r) => r.stage === "Live in the beta")!.items;
+    for (const piece of [/virality score/, /J-cuts/, /Effects and edit styles/, /Thumbnails and carousels/, /desktop app/, /Get Help/]) {
+      expect(live.some((it) => piece.test(it)), String(piece)).toBe(true);
+    }
+    render(<BetaPage />);
+    expect(screen.getAllByText(/Get Help in the app/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Report a Problem in the app/).length).toBeGreaterThan(0);
   });
 
   it("states the goal as the motto and explains it in three plain parts", () => {

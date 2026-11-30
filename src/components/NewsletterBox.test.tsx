@@ -24,7 +24,7 @@ describe("NewsletterBox", () => {
     expect(screen.getByRole("heading", { name: "Product news" })).toBeInTheDocument();
     const field = screen.getByRole("textbox", { name: "Email address" });
     expect(field).toHaveAccessibleDescription(NEWS_WORDING);
-    expect(NEWS_WORDING).toBe("Get Takewon product news by email. We'll ask you to confirm first, and you can stop any time.");
+    expect(NEWS_WORDING).toBe("Get takewon product news by email. We'll ask you to confirm first, and you can stop any time.");
     // nothing is ticked or sent for anyone who doesn't type an address and press the button
     expect(screen.queryByRole("checkbox")).toBeNull();
   });

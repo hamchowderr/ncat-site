@@ -1,9 +1,9 @@
-import { APP_URL, COMPANY, CONTACT_EMAIL, CONTACT_HREF, LEGAL_UPDATED } from "@/lib/contact";
+import { APP_URL, COMPANY, CONTACT_EMAIL, CONTACT_HREF, PRIVACY_UPDATED } from "@/lib/contact";
 import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
   "Privacy Policy",
-  "What Takewon collects, why, who helps run it, how long it is kept, and how to see, change or delete it.",
+  "What takewon collects, why, who helps run it, how long it is kept, and how to see, change or delete it.",
   "/privacy",
 );
 
@@ -11,11 +11,11 @@ export default function PrivacyPage() {
   return (
     <DocPage
       title="Privacy Policy"
-      updated={LEGAL_UPDATED}
+      updated={PRIVACY_UPDATED}
       lead={
         <>
-          {COMPANY} builds and runs Takewon. This page says what we collect when you use takewon.com, the Takewon dashboard at{" "}
-          {APP_URL.replace("https://", "")} and the Takewon connector for AI chat apps, what we do with it, and what you can do about it.
+          {COMPANY} builds and runs takewon. This page says what we collect when you use takewon.com, the takewon dashboard at{" "}
+          {APP_URL.replace("https://", "")} and the takewon connector for AI chat apps, what we do with it, and what you can do about it.
         </>
       }
     >
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Agent chats</td>
-            <td>What you ask the Takewon agent and what it answers, including voice notes sent from team chat apps</td>
+            <td>What you ask the takewon agent and what it answers, in the dashboard or a team chat app</td>
             <td>To answer you and keep the conversation going</td>
           </tr>
           <tr>
@@ -61,8 +61,18 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>AI app connections</td>
-            <td>Which AI apps you allowed to reach your team, when, and the keys your team made for them (stored only as a hash)</td>
+            <td>Which AI apps you allowed to reach your team, and when. They sign in as you; there are no keys to make</td>
             <td>So those apps can act for you, and so you can see and remove them</td>
+          </tr>
+          <tr>
+            <td>Site sign-ins</td>
+            <td>Sign-ins you paste for a site so its links can be downloaded, stored encrypted</td>
+            <td>To download links from that site, and nothing else</td>
+          </tr>
+          <tr>
+            <td>Files from this computer</td>
+            <td>New files the desktop app finds in the folders you tick, such as your Zoom or OBS recordings</td>
+            <td>To bring them into your library and start the automations you set</td>
           </tr>
           <tr>
             <td>Usage and security records</td>
@@ -71,39 +81,52 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Messages to us</td>
-            <td>Early-access sign-ups, emails to {CONTACT_EMAIL}, videos you try on the website</td>
-            <td>To answer you and show you what Takewon does</td>
+            <td>Beta applications, questions and problems you send from Get Help, emails to {CONTACT_EMAIL}, videos you try on the website</td>
+            <td>To answer you and show you what takewon does</td>
+          </tr>
+          <tr>
+            <td>Product news</td>
+            <td>Your email address, if you ticked the box and confirmed it</td>
+            <td>To send occasional news about takewon, until you unsubscribe</td>
           </tr>
         </tbody>
       </table>
       <p>
-        We do not sell your information, use it for advertising, or use your content to train AI models. We only use it to run Takewon for you.
+        We do not sell your information, use it for advertising, or use your content to train AI models. We only use it to run takewon for you.
       </p>
 
       <h2 data-clip="AI apps">AI chat apps</h2>
       <p>
-        When you connect an AI chat app (such as Claude or ChatGPT) to Takewon, that app sends us only what it needs for the tool it calls: for example
+        When you connect an AI chat app (such as Claude or ChatGPT) to takewon, that app sends us only what it needs for the tool it calls: for example
         which automation to start or which approval to decide. It can only reach the team you chose when you allowed it, and only what your account
         can do there. What you type into that app is handled by the app&apos;s maker under their own privacy policy; we never ask the app for your chat
-        history or other conversations. You can remove an app&apos;s access at any time under Settings, MCP in the dashboard.
+        history or other conversations. You can remove an app&apos;s access at any time under Settings, Integrations, AI Apps in the dashboard.
       </p>
 
-      <h2 data-clip="Helpers">Who helps us run Takewon</h2>
-      <p>We share information only with the services that run Takewon for us, and only what each one needs:</p>
+      <h2 data-clip="Helpers">Who helps us run takewon</h2>
+      <p>We share information only with the services that run takewon for us, and only what each one needs:</p>
       <ul>
         <li>
           <strong>Hosting:</strong> Vercel (the website and dashboard), Hostinger (the servers that store data and process media), Cloudflare (domain
           names).
         </li>
         <li>
-          <strong>Storage:</strong> the file storage your team connects, or ours if your team uses Takewon&apos;s.
+          <strong>Storage:</strong> the file storage your team connects, or ours if your team uses takewon&apos;s.
         </li>
         <li>
-          <strong>AI:</strong> Anthropic, which runs the model behind the Takewon agent. Your chats with the agent, and the details of your work it needs
+          <strong>AI:</strong> Anthropic, which runs the model behind the takewon agent. Your chats with the agent, and the details of your work it needs
           to answer, are sent to it.
         </li>
         <li>
-          <strong>Email:</strong> toSend, which delivers sign-in, invitation and alert emails.
+          <strong>Email:</strong> toSend, which delivers sign-in, invitation, alert and support emails.
+        </li>
+        <li>
+          <strong>Customer list:</strong> FluentCRM, run by Otaku Solutions, which keeps the name, email address, team and plan of each account so we
+          can look after customers.
+        </li>
+        <li>
+          <strong>Agent logs:</strong> PostHog, which receives a record of each agent run (what was asked, which tools ran, how long it took) so we can
+          find and fix problems.
         </li>
         <li>
           <strong>Services you connect:</strong> when you connect Slack, Discord, Telegram, Microsoft, Zoom, Google, Dropbox or another service, we send
@@ -117,10 +140,9 @@ export default function PrivacyPage() {
         <li>Your account, team, automations and content: for as long as the account exists. A file or automation you delete in the dashboard is removed.</li>
         <li>When an account is deleted, we remove its data within 30 days, except what the law requires us to keep.</li>
         <li>Videos tried on the website: deleted after 7 days.</li>
-        <li>Voice notes: deleted as soon as they are turned into text.</li>
         <li>Security records: only as long as they are needed to keep accounts safe.</li>
       </ul>
-      <p>If you run your own copy of Takewon on your own server, your data stays there and this policy covers only what you send us directly.</p>
+      <p>If you run your own copy of takewon on your own computer or a server you own, your data stays there and this policy covers only what you send us directly.</p>
 
       <h2 data-clip="Choices">Your choices</h2>
       <p>
@@ -136,7 +158,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 data-clip="Children">Children</h2>
-      <p>Takewon is not for children under 13, and we do not knowingly collect their information.</p>
+      <p>takewon is not for children under 13, and we do not knowingly collect their information.</p>
 
       <h2 data-clip="Changes">Changes</h2>
       <p>If we change this policy, we update the date at the top, and we email account holders about any change that matters.</p>

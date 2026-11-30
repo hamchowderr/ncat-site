@@ -24,7 +24,7 @@ describe("About page", () => {
       "Everyone hit the same walls",
       "Built a free engine",
       "Two rooms full of creators",
-      "Takewon is the missing piece",
+      "takewon is the missing piece",
     ]);
     expect(CHAPTERS.map((c) => c.n)).toEqual(["01", "02", "03", "04", "05"]);
     const text = document.body.textContent!;
@@ -123,6 +123,9 @@ describe("Fixes from the 2026-11-19 review", () => {
       seen.push(container.querySelector(".chat-chan")!.innerHTML);
       expect(chat).toHaveTextContent(a.ask.ask);
       expect(chat).toHaveTextContent(a.reply);
+      // chat voice notes are gone from the app, so every follow-up is a typed message
+      expect(chat).toHaveTextContent(a.third.ask);
+      expect(chat.querySelector(".voice")).toBeNull();
       act(() => vi.advanceTimersByTime(CHAT_LOOP_MS));
     }
     expect(new Set(seen).size).toBe(4);
@@ -134,7 +137,7 @@ describe("Fixes from the 2026-11-19 review", () => {
     vi.useRealTimers();
   });
 
-  it("marks Takewon's agent with a robot, never the sparkle star", () => {
+  it("marks takewon's agent with a robot, never the sparkle star", () => {
     for (const name of ["chat"] as const) {
       const { container } = render(<AlsoScene name={name} />);
       expect(container.querySelector(".lucide-bot"), name).not.toBeNull();
@@ -143,10 +146,10 @@ describe("Fixes from the 2026-11-19 review", () => {
     expect(readFileSync("src/components/AlsoScenes.tsx", "utf8")).not.toMatch(/Sparkles/);
   });
 
-  it("shows the monthly bill rolling on next to the one Takewon payment", () => {
+  it("shows the monthly bill rolling on next to the one takewon payment", () => {
     const { container } = render(<NoFees />);
     expect(container.querySelector(".bill")).toHaveTextContent("Billed every month");
-    expect(container.querySelector(".ours")).toHaveTextContent("Takewon");
+    expect(container.querySelector(".ours")).toHaveTextContent("takewon");
     expect(container.querySelector(".ours")).toHaveTextContent("No meter.");
   });
 

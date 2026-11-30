@@ -21,7 +21,7 @@ describe("Footer", () => {
     expect(social.querySelectorAll("svg, img")).toHaveLength(3);
   });
 
-  it("has a Contact link that emails the Takewon address", () => {
+  it("has a Contact link that emails the takewon address", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
   });
@@ -62,6 +62,20 @@ describe("FAQ", () => {
     expect(container.querySelector('a[href*="instagram.com"], a[href*="linkedin.com"], a[href*="x.com"]')).toBeNull();
     expect(container).not.toHaveTextContent(/message me/i);
   });
+
+  // Chowderr 2026-11-27: own computer first, a server you own optional; the machine must be on.
+  it("answers where takewon runs in one question: your own computer, or a server you own", () => {
+    const { container } = render(<Faq />);
+    const qs = FAQ.map((f) => f.q);
+    expect(qs).toContain("Where does takewon run?");
+    expect(qs).not.toContain("Do I have to run my own server?");
+    expect(qs).not.toContain("Where does it run?");
+    const item = [...container.querySelectorAll("details")].find((d) => d.querySelector("summary")!.textContent === "Where does takewon run?")!;
+    expect(item).toHaveTextContent(/^Where does takewon run\?On your own computer, or on a server you own\./);
+    expect(item).toHaveTextContent("Automations run while that computer is on and awake");
+    expect(item.querySelector(`a[href="${TALKS.summit}#start"]`)).not.toBeNull();
+    expect(container).not.toHaveTextContent(/no server (required|needed)|rented server|always-on/i);
+  });
 });
 
 describe("Early access close", () => {
@@ -101,5 +115,11 @@ describe("Early access close", () => {
     expect(String(f.a)).toMatch(/agent harness/);
     expect(String(f.a)).toMatch(/no AI used per video/);
     expect(String(f.a)).not.toMatch(/toolkit|open source/i);
+  });
+
+  it("says takewon is in a closed beta, not an early access list", () => {
+    const out = FAQ.find((x) => x.q === "Is it out yet?")!;
+    expect(String(out.a)).toMatch(/closed beta/);
+    expect(String(out.a)).not.toMatch(/early access list/);
   });
 });

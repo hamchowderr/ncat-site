@@ -33,7 +33,7 @@ describe("timeline helpers", () => {
   });
 
   it("cuts a heading to a short label", () => {
-    expect(clipLabel("Who helps us run Takewon", 2)).toBe("Who helps…");
+    expect(clipLabel("Who helps us run takewon", 2)).toBe("Who helps…");
     expect(clipLabel("  Security. ")).toBe("Security");
   });
 });
@@ -111,8 +111,14 @@ describe("TimelineBar", () => {
   it("names a clip on every section of every page, and pads the page so the bar covers nothing", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
     expect(layout).toMatch(/<Footer \/>\s*<TimelineBar \/>/);
-    for (const f of ["Hero", "Proof", "SplitScene", "MidCta", "Features", "AroundTheClip", "TryIt", "PlatformExpert", "UseCases", "NoFees", "Faq", "EarlyAccess", "PricingHero", "PricingPlans", "Engine"]) {
+    for (const f of ["Hero", "Proof", "SplitScene", "MidCta", "Features", "AroundTheClip", "TryIt", "PlatformExpert", "UseCases", "NoFees", "Faq", "EarlyAccess", "Engine"]) {
       expect(readFileSync(`src/components/sections/${f}.tsx`, "utf8"), f).toMatch(/<section data-clip="[^"]+"/);
+    }
+    // the pricing page's sections, in every version of each
+    for (const f of ["Hero", "Plans", "Compare", "FaqClose"]) {
+      const text = readFileSync(`src/components/pricing/${f}.tsx`, "utf8");
+      expect(text.match(/<section\b/g)?.length, f).toBeGreaterThan(0);
+      expect(text.match(/<section data-clip="[^"]+"/g)?.length, f).toBe(text.match(/<section\b/g)?.length);
     }
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toMatch(/body \{\s*padding-bottom: calc\(var\(--tl-h\)/);

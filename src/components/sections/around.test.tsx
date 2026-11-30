@@ -33,14 +33,14 @@ describe("Everything around the clip", () => {
 
   it("lists the rest plainly, with Slack, Discord, Microsoft Teams and Telegram marks on the team chat", () => {
     render(<AroundTheClip />);
-    const also = screen.getByRole("list", { name: "Also in Takewon" });
+    const also = screen.getByRole("list", { name: "Also in takewon" });
     expect(within(also).getAllByRole("listitem")).toHaveLength(ALSO.length);
     const chat = within(also).getByRole("heading", { name: "The agent in your team chat" });
     expect(chat.querySelectorAll("svg")).toHaveLength(4);
     expect(ALSO[0].logos!.map((l) => l.name)).toEqual(["Slack", "Discord", "Microsoft Teams", "Telegram"]);
     expect(within(also).getByText(/Slack, Discord, Microsoft Teams or Telegram/)).toBeInTheDocument();
     // review alerts reach every chat app the dashboard supports
-    expect(within(also).getByText(/post to your Slack, Discord, Teams or Telegram channel, with Approve and Send back/)).toBeInTheDocument();
+    expect(within(also).getByText(/post to your team.s channel or straight to you, with Approve and Send back/)).toBeInTheDocument();
   });
 
   it("never frames MCP as one app's feature, and keeps to the site's wording rules", () => {
@@ -78,5 +78,15 @@ describe("Your own steps", () => {
     expect(tile.body).not.toMatch(/ffmpeg/i);
     const { container } = render(<AroundTheClip />);
     expect(container.querySelector(".scene-steps")).toBeNull();
+  });
+
+  it("matches today's app: no voice notes, no Uploads page, and video sent in chat gets an upload link", () => {
+    render(<AroundTheClip />);
+    const section = screen.getByRole("region", { name: "Everything around the clip, too" });
+    const words = [...AROUND_TILES.map((t) => t.body), ...ALSO.map((a) => a.body)].join(" ");
+    expect(words).not.toMatch(/voice note/i);
+    expect(words).not.toMatch(/lands in Uploads/);
+    expect(words).toMatch(/link to upload the whole file/);
+    expect(within(section).getAllByText(/lands in your Library/).length).toBeGreaterThan(0);
   });
 });

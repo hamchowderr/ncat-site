@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
 import { Reveal } from "@/components/Reveal";
 export const FAQ: { q: string; a: React.ReactNode }[] = [
-  { q: "Is it out yet?", a: "Not yet. Takewon is working and in testing now. Get on the early access list and you’ll be first to try it." },
+  { q: "Is it out yet?", a: "Not yet. takewon is in a closed beta. Apply on the beta page and you’ll get an invite as places open." },
   {
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content: ready-made automations, an agent that sets up new ones, recordings that come in from Zoom, Google Meet and Microsoft Teams, a library of everything you’ve recorded, approvals, your brand on every clip and hand-off to your editor. You never pay for the processing itself.",
@@ -20,29 +20,27 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "What does “own it” mean?",
-    a: "You pay once and get a licence key for your own copy. Takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team.",
+    a: "You pay once and get a licence key for your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team.",
   },
   {
     q: "Can I read and change the code?",
-    a: "Yes. Takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan.",
+    a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan.",
   },
   {
     q: "Where does the AI come in?",
     a: "In setting things up. You describe the job, and the agent builds the automation from plain editing steps, tests it on a real recording and turns it on when you say so. It can change an automation later the same way. The automation itself runs without AI, so there is no AI fee on every video.",
   },
   {
-    q: "Do I have to run my own server?",
+    q: "Where does takewon run?",
     a: (
       <>
-        If you self-host, yes, and{" "}
-        <a href={`${TALKS.summit}#start`}>my Claude Code talk</a> walks you through setting one up with Claude. If you’d rather
-        not run a server, a hosted option is planned. For now, the plan is that it comes with starting credits.
+        On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that
+        computer is on and awake, and the app keeps it from sleeping; a laptop with its lid closed still sleeps. If you want it running with your
+        computer off, it also runs on a cloud server you own, and the AI install instructions cover both.{" "}
+        <a href={`${TALKS.summit}#start`}>My Claude Code talk</a> walks you through setting up a server with Claude. If you’d rather not run it
+        yourself, a hosted option is planned. For now, the plan is that it comes with starting credits.
       </>
     ),
-  },
-  {
-    q: "Where does it run?",
-    a: "Two ways. On a rented server, or on your own machine that stays on around the clock and meets the specs. A Mac Mini is a good example. A laptop that gets closed at night is not, because automations have to be able to run while you sleep.",
   },
   {
     q: "Can I finish a clip in my own editor?",

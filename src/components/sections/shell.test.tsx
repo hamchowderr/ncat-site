@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Engine, WAYS } from "./Engine";
 import { FAQ, Faq } from "./Faq";
 import { NoFees } from "./NoFees";
-import { PricingHero } from "./PricingHero";
+import { HeroStage } from "@/components/pricing/Hero";
 import { CASES, UseCases } from "./UseCases";
 
 const text = (n: React.ReactNode) => (typeof n === "string" ? n : "");
@@ -32,7 +32,7 @@ describe("Engine and shell", () => {
       "An AI agent on your computer",
       "n8n with the engine",
       "social-clips, our free version",
-      "Takewon, the fine-tuned shell",
+      "takewon, the fine-tuned shell",
     ]);
     expect(items.filter((li) => li.classList.contains("ours"))).toEqual([items[4]]);
     expect(WAYS.filter((w) => w.ours)).toHaveLength(1);
@@ -49,7 +49,7 @@ describe("Engine and shell", () => {
       <>
         <Engine />
         <NoFees />
-        <PricingHero />
+        <HeroStage />
         <Faq />
       </>,
     );
@@ -68,16 +68,16 @@ describe("Use cases", () => {
     const panel = screen.getByRole("tabpanel");
     expect(within(panel).getByRole("heading", { level: 3 })).toHaveTextContent("Stop spending your AI limits on the same edit.");
     expect(panel).toHaveTextContent(/no AI used per video/);
-    expect(panel).toHaveTextContent(/server or always-on machine/);
+    expect(panel).toHaveTextContent("with no AI used per video. It runs on your own computer, or on a server you own.");
   });
 
-  it("shows what each profile does without Takewon", () => {
+  it("shows what each profile does without takewon", () => {
     render(<UseCases />);
     for (const c of CASES) {
       expect(c.without.length).toBeGreaterThan(20);
       fireEvent.click(screen.getByRole("tab", { name: c.tab }));
       const line = document.querySelector(".case-without")!;
-      expect(line).toHaveTextContent("Without Takewon");
+      expect(line).toHaveTextContent("Without takewon");
       expect(line).toHaveTextContent(c.without);
     }
   });
@@ -97,15 +97,17 @@ describe("FAQ and pricing", () => {
     expect(agent).toMatch(/many MCP clients/);
   });
 
-  it("puts the free engine on the fees and pricing copy without inventing a price", () => {
+  it("puts the free engine on the fees and pricing copy, with only the owner's prices", () => {
     const { container } = render(
       <>
         <NoFees />
-        <PricingHero />
+        <HeroStage />
       </>,
     );
     expect(container).toHaveTextContent(/You pay once for the shell around it, never for the processing/);
     expect(container).toHaveTextContent(/never pay for processing, only for the fine-tuned shell/);
-    expect(container.textContent).not.toMatch(/\$\d/);
+    // Chowderr 2026-11-28: $1,500 paid once, the founding price a placeholder until it is set
+    expect((container.textContent!.match(/\$\d[\d,]*\d/g) ?? []).every((p) => p === "$1,500")).toBe(true);
+    expect(container).toHaveTextContent("[FOUNDING_PRICE]");
   });
 });

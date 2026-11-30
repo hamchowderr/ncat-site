@@ -40,7 +40,7 @@ const HAND_TILES: Tile[] = [
     id: "files",
     title: "Organized in your own storage",
     icon: <MovingIcon icon={LayersIcon} size={18} trigger=".tile" inView />,
-    body: "Every upload and every output is filed in your bucket, with its length, picture size and the run that made it.",
+    body: "Every upload and every output is filed in your bucket, with its length, picture size and the run that made it. Every team starts with the same folders, and clips made for a platform go in that platform's folder.",
     video: "files",
     alt: "Screen recording: a new TikTok clips folder is made in the Files screen, a captioned clip is renamed and moved into it.",
   },
@@ -67,7 +67,7 @@ const CLIP_TILES: Tile[] = [
     id: "meetings",
     title: "Meeting recordings come in by themselves",
     icon: <MovingIcon icon={CameraIcon} size={18} trigger=".tile" inView />,
-    body: "Connect Zoom, Google Meet or Microsoft Teams once. When a recorded meeting ends, its video lands in Uploads and starts whatever automation is set to run on an upload. An owner can connect a whole Zoom account, and past recordings can be brought in by hand.",
+    body: "Connect Zoom, Google Meet or Microsoft Teams once. When a recorded meeting ends, its video lands in your Library and starts whatever automation is set to run on an upload. An owner can connect a whole Zoom account, and past recordings can be brought in by hand.",
     video: "zoom",
     alt: "Screen recording: Zoom is connected in Settings, a past recording called Client Kickoff is brought in, and it appears in Uploads ready to clip.",
     logos: [
@@ -80,7 +80,7 @@ const CLIP_TILES: Tile[] = [
     id: "library",
     title: "Find any moment by what was said",
     icon: <MovingIcon icon={FileDescriptionIcon} size={18} trigger=".tile" inView />,
-    body: "The library holds every upload and everything your automations made. Files are transcribed once on your own server, so you can search the words, jump to the moment, and tag, star and sort what you keep.",
+    body: "The library holds every upload and everything your automations made. Files are transcribed once on your own computer or server, so you can search the words, jump to the moment, and tag, star and sort what you keep.",
     video: "library",
     alt: "Screen recording: the Library is searched for the word history, the result opens the video at the moment it was said, then it gets five stars and two tags.",
   },
@@ -120,7 +120,7 @@ const CLIP_TILES: Tile[] = [
     id: "mcp",
     title: "Use it from the AI apps you already use",
     icon: <MovingIcon icon={PlugConnectedIcon} size={18} trigger=".tile" inView />,
-    body: "Takewon is an MCP server. Connect any MCP client to see your uploads and runs, build automations as drafts for you to publish, and start runs, signed in as you on the team you pick.",
+    body: "takewon is an MCP server. Connect any MCP client to see your uploads and runs, build automations as drafts for you to publish, and start runs, signed in as you on the team you pick.",
     video: "mcp",
     alt: "Screen recording: the MCP settings page with the server address and the steps for Claude, ChatGPT, Cursor, Claude Code, n8n and other apps.",
     logos: [
@@ -139,7 +139,7 @@ export const ALSO: { title: string; body: string; scene: AlsoSceneName; logos?: 
   {
     title: "The agent in your team chat",
     scene: "chat",
-    body: "Tag it in Slack, Discord, Microsoft Teams or Telegram and it answers there. Reviews, client notes and mentions post to your Slack, Discord, Teams or Telegram channel, with Approve and Send back on each alert and replies brought back, and you can talk to it in voice notes.",
+    body: "Tag it in Slack, Discord, Microsoft Teams or Telegram and it answers there. Reviews, client notes and mentions post to your team's channel or straight to you, with Approve and Send back on each alert and replies brought back. Send it a video in chat and it gives you a link to upload the whole file.",
     logos: [
       { name: "Slack", mark: <SlackMark /> },
       { name: "Discord", mark: <DiscordMark /> },
@@ -199,9 +199,9 @@ export function AroundTheClip() {
           ))}
         </div>
         <Reveal>
-          <h3 className="tiles-title">Also in Takewon</h3>
+          <h3 className="tiles-title">Also in takewon</h3>
         </Reveal>
-        <ul className="also" aria-label="Also in Takewon">
+        <ul className="also" aria-label="Also in takewon">
           {ALSO.map((a, i) => (
             <li key={a.title} className={`also-card also-${a.scene}`}>
               <Reveal className="also-in" delay={(i % 3) * 0.06}>

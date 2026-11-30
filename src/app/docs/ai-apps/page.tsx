@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
-  "Use Takewon from AI apps",
-  "Connect Claude, ChatGPT, Cursor or any app that speaks MCP to Takewon, then run automations, check runs and approve work from the chat.",
+  "Use takewon from AI apps",
+  "Connect Claude, ChatGPT, Cursor or any app that speaks MCP to takewon, then run automations, check runs and approve work from the chat.",
   "/docs/ai-apps",
 );
 
@@ -41,23 +41,42 @@ const TOOLS: { group: string; items: [string, string][] }[] = [
       ["Approve or send back", "Decides waiting work, with a reason when sending back."],
     ],
   },
+  {
+    group: "Storyboards",
+    items: [
+      ["List projects", "The team's projects, and whether each has a storyboard."],
+      ["Read a storyboard", "Its script, and where each take stands."],
+      ["Write a storyboard", "Plans a video from a script, line by line."],
+      ["Storyboard from an upload", "Adds the lines said in a recording, retakes left out."],
+      ["Match recorded takes", "Puts each recorded take on its line, the best take when a line was said twice."],
+      ["Make the storyboard's video", "Joins the takes, in order, into one finished video."],
+    ],
+  },
+  {
+    group: "Carousels and help",
+    items: [
+      ["Draw a carousel", "Instagram slides and a LinkedIn PDF in your brand, from slides written as text."],
+      ["Check a carousel", "Whether it is still drawing, and its files when done."],
+      ["Ask takewon support", "Sends a question to the people who run takewon, after showing it to you."],
+    ],
+  },
 ];
 
 export default function AiAppsPage() {
   return (
     <DocPage
-      title="Use Takewon from AI apps"
+      title="Use takewon from AI apps"
       updated={LEGAL_UPDATED}
       lead={
         <>
-          Takewon has a connector for AI chat apps. Connect it once and you can run your team&apos;s automations, follow their runs and approve work by
+          takewon has a connector for AI chat apps. Connect it once and you can run your team&apos;s automations, follow their runs and approve work by
           asking in Claude, ChatGPT, Cursor or any app that connects to remote MCP servers.
         </>
       }
     >
       <h2 data-clip="Before">Before you start</h2>
       <p>
-        You need a Takewon account and a team. The app acts as you, in the one team you pick when you allow it, and can do only what your account can do
+        You need a takewon account and a team. The app acts as you, in the one team you pick when you allow it, and can do only what your account can do
         there.
       </p>
 
@@ -67,33 +86,33 @@ export default function AiAppsPage() {
         <code>{MCP_URL}</code>
       </p>
       <p>
-        The dashboard shows it too, with steps for each app, under Settings, MCP at{" "}
-        <a href={`${APP_URL}/settings/mcp`}>{APP_URL.replace("https://", "")}/settings/mcp</a>.
+        The dashboard shows it too, with steps for each app, under{" "}
+        <a href={`${APP_URL}/settings/integrations?tab=ai-apps`}>Settings, Integrations, AI Apps</a>.
       </p>
 
       <h2 data-clip="Connect">Connect an app</h2>
       <h3>Claude</h3>
       <ol>
         <li>On the web or in the desktop app, open Settings, then Connectors, and choose Add custom connector.</li>
-        <li>Name it Takewon and paste the address.</li>
-        <li>Choose Connect. Takewon opens to sign in; pick the team and choose Allow.</li>
+        <li>Name it takewon and paste the address.</li>
+        <li>Choose Connect. takewon opens to sign in; pick the team and choose Allow.</li>
       </ol>
       <h3>ChatGPT</h3>
       <ol>
         <li>Open Settings, then Apps &amp; Connectors, then Advanced settings, and switch on Developer mode.</li>
-        <li>Choose Create, name it Takewon, paste the address and pick OAuth.</li>
-        <li>Sign in to Takewon, pick the team and choose Allow. Turn it on in a chat.</li>
+        <li>Choose Create, name it takewon, paste the address and pick OAuth.</li>
+        <li>Sign in to takewon, pick the team and choose Allow. Turn it on in a chat.</li>
       </ol>
       <h3>Cursor, VS Code, Claude Code and others</h3>
       <p>
-        Add a remote MCP server with the address above. The app opens Takewon to sign in. For Claude Code, run{" "}
+        Add a remote MCP server with the address above. The app opens takewon to sign in. For Claude Code, run{" "}
         <code>claude mcp add --transport http takewon {MCP_URL}</code>.
       </p>
       <h3>n8n</h3>
       <ol>
         <li>In an AI Agent node, add the MCP Client Tool. Set Endpoint to the address above and Server Transport to HTTP Streamable.</li>
         <li>Set Authentication to MCP OAuth2 and make a new MCP OAuth2 API credential. Leave Register Client Automatically on and paste the address above into Server URL.</li>
-        <li>Choose Connect my account, sign in to Takewon, pick the team and choose Allow.</li>
+        <li>Choose Connect my account, sign in to takewon, pick the team and choose Allow.</li>
       </ol>
       <p>Every app signs in this way. There are no API keys to make or look after.</p>
 
@@ -104,7 +123,7 @@ export default function AiAppsPage() {
         <li>&ldquo;Is anything waiting for my review?&rdquo;</li>
         <li>&ldquo;Build an automation that adds captions and a vertical crop to every new upload.&rdquo;</li>
       </ul>
-      <p>Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. Only creating a draft runs without asking.</p>
+      <p>Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. Only adding something new runs without asking: a draft, the lines from a recording on a storyboard, a storyboard&apos;s video or a carousel.</p>
 
       <h2 data-clip="Tools">Every tool</h2>
       {TOOLS.map((t) => (

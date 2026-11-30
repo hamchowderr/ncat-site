@@ -332,7 +332,7 @@ export function RoadStages({ stages }: { stages: { stage: string; note: string; 
   );
 }
 
-/* ---------- the platforms Takewon makes clips for: floating logos and a moving strip ---------- */
+/* ---------- the platforms takewon makes clips for: floating logos and a moving strip ---------- */
 
 export const BETA_PLATFORMS = [
   { name: "TikTok", label: "TikTok", icon: TiktokIcon, color: "#111111" },

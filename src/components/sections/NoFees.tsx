@@ -43,7 +43,7 @@ export function NoFees() {
               underneath does that editing for free. You pay once for the shell around it, never for the processing.
             </p>
             <ul className="ticks">
-              <li>Self-host it on your own server for unlimited runs with no meter</li>
+              <li>Run it on your own computer, or on a server you own, for unlimited runs with no meter</li>
               <li>Your own version, with code you can read and change, not another subscription</li>
               <li>One price whatever the size of your team</li>
             </ul>
@@ -51,7 +51,7 @@ export function NoFees() {
               See pricing
             </Link>
           </Reveal>
-          <div className="compare" aria-label="How the usual stack is billed compared with Takewon">
+          <div className="compare" aria-label="How the usual stack is billed compared with takewon">
             <div className="bill">
               <p className="bill-h">
                 The usual stack <span>Billed every month</span>
@@ -70,7 +70,7 @@ export function NoFees() {
               </div>
             </div>
             <div className="ours">
-              <p className="ours-h">Takewon</p>
+              <p className="ours-h">takewon</p>
               <p className="once">
                 Paid
                 <br />
@@ -86,7 +86,7 @@ export function NoFees() {
                   ))}
                 </ul>
               </div>
-              <p className="ours-f">Runs on your server, as often as you like. No meter.</p>
+              <p className="ours-f">Runs on your own computer or a server you own, as often as you like. No meter.</p>
             </div>
           </div>
         </div>
