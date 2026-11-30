@@ -55,6 +55,16 @@ describe("the beta page", () => {
     expect(ROADMAP.find((r) => r.stage === "At launch")!.note).toMatch(/Prices are announced at launch/);
   });
 
+  it("lists what shipped in the app since the page went up, and sends problems to Get Help", () => {
+    const live = ROADMAP.find((r) => r.stage === "Live in the beta")!.items;
+    for (const piece of [/virality score/, /J-cuts/, /Effects and edit styles/, /Thumbnails and carousels/, /desktop app/, /Get Help/]) {
+      expect(live.some((it) => piece.test(it)), String(piece)).toBe(true);
+    }
+    render(<BetaPage />);
+    expect(screen.getAllByText(/Get Help in the app/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Report a Problem in the app/).length).toBeGreaterThan(0);
+  });
+
   it("states the goal as the motto and explains it in three plain parts", () => {
     render(<BetaPage />);
     const h2 = screen.getByRole("heading", { level: 2, name: "Your content, social media ready." });
