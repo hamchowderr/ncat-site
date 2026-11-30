@@ -123,6 +123,9 @@ describe("Fixes from the 2026-11-19 review", () => {
       seen.push(container.querySelector(".chat-chan")!.innerHTML);
       expect(chat).toHaveTextContent(a.ask.ask);
       expect(chat).toHaveTextContent(a.reply);
+      // chat voice notes are gone from the app, so every follow-up is a typed message
+      expect(chat).toHaveTextContent(a.third.ask);
+      expect(chat.querySelector(".voice")).toBeNull();
       act(() => vi.advanceTimersByTime(CHAT_LOOP_MS));
     }
     expect(new Set(seen).size).toBe(4);
