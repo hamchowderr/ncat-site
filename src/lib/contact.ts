@@ -21,4 +21,4 @@ export const APP_URL = "https://app.takewon.com";
 export const LEGAL_UPDATED = "2026-11-23";
 
 /** The date the terms last changed: the licence section moved to source-available terms. */
-export const TERMS_UPDATED = "2026-11-29";
+export const TERMS_UPDATED = "2026-11-30";

@@ -42,6 +42,14 @@ describe("the privacy, terms, support and AI apps pages", () => {
     }
   });
 
+  it("terms cover site sign-ins, the free Community edition and the ChatGPT plan", async () => {
+    const { default: Terms } = await import("./terms/page");
+    const { container } = render(<Terms />);
+    expect(container).toHaveTextContent("Pasting sign-ins for a site that are not yours to use");
+    expect(container).toHaveTextContent("free Community edition: one person per team");
+    expect(container).toHaveTextContent("ChatGPT plan uses your own plan");
+  });
+
   it("gives the AI apps the one MCP address and lists every tool", async () => {
     const { default: AiApps } = await import("./docs/ai-apps/page");
     const { container } = render(<AiApps />);
