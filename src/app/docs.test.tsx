@@ -42,6 +42,14 @@ describe("the privacy, terms, support and AI apps pages", () => {
     }
   });
 
+  it("sends people to Get Help in the app first, with email for when they can't sign in", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    expect(screen.getByRole("heading", { level: 2, name: "Get Help in the app" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get Help" })).toHaveAttribute("href", "https://app.takewon.com/help");
+    expect(container).toHaveTextContent("Can't sign in? Email " + CONTACT_EMAIL);
+  });
+
   it("gives the AI apps the one MCP address and lists every tool", async () => {
     const { default: AiApps } = await import("./docs/ai-apps/page");
     const { container } = render(<AiApps />);
