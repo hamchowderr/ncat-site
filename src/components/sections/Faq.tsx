@@ -7,6 +7,10 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content: ready-made automations, an agent that sets up new ones, recordings that come in from Zoom, Google Meet and Microsoft Teams, a library of everything you’ve recorded, approvals, your brand on every clip and hand-off to your editor. You never pay for the processing itself.",
   },
   {
+    q: "Can I build my own content factory on it?",
+    a: "Yes, that’s what it’s for. The automations are the factory: recordings come in from Zoom, Google Meet, Microsoft Teams, Dropbox, a watched folder or your computer, go through your steps, brand, effects and edit style, wait for a yes and land filed in your own storage, with no AI used per video. The agent is your own agent harness: each team has its own agent with its own instructions, skills and history, in the app, in Slack, Discord, Microsoft Teams or Telegram, and in any MCP client. With an owned copy you can read and change the code to build on both.",
+  },
+  {
     q: "Can’t I just edit with an AI agent and FFmpeg?",
     a: "You can, and it works while you sit with it. Every session uses your plan’s limits or API credits, starts from scratch, and stops when you close the laptop. Here you describe the edit once, the agent sets it up and tests it, and plain editing runs it on every new recording with nobody there and no AI used per video. You can still drive it from your own agent through the MCP server, which works with many MCP clients.",
   },

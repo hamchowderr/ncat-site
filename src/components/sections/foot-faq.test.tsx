@@ -94,4 +94,12 @@ describe("Early access close", () => {
     expect(container.querySelector("dialog")).toHaveAttribute("open");
     expect(container).not.toHaveTextContent(/no server required/i);
   });
+
+  it("answers how it is a foundation for your own content factory and agent harness", () => {
+    const f = FAQ.find((x) => x.q === "Can I build my own content factory on it?")!;
+    expect(String(f.a)).toMatch(/content factory|the factory/);
+    expect(String(f.a)).toMatch(/agent harness/);
+    expect(String(f.a)).toMatch(/no AI used per video/);
+    expect(String(f.a)).not.toMatch(/toolkit|open source/i);
+  });
 });
