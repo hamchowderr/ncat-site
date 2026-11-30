@@ -56,8 +56,8 @@ export default function RequirementsPage() {
       <h2>Accounts and keys</h2>
       <ul>
         <li>
-          <strong>Access to the code.</strong> When you buy, takewon is shared with you as an invitation to its private GitHub repository. You need a
-          GitHub account with that invitation.
+          <strong>Your licence key.</strong> takewon is source-available, so anyone can get the code. The licence key you get when you buy unlocks
+          the paid features.
         </li>
         <li>
           <strong>A storage bucket and an access key for it.</strong> Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2 or MinIO. For R2, create

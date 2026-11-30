@@ -71,7 +71,7 @@ describe("pricing page", () => {
     const titles = GET.map((g) => g.title);
     expect(new Set(titles).size).toBe(titles.length);
     // direction B on the 42 board, which the owner liked
-    for (const t of ["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team", "Export to your editor", "The private code repository", "Setup help by email from Chowderr", "Docs and AI install instructions", "A 4-week group cohort, recorded", "Posting to the networks"])
+    for (const t of ["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team", "Export to your editor", "The full source code", "Setup help by email from Chowderr", "Docs and AI install instructions", "A 4-week group cohort, recorded", "Posting to the networks"])
       expect(titles, t).toContain(t);
     // every feature recording on the home page has its part
     const srcs = GET.map((g) => (g.media.kind === "video" ? g.media.src : ""));

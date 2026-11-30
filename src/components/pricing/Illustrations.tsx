@@ -9,7 +9,7 @@
  */
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { BadgeCheck, Check, FileCode2, Folder, GitBranch, Lock, Mail, RefreshCw, ShieldCheck, Video } from "lucide-react";
+import { BadgeCheck, Check, FileCode2, Folder, GitBranch, Mail, RefreshCw, ShieldCheck, Video } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -28,7 +28,7 @@ function Repo() {
   return (
     <div className="pr-art-card">
       <p className="pr-art-head">
-        <Lock size={14} /> Private repository <span className="pr-art-pill">
+        <FileCode2 size={14} /> Source-available <span className="pr-art-pill">
           <GitBranch size={12} /> main
         </span>
       </p>
@@ -40,7 +40,7 @@ function Repo() {
         ))}
       </ul>
       <p className="pr-art-foot" style={i(5)}>
-        <Check size={14} /> Invitation to your GitHub account
+        <Check size={14} /> Read and change every line
       </p>
     </div>
   );

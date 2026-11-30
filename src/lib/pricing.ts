@@ -134,7 +134,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     status: "Included",
     media: art("skills"),
   },
-  { group: "The software", title: "The private code repository", text: "Access to the private code repository once you buy.", status: "Included", media: art("repo") },
+  { group: "The software", title: "The full source code", text: "Read and change every line. takewon is source-available, and your licence key unlocks the paid features.", status: "Included", media: art("repo") },
   { group: "The software", title: "Updates for good", text: "Every update, for good, when you buy at the founding price.", status: "Included", media: art("updates") },
   { group: "The software", title: "A written licence for client work", text: "A written licence that lets you run takewon for your clients.", status: "Included", media: art("licence") },
   {

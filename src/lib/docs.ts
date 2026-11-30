@@ -1,6 +1,6 @@
 /**
- * The buyer docs. Every page is on this site; nothing links to the code repository, which is
- * private to buyers (Chowderr, 2026-11-27). Content is adapted in plain words from the app's own
+ * The buyer docs. Every page is on this site; nothing links out to the code repository
+ * (Chowderr, 2026-11-27; the code is source-available since 2026-11-29). Content is adapted in plain words from the app's own
  * guides (docs/self-hosting.md, docs/desktop-app.md, docs/webhooks.md, docs/install-with-ai.md).
  */
 
