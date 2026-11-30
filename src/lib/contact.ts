@@ -22,3 +22,6 @@ export const LEGAL_UPDATED = "2026-11-23";
 
 /** The date the terms last changed: the licence section moved to source-available terms. */
 export const TERMS_UPDATED = "2026-11-29";
+
+/** The privacy policy changes on its own dates; it says so at the top. */
+export const PRIVACY_UPDATED = "2026-11-30";
