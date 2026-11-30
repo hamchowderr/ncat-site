@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Bot, Check, FileVideo, Mic, Upload } from "lucide-react";
+import { ArrowRight, Bot, Check, FileVideo, Upload } from "lucide-react";
 import { DiscordMark, SlackMark, TeamsMark, TelegramMark } from "@/components/brand/AppLogos";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -23,7 +23,7 @@ export function AlsoScene({ name }: { name: AlsoSceneName }) {
 }
 
 type ChatLine = { ava: string; who: string; ask: string; file?: string };
-type ChatThird = { ava: string; voice: string } | { ava: string; who: string; ask: string };
+type ChatThird = { ava: string; who: string; ask: string };
 
 /**
  * The chat apps the agent answers in. The scene replays once per app, and each app
@@ -43,7 +43,7 @@ export const CHAT_APPS: readonly {
     Mark: SlackMark,
     ask: { ava: "MO", who: "Maya", ask: "cut Monday’s stream into three TikTok clips" },
     reply: "Done. Three captioned clips are waiting in Review",
-    third: { ava: "JR", voice: "0:08" },
+    third: { ava: "JR", who: "Jordan", ask: "send the best one to the client for approval" },
   },
   {
     app: "discord",
@@ -59,7 +59,7 @@ export const CHAT_APPS: readonly {
     Mark: TeamsMark,
     ask: { ava: "PN", who: "Priya", ask: "clip every new Zoom recording for LinkedIn" },
     reply: "Set up. Each new Zoom recording now becomes captioned LinkedIn clips",
-    third: { ava: "SA", voice: "0:12" },
+    third: { ava: "SA", who: "Sam", ask: "ping me here when each one is ready" },
   },
   {
     app: "telegram",
@@ -116,30 +116,15 @@ function ChatScene() {
           </p>
         </div>
       </div>
-      {"voice" in third ? (
-        <div className="msg msg-voice">
-          <span className="ava ava-you">{third.ava}</span>
-          <p className="voice">
-            <Mic size={14} strokeWidth={2.2} />
-            <span className="voice-wave">
-              {Array.from({ length: 18 }, (_, i) => (
-                <i key={i} style={{ height: `${28 + 72 * Math.abs(Math.sin(i * 1.7 + n))}%` }} />
-              ))}
-            </span>
-            <span className="voice-len">{third.voice}</span>
+      <div className="msg msg-voice msg-third">
+        <span className="ava ava-you">{third.ava}</span>
+        <div>
+          <p className="msg-who">{third.who}</p>
+          <p className="msg-bubble">
+            <b>@takewon</b> {third.ask}
           </p>
         </div>
-      ) : (
-        <div className="msg msg-voice msg-third">
-          <span className="ava ava-you">{third.ava}</span>
-          <div>
-            <p className="msg-who">{third.who}</p>
-            <p className="msg-bubble">
-              <b>@takewon</b> {third.ask}
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
