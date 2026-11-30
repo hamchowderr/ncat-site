@@ -54,8 +54,8 @@ export const VOLUMES = opts([
 ] as const);
 
 export const HOSTING = opts([
-  { value: "server", label: "A rented server" },
-  { value: "machine", label: "My own always-on machine, like a Mac Mini" },
+  { value: "server", label: "A server I own" },
+  { value: "machine", label: "My own computer, left on so automations run" },
   { value: "hosted", label: "I'd rather you host it" },
   { value: "unsure", label: "Not sure yet" },
 ] as const);
@@ -114,7 +114,7 @@ export type EarlyAccessInput = {
   source: string;
   /** What they tried in the demo first ("a 35 s video, cut into 5 clips"). They go to the front of the list. */
   tried?: string;
-  /** The unticked box on the last step: they want Takewon news by email (confirmed by email first). */
+  /** The unticked box on the last step: they want takewon news by email (confirmed by email first). */
   newsletter?: boolean;
   /** Hidden field. People leave it empty; bots fill it in. */
   website?: string;
@@ -122,7 +122,7 @@ export type EarlyAccessInput = {
 
 /** The exact words beside the newsletter box. They are kept with the consent record in the app. */
 export const NEWSLETTER_WORDING =
-  "Send me Takewon news now and then. I’ll confirm by email first, and can stop any time.";
+  "Send me takewon news now and then. I’ll confirm by email first, and can stop any time.";
 
 export type Field = keyof EarlyAccessInput;
 export type Errors = Partial<Record<Field, string>>;
@@ -224,5 +224,5 @@ export function earlyAccessEmail(v: EarlyAccessInput) {
   const html = sections
     .map(([h, rows]) => `<h3 style="margin:18px 0 6px">${esc(h)}</h3><table cellpadding="4">${rows.filter(([, x]) => x).map(([k, x]) => `<tr><td style="color:#666;vertical-align:top">${esc(k)}</td><td>${esc(x)}</td></tr>`).join("")}</table>`)
     .join("");
-  return { subject: `[${tags.join(" · ")}] Takewon beta sign-up: ${v.name}`, text, html, tags };
+  return { subject: `[${tags.join(" · ")}] takewon beta sign-up: ${v.name}`, text, html, tags };
 }

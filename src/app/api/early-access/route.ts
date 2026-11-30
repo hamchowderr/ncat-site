@@ -8,7 +8,7 @@ import { earlyAccessThanks, mailSetup, sendMail } from "@/lib/mail";
 import { trialUrl } from "@/lib/trial";
 
 /**
- * Receives the "Join the beta" form. Each sign-up goes to the Takewon app's Beta Testers
+ * Receives the "Join the beta" form. Each sign-up goes to the takewon app's Beta Testers
  * page (lib/beta.ts) and is kept in the site's Blob store as a backup (lib/leads.ts), then
  * emailed to Chowderr through toSend, and the visitor gets a short note saying it arrived.
  * Any one of those is enough to count as signed up; only when none is set up does the form

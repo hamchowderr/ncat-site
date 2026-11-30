@@ -12,7 +12,7 @@ export function newsSignupUrl(value = process.env.NEXT_PUBLIC_NEWS_SIGNUP_URL): 
  * The words next to the box. The app records the same sentence as what the person agreed
  * to (WEBSITE_WORDING in the app), so change both together.
  */
-export const NEWS_WORDING = "Get Takewon product news by email. We'll ask you to confirm first, and you can stop any time.";
+export const NEWS_WORDING = "Get takewon product news by email. We'll ask you to confirm first, and you can stop any time.";
 
 export type NewsOutcome = "ok" | "invalid" | "busy" | "failed";
 

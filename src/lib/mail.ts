@@ -20,7 +20,7 @@ export function mailSetup(): MailSetup | null {
 export async function sendMail(setup: MailSetup, mail: Mail): Promise<boolean> {
   try {
     await new ToSend({ apiKey: setup.key, timeout: 15_000 }).send({
-      from: { email: setup.from, name: "Takewon site" },
+      from: { email: setup.from, name: "takewon site" },
       to: [mail.to],
       ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
       subject: mail.subject,
@@ -48,11 +48,11 @@ export function paragraphs(lines: string[]): { text: string; html: string } {
 export function earlyAccessThanks(name: string, trialUrl: string | null) {
   const first = name.split(" ")[0] || "there";
   return {
-    subject: "You’re on the Takewon beta list",
+    subject: "You’re on the takewon beta list",
     ...paragraphs([
       `Hi ${first},`,
-      "Thanks for signing up to test Takewon. Your answers came through, and I read every one myself. I’m inviting testers a few at a time, and your invite will come by email from this address.",
-      ...(trialUrl ? [`If you’d like to try it before then, the hosted version of Takewon is free for 3 days with no card: ${trialUrl}`] : []),
+      "Thanks for signing up to test takewon. Your answers came through, and I read every one myself. I’m inviting testers a few at a time, and your invite will come by email from this address.",
+      ...(trialUrl ? [`If you’d like to try it before then, the hosted version of takewon is free for 3 days with no card: ${trialUrl}`] : []),
       "If you think of anything else, just reply to this email.",
       "Chowderr",
     ]),

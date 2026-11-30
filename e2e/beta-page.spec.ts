@@ -7,7 +7,7 @@ test("the beta page renders without errors or sideways scroll", async ({ page })
     if (m.type() === "error") errors.push(m.text());
   });
   await page.goto("/beta");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Help build Takewon.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Help build takewon.");
   await expect(page.locator("#early form.ea")).toBeVisible();
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);

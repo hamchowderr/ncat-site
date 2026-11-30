@@ -1,6 +1,6 @@
 import { SHARE_CARDS, shareImage, shareSize } from "@/lib/shareCard";
 
-export const alt = "Takewon pricing: Pay once. Own your version.";
+export const alt = "takewon pricing: Pay once. Own your version.";
 export const size = shareSize;
 export const contentType = "image/png";
 

@@ -13,7 +13,7 @@ import {
 } from "@/lib/early-access";
 
 /**
- * Sends a beta sign-up to the Takewon app, server to server, where it shows on the Admin
+ * Sends a beta sign-up to the takewon app, server to server, where it shows on the Admin
  * page Beta Testers and the operator invites it (the app's convex/beta.ts). Needs
  * TAKEWON_BETA_URL (the app's `<Convex HTTP address>/beta/apply`) and BETA_SIGNUP_SECRET,
  * the same secret set on the app. Without them, this answers false and the sign-up is

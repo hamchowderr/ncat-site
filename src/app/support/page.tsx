@@ -4,7 +4,7 @@ import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
   "Support",
-  "How to get help with Takewon: Get Help in the app, email if you can't sign in, what to include, and where to look first.",
+  "How to get help with takewon: Get Help in the app, email if you can't sign in, what to include, and where to look first.",
   "/support",
 );
 
@@ -29,12 +29,12 @@ export default function SupportPage() {
         <li>
           <strong>Your Questions</strong> keeps every question you asked, open or solved, with our answers.
         </li>
-        <li>You can also ask the Takewon agent, or an AI app you connected, to send us a question for you.</li>
+        <li>You can also ask the takewon agent, or an AI app you connected, to send us a question for you.</li>
       </ul>
 
       <h2 data-clip="Include">What to include</h2>
       <ul>
-        <li>If you email us, the email address on your Takewon account and your team&apos;s name.</li>
+        <li>If you email us, the email address on your takewon account and your team&apos;s name.</li>
         <li>What you did, what you expected, and what happened instead.</li>
         <li>For a run that went wrong, a link to it from the dashboard. It shows us every step and its log.</li>
         <li>For an AI chat app, which app it was (Claude, ChatGPT, Cursor or another) and what you asked it.</li>
@@ -47,7 +47,7 @@ export default function SupportPage() {
           <strong>A run failed:</strong> open it in the dashboard at <a href={APP_URL}>{APP_URL.replace("https://", "")}</a>. The step that stopped says why.
         </li>
         <li>
-          <strong>Connecting an AI chat app:</strong> see <Link href="/docs/ai-apps">Use Takewon from AI apps</Link>.
+          <strong>Connecting an AI chat app:</strong> see <Link href="/docs/ai-apps">Use takewon from AI apps</Link>.
         </li>
         <li>
           <strong>Plans and prices:</strong> see <Link href="/pricing">Pricing</Link>.

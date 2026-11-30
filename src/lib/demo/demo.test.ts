@@ -119,7 +119,7 @@ describe("a real run of the visitor's video", () => {
     const view = await demoStatus(id, key, s.deps);
     if (!view.ok) throw new Error();
     expect(s.tk.sent.filter((j) => j.endpoint === "/v1/ffmpeg/compose")).toHaveLength(MAX_CLIPS);
-    expect(view.view.steps[2].detail).toBe("The first 3 of 10 clips, up to a minute each. In Takewon every clip is made.");
+    expect(view.view.steps[2].detail).toBe("The first 3 of 10 clips, up to a minute each. In takewon every clip is made.");
   });
 
   it("shows clips without captions, and says so, when the words can't be found", async () => {

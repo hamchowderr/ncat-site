@@ -271,7 +271,7 @@ export function viewOf(d: Demo): DemoView {
     state: stateOf(d.cuts),
     detail: n
       ? (d.plannedClips ?? n) > n
-        ? `The first ${n} of ${d.plannedClips} clips, up to a minute each. In Takewon every clip is made.`
+        ? `The first ${n} of ${d.plannedClips} clips, up to a minute each. In takewon every clip is made.`
         : `${n} ${n === 1 ? "clip" : "clips"}, up to a minute each, 1080 × 1920.`
       : undefined,
   };
