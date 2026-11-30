@@ -14,6 +14,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Pricing", href: "/pricing" },
       { label: "Beta", href: "/beta" },
       { label: "Questions", href: "/#faq" },
+      { label: "Docs", href: "/docs" },
       { label: "Use from AI apps", href: "/docs/ai-apps" },
     ],
   },
@@ -49,7 +50,7 @@ export function Footer() {
       <div className="wrap foot-row">
         <div className="foot-about">
           <Link className="brand" href="/">
-            <BrandMark /> Takewon
+            <BrandMark /> takewon
           </Link>
           <p>Your content, social media ready.</p>
           <ul className="foot-social" aria-label="Follow">

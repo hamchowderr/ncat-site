@@ -1,0 +1,112 @@
+import { expect, test } from "@playwright/test";
+import { COMPARE, FOUNDING_PRICE, GET, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
+
+const norm = (s: string) => s.replace(/\s+/g, " ");
+
+test("pricing keeps every line of the live page, with the lowercase name and the owner's server wording", async ({ page }) => {
+  await page.goto("/pricing");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pay once. Own your version.");
+  const text = norm(await page.locator("main").innerText());
+  for (const line of [...SELF, ...HOSTED, ...RUNGS.map((r) => r.text), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the beta", "Tell me you’re interested"])
+    expect(text, line).toContain(norm(line));
+  expect(text).not.toMatch(/\bTakewon\b/);
+  expect(text).not.toMatch(/no server (required|needed)|rented server|server you host|always-on/i);
+  expect(text).toContain("Runs on your own computer, or on a server you own");
+  expect(await page.title()).toBe("Pricing · takewon");
+});
+
+test("the founding placeholder and the list price show, and no price is struck through", async ({ page }) => {
+  await page.goto("/pricing");
+  await expect(page.locator(".pr-hero .pr-price-amt")).toHaveText(FOUNDING_PRICE);
+  await expect(page.locator(".pr-hero")).toContainText("Then $1,500, paid once.");
+  await expect(page.locator(".pr-hero [role=timer]")).toBeVisible();
+  const struck = await page.evaluate(() => Array.from(document.querySelectorAll("main *")).filter((e) => getComputedStyle(e).textDecorationLine.includes("line-through")).length);
+  expect(struck).toBe(0);
+});
+
+test("what you get shows every part with its status, and picking one swaps the panel", async ({ page, isMobile }) => {
+  await page.goto("/pricing");
+  // nothing moves on by itself: the first part is still picked after a wait
+  const first = page.getByRole("tablist", { name: "What you get" }).getByRole("tab").first();
+  await first.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5000);
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+  await expect(tabs).toHaveCount(GET.length);
+  await tabs.nth(5).click();
+  await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
+  if (isMobile) {
+    // on a phone the picked part opens under its own row
+    await expect(tabs.nth(5).locator("xpath=..").locator(".pr-get-inline")).toContainText(GET[5]!.text);
+    await expect(page.locator(".pr-get-inline")).toHaveCount(1);
+  } else {
+    await expect(page.locator("#get-panel h3", { hasText: GET[5]!.title })).toBeVisible();
+    await expect(page.locator("#get-panel h3")).toHaveCount(1);
+  }
+});
+
+test("the team slider grows the AI plan bill while takewon stays one payment", async ({ page }) => {
+  await page.goto("/pricing");
+  const slider = page.locator("#ppl-bars");
+  await slider.scrollIntoViewIfNeeded();
+  await slider.fill("5");
+  await expect(page.locator(".pr-calc-col").first()).toContainText("$1,000", { timeout: 5000 });
+  await page.getByRole("button", { name: /Claude Max/ }).click();
+  await expect(page.locator(".pr-calc-col").first()).toContainText("$6,000", { timeout: 5000 });
+  await expect(page.locator(".pr-calc-col.is-us")).toContainText("$0");
+});
+
+test.describe("at 390 px wide", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("the page is exactly as wide as the screen", async ({ page }) => {
+    for (const path of ["/pricing", "/pricing/lab"]) {
+      await page.goto(path);
+      // scroll through so every entrance and beam has run
+      for (let y = 0; y < 40; y++) await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(800);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(390);
+    }
+  });
+});
+
+test("nothing scrolls the page sideways", async ({ page }) => {
+  for (const path of ["/pricing", "/pricing/lab"]) {
+    await page.goto(path);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(over, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("everything shows at once, nothing loops and recordings stay paused", async ({ page }) => {
+    await page.goto("/pricing");
+    for (const sel of [".pr-hero h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
+      const first = page.locator(sel).first();
+      await first.scrollIntoViewIfNeeded();
+      await expect(first).toHaveCSS("opacity", "1");
+    }
+    // the headline words are not blurred and the bill shows its final number
+    expect(await page.locator(".pr-te-w").first().evaluate((e) => getComputedStyle(e).filter)).not.toMatch(/blur\([1-9]/);
+    await expect(page.locator(".pr-calc-col").first()).toContainText("$600");
+    const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
+    expect(playing).toBe(0);
+    // the what-you-get list never moves on by itself
+    const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+    await tabs.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(5000);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+test("the lab page switches each section between its variants and keeps the choice in the address", async ({ page }) => {
+  await page.goto("/pricing/lab");
+  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
+  const bar = page.getByRole("group", { name: "Plans and free options variants" });
+  await bar.getByRole("button", { name: /^3/ }).click();
+  await expect(bar.getByRole("button", { name: /^3/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-part="plans"] .pr-ladder')).toBeVisible();
+  await expect(page).toHaveURL(/plans=3/);
+  await page.goto("/pricing/lab?compare=2");
+  await expect(page.locator('[data-part="compare"] .pr-cmp-switch')).toBeVisible();
+});

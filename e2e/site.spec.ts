@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { DOC_PATHS } from "../src/lib/docs";
 
 /** Picks an option of a tab row: the tab itself on wide screens, its dot in the phone stepper on phones. */
 async function pickTab(page: Page, isMobile: boolean, name: string) {
@@ -28,7 +29,7 @@ for (const { path, h1 } of pages) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(h1);
     await expect(page.locator(".early-cta a")).toBeVisible();
-    // the site names Takewon only: no company or personal site (Chowderr, 2026-11-21)
+    // the site names takewon only: no company or personal site (Chowderr, 2026-11-21)
     const html = await page.content();
     expect(html).not.toMatch(/Otaku Solutions|otakusolutions\.io|chowderr\.dev/i);
     await page.waitForTimeout(500);
@@ -560,7 +561,7 @@ test("the newer features each show a whole-window recording that plays on screen
     expect(b.width).toBeGreaterThan(14);
     expect(b.height).toBeGreaterThan(14);
   }
-  await expect(section.getByRole("list", { name: "Also in Takewon" }).getByRole("listitem")).toHaveCount(4);
+  await expect(section.getByRole("list", { name: "Also in takewon" }).getByRole("listitem")).toHaveCount(4);
   // the meeting apps sit side by side, Microsoft Teams next to Google Meet, each chip only as wide as its name
   const meet = section.getByRole("list", { name: /Meeting recordings.*: apps/ });
   const chips = await Promise.all(["Zoom", "Google Meet", "Microsoft Teams"].map((n) => meet.getByRole("listitem").filter({ hasText: n }).boundingBox()));
@@ -594,7 +595,7 @@ test("the engine section lays the five ways on one rail, ending on the shell, wi
   const items = ways.locator(".ways-list > li");
   await expect(items).toHaveCount(5);
   await expect(items.last()).toHaveClass(/ours/);
-  await expect(items.last()).toContainText("Takewon, the fine-tuned shell");
+  await expect(items.last()).toContainText("takewon, the fine-tuned shell");
   const boxes = await Promise.all((await items.all()).map((i) => i.boundingBox()));
   if (isMobile) {
     // one under another on a phone
@@ -614,7 +615,7 @@ test("the Editing with AI tab says what it costs today and what changes", async 
   await pickTab(page, isMobile, "Editing With AI");
   const panel = page.locator("#case-panel");
   await expect(panel).toContainText("Stop spending your AI limits on the same edit.");
-  await expect(panel.locator(".case-without")).toContainText("Without Takewon");
+  await expect(panel.locator(".case-without")).toContainText("Without takewon");
   await expect(panel.locator(".case-outs li")).toHaveCount(4);
 });
 
@@ -707,7 +708,7 @@ test("the early-access form asks a flood from one address to wait", async ({ pag
 // Old names are built from pieces so the repo-wide name check stays clean.
 const OLD_NAMES = new RegExp(["NCA (Toolkit )?Dash" + "board", "Kon" + "tifi", "Kon" + "tentifi"].join("|"), "i");
 
-test("the pages call the product Takewon, never the dashboard or an old name", async ({ page }) => {
+test("the pages call the product takewon, never the dashboard or an old name", async ({ page }) => {
   for (const path of ["/", "/pricing", "/about"]) {
     await page.goto(path);
     const text = await page.locator("body").innerText();
@@ -716,6 +717,18 @@ test("the pages call the product Takewon, never the dashboard or an old name", a
       expect(words, path).not.toMatch(/\bdashboard\b/i);
       expect(words, path).not.toMatch(OLD_NAMES);
     }
+  }
+});
+
+test("every page writes takewon lowercase, in its text, labels, title and share text", async ({ page }) => {
+  for (const path of ["/", "/pricing", "/about", "/privacy", "/terms", "/support", "/docs/ai-apps"]) {
+    await page.goto(path);
+    const text = await page.locator("body").innerText();
+    const labels = await page.$$eval("[aria-label], [alt], [title]", (els) => els.map((e) => [e.getAttribute("aria-label"), e.getAttribute("alt"), e.getAttribute("title")].filter(Boolean).join(" ")));
+    const meta = await page.$$eval("meta[content]", (els) => els.map((e) => e.getAttribute("content") ?? ""));
+    // "Takewon License" is the licence's own name, as its LICENSE file gives it
+    for (const words of [text, await page.title(), ...labels, ...meta]) expect(words, path).not.toMatch(/\bTakewon\b(?! License)/);
+    expect(await page.title(), path).toMatch(/takewon/);
   }
 });
 
@@ -742,7 +755,7 @@ test("the hero has no See the automations button", async ({ page }) => {
   await expect(page.locator(".hero-cta").getByText("See the automations")).toHaveCount(0);
 });
 
-test("the Also in Takewon cards fill every row, with no empty gap", async ({ page }) => {
+test("the Also in takewon cards fill every row, with no empty gap", async ({ page }) => {
   await page.goto("/");
   const grid = page.locator("ul.also");
   await grid.scrollIntoViewIfNeeded();
@@ -763,9 +776,9 @@ test("the Also in Takewon cards fill every row, with no empty gap", async ({ pag
 
 test("each page has its own share card and description", async ({ page, request }) => {
   const want = {
-    "/": { title: "Takewon: Your content, social media ready.", desc: /sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X/ },
-    "/about": { title: "About Takewon", desc: /Why Takewon exists/ },
-    "/pricing": { title: "Takewon pricing", desc: /Pay once and own your version of Takewon/ },
+    "/": { title: "takewon: Your content, social media ready.", desc: /sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X/ },
+    "/about": { title: "About takewon", desc: /Why takewon exists/ },
+    "/pricing": { title: "takewon pricing", desc: /Pay once and own your version of takewon/ },
   } as const;
   const images = new Set<string>();
   for (const [path, w] of Object.entries(want)) {
@@ -785,7 +798,7 @@ test("each page has its own share card and description", async ({ page, request 
       expect([png.readUInt32BE(16), png.readUInt32BE(20)], `${path} ${key}`).toEqual([1200, 630]);
       if (key === "og:image") images.add(url.pathname.split("?")[0]!);
     }
-    expect(await meta("og:image:alt"), path).toContain(w.title.replace("Takewon: ", ""));
+    expect(await meta("og:image:alt"), path).toContain(w.title.replace("takewon: ", ""));
   }
   expect(images.size).toBe(3);
 });
@@ -830,8 +843,10 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 });
 
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
-// and the licence note in the terms.
-for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/docs/ai-apps"]) {
+// and the licence note in the terms. Chowderr 2026-11-28: /pricing names it too (the free NCA Toolkit,
+// in the free options, the roadmap and the beta answer).
+// The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
+for (const path of ["/", "/beta", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -839,11 +854,65 @@ for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/docs/ai-
   });
 }
 
+// Chowderr 2026-11-27, "it seems like a step 4 is missing": the form has three steps, and the
+// progress bar and the closing steps had a blank fourth slot. Both now end at the last step.
+test("the form's progress bar and the closing steps end at the last step, with no empty slot", async ({ page }) => {
+  await page.goto("/pricing");
+  const steps = page.locator(".early-steps");
+  await steps.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const rows = await steps.evaluate((g) => {
+    const gw = g.getBoundingClientRect().width;
+    const byRow = new Map<number, number>();
+    for (const li of Array.from(g.children)) {
+      const r = li.getBoundingClientRect();
+      const key = Math.round(r.top);
+      byRow.set(key, (byRow.get(key) ?? 0) + r.width);
+    }
+    return [...byRow.values()].map((w) => gw - w);
+  });
+  expect(rows.length).toBeGreaterThan(0);
+  // each row's cards plus the gaps between them reach across the whole grid
+  for (const gap of rows) expect(gap).toBeLessThan(40);
+
+  await page.locator(".early-cta").getByRole("link", { name: "Join the beta" }).click();
+  const bar = page.locator("dialog[open] .ea-progress");
+  await expect(bar.locator("li")).toHaveCount(3);
+  const { right, end } = await bar.evaluate((b) => ({
+    right: b.getBoundingClientRect().right,
+    end: (b.lastElementChild as HTMLElement).getBoundingClientRect().right,
+  }));
+  // the last segment ends where the bar ends
+  expect(Math.abs(right - end)).toBeLessThanOrEqual(1);
+});
+
+test("every docs page answers and the index opens each one", async ({ page }) => {
+  for (const path of DOC_PATHS) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.locator("main a[href*='github.com']").count(), path).toBe(0);
+  }
+  await page.goto("/docs");
+  await page.getByRole("link", { name: "Install with your AI agent" }).click();
+  await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
+  await expect(page.locator(".doc-code")).toHaveCount(2);
+});
+
+test("the AI install prompts fit the page, with no box wider than the screen", async ({ page }) => {
+  await page.goto("/docs/install-with-ai");
+  const width = await page.evaluate(() => document.documentElement.clientWidth);
+  for (const box of await page.locator(".doc-code").all()) {
+    const b = (await box.boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+});
+
 test.describe("footer timeline", () => {
   const expected: Record<string, string[]> = {
     "/": ["Intro", "Proof", "How", "Once", "Ready-mades", "Around", "Try it", "Feeds", "Who", "Fees", "FAQ", "Beta", "End"],
-    "/pricing": ["Pricing", "Plans", "Beta", "End"],
-    "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
+    "/pricing": ["Pricing", "Plans", "Compare", "FAQ", "Beta", "End"],
+    "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
   };
 
   for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/docs/ai-apps"]) {

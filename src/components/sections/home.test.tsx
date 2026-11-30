@@ -15,7 +15,7 @@ describe("Hero", () => {
     const line = container.querySelector(".hero-sub.fill-text")!;
     expect(line).toHaveTextContent(/every new recording is filed, transcribed, cut and captioned by itself/);
     const marks = [...line.querySelectorAll(".hl")].map((w) => w.textContent);
-    expect(marks).toEqual(["ready-made automation", "filed, transcribed, cut and captioned", "server you own", "no AI tokens"]);
+    expect(marks).toEqual(["ready-made automation", "filed, transcribed, cut and captioned", "your own computer or a server you own", "no AI tokens"]);
     // only the first few words are filled when the page opens; the rest wait for the scroll
     const lit = line.querySelectorAll(".fw.on").length;
     expect(lit).toBeGreaterThan(0);
@@ -231,7 +231,7 @@ describe("the feeds section is clearly about the agent, and shows the brand", ()
   it("wears a robot agent badge and says every clip comes out in your brand", () => {
     const { container } = render(<PlatformExpert />);
     const badge = container.querySelector(".agent-badge")!;
-    expect(badge).toHaveTextContent("Takewon’s agent");
+    expect(badge).toHaveTextContent("takewon’s agent");
     expect(badge.querySelector("svg.lucide-bot")).not.toBeNull();
     expect(container.querySelector(".sec-head")).toHaveTextContent("your caption style, logo, colours and font");
     expect([...container.querySelectorAll(".shift-brand li")].map((l) => l.textContent?.trim())).toEqual([
@@ -250,7 +250,7 @@ describe("the ask straight after the scene", () => {
     const { container } = render(<MidCta />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Use AI once. Every recording after that runs by itself.");
     expect(container.querySelector("p")).toHaveTextContent("Build your content factory once");
-    expect(container.querySelector("p")).toHaveTextContent("server or an always-on machine you own");
+    expect(container.querySelector("p")).toHaveTextContent("runs on your own computer or a server you own");
     expect(screen.getByRole("link", { name: "Join the beta" })).toHaveAttribute("href", "#early");
     expect(container.textContent).not.toMatch(/Set it up once|no server required/i);
   });

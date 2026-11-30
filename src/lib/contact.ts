@@ -8,19 +8,19 @@ export const TALKS = {
   kinn: "https://claude.ai/artifact/6Eub1y5ZXra6K9FbhypK2H",
 } as const;
 
-/** The company that builds and runs Takewon, as the legal pages name it. */
+/** The company that builds and runs takewon, as the legal pages name it. */
 export const COMPANY = "Otaku Solutions";
 
-/** Where AI chat apps connect to Takewon. */
+/** Where AI chat apps connect to takewon. */
 export const MCP_URL = "https://mcp.takewon.com/mcp";
 
 /** The dashboard's address. */
 export const APP_URL = "https://app.takewon.com";
 
-/** The date the privacy policy, terms and support pages last changed. */
+/** The date the privacy policy and support pages last changed. */
 export const LEGAL_UPDATED = "2026-11-23";
 
-/** The date the terms last changed: the licence section moved to source-available terms. */
+/** The date the terms last changed: the refund rule, then the licence section moved to source-available terms. */
 export const TERMS_UPDATED = "2026-11-29";
 
 /** The privacy policy changes on its own dates; it says so at the top. */
