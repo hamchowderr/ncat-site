@@ -108,4 +108,10 @@ describe("Early access close", () => {
     expect(container.querySelector("dialog")).toHaveAttribute("open");
     expect(container).not.toHaveTextContent(/no server required/i);
   });
+
+  it("says takewon is in a closed beta, not an early access list", () => {
+    const out = FAQ.find((x) => x.q === "Is it out yet?")!;
+    expect(String(out.a)).toMatch(/closed beta/);
+    expect(String(out.a)).not.toMatch(/early access list/);
+  });
 });
