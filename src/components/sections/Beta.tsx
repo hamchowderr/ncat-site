@@ -12,17 +12,17 @@ const APP_HOST = APP_URL.replace("https://", "");
 export const GETS: { title: string; body: string }[] = [
   {
     title: "The full app, early",
-    body: "Ready-made automations you switch on, the agent that sets up your own, your library with transcripts, captions, clips for each platform and hand-off to your editor.",
+    body: "Ready-made automations you switch on, the agent that sets up your own, your library with transcripts, captions, clips for each platform, effects, edit styles, thumbnails, carousels and hand-off to your editor.",
   },
   { title: "Free while it’s in beta", body: "No card and no trial clock. You use takewon for nothing while we build it together." },
-  { title: "A direct line to me", body: "Questions and problems come straight to me, and I answer every one myself." },
+  { title: "A direct line to me", body: "Ask a question or report a problem from Get Help in the app. It comes straight to me, and I answer every one myself." },
   { title: "A say in what’s built next", body: "What testers run into decides what I build next." },
 ];
 
 /** What the beta asks of a tester in return. */
 export const ASKS: { title: string; body: string }[] = [
   { title: "Use it on real content", body: "Your actual recordings, podcasts, streams or client work, not a test file. That’s where the real problems show up." },
-  { title: "Tell me what breaks", body: "And what’s missing, confusing or slow. A quick email or a reply to one of mine is plenty." },
+  { title: "Tell me what breaks", body: "And what’s missing, confusing or slow. Report a Problem in the app, a quick email or a reply to one of mine is plenty." },
   { title: "Maybe a short call", body: "If you’re up for it, a short call so I can see how you work. Never required." },
 ];
 
@@ -61,10 +61,16 @@ export const ROADMAP: { stage: string; note: string; items: string[] }[] = [
       "Your library, with a transcript for every upload",
       "Captions, including translated captions",
       "Clips made for each platform",
+      "Best moments, each with a virality score",
+      "Clean-up of pauses and retakes, with J-cuts and a sync check",
+      "Effects and edit styles, with kits for captions, titles, transitions and sounds",
+      "Thumbnails and carousels in your brand",
       "Export to Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut",
       "Recordings that come in from Zoom, Google Meet and Microsoft Teams",
       "Approvals before anything goes out",
       "AI apps connected through the MCP server",
+      "The desktop app, which brings in recordings from this computer",
+      "Get Help, with questions answered by me",
     ],
   },
   {
