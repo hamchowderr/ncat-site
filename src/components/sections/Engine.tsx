@@ -26,7 +26,7 @@ export const WAYS: { name: string; how: string; leaves: string; ours?: boolean }
     leaves: "Just that one job, without the builder, imports, teams, approvals or the agent.",
   },
   {
-    name: "Takewon, the fine-tuned shell",
+    name: "takewon, the fine-tuned shell",
     how: "Switch on ready-made automations, or describe a new one and the agent sets it up.",
     leaves: "Recordings come in, get processed, wait for your yes and land organized, on brand, with no AI used per video.",
     ours: true,
@@ -52,8 +52,8 @@ export function Engine() {
               FFmpeg underneath. It has cut, resized, captioned and converted video for over 20 years, and it costs nothing to run.
             </p>
             <p>
-              Free, open-source tools put FFmpeg and transcription to work on your own server, but on their own they have no screens:
-              no accounts, no schedule, nothing that runs on its own. Takewon is the fine-tuned shell we built around them, so the engine runs your
+              Free, open-source tools put FFmpeg and transcription to work on your own computer or a server you own, but on their own they have no screens:
+              no accounts, no schedule, nothing that runs on its own. takewon is the fine-tuned shell we built around them, so the engine runs your
               content by itself. You pay for the shell, never for the processing.
             </p>
           </Reveal>

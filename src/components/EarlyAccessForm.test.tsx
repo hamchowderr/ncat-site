@@ -92,7 +92,7 @@ describe("EarlyAccessForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<EarlyAccessForm />);
     fillAll();
-    const box = screen.getByRole("checkbox", { name: /Send me Takewon news now and then/ });
+    const box = screen.getByRole("checkbox", { name: /Send me takewon news now and then/ });
     expect(box).not.toBeChecked();
     fireEvent.click(box);
     fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));

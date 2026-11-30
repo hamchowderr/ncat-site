@@ -18,7 +18,7 @@ describe("sendMail", () => {
     expect(url).toBe("https://api.tosend.com/v2/emails");
     expect((init.headers as Record<string, string>).Authorization).toBe("Bearer tsend_key");
     expect(JSON.parse(String(init.body))).toMatchObject({
-      from: { email: "site@takewon.com", name: "Takewon site" },
+      from: { email: "site@takewon.com", name: "takewon site" },
       to: [{ email: "ava@studio.co" }],
       subject: "Hi",
     });

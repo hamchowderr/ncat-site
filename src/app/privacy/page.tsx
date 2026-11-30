@@ -3,7 +3,7 @@ import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
   "Privacy Policy",
-  "What Takewon collects, why, who helps run it, how long it is kept, and how to see, change or delete it.",
+  "What takewon collects, why, who helps run it, how long it is kept, and how to see, change or delete it.",
   "/privacy",
 );
 
@@ -14,8 +14,8 @@ export default function PrivacyPage() {
       updated={PRIVACY_UPDATED}
       lead={
         <>
-          {COMPANY} builds and runs Takewon. This page says what we collect when you use takewon.com, the Takewon dashboard at{" "}
-          {APP_URL.replace("https://", "")} and the Takewon connector for AI chat apps, what we do with it, and what you can do about it.
+          {COMPANY} builds and runs takewon. This page says what we collect when you use takewon.com, the takewon dashboard at{" "}
+          {APP_URL.replace("https://", "")} and the takewon connector for AI chat apps, what we do with it, and what you can do about it.
         </>
       }
     >
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Agent chats</td>
-            <td>What you ask the Takewon agent and what it answers, in the dashboard or a team chat app</td>
+            <td>What you ask the takewon agent and what it answers, in the dashboard or a team chat app</td>
             <td>To answer you and keep the conversation going</td>
           </tr>
           <tr>
@@ -82,39 +82,39 @@ export default function PrivacyPage() {
           <tr>
             <td>Messages to us</td>
             <td>Beta applications, questions and problems you send from Get Help, emails to {CONTACT_EMAIL}, videos you try on the website</td>
-            <td>To answer you and show you what Takewon does</td>
+            <td>To answer you and show you what takewon does</td>
           </tr>
           <tr>
             <td>Product news</td>
             <td>Your email address, if you ticked the box and confirmed it</td>
-            <td>To send occasional news about Takewon, until you unsubscribe</td>
+            <td>To send occasional news about takewon, until you unsubscribe</td>
           </tr>
         </tbody>
       </table>
       <p>
-        We do not sell your information, use it for advertising, or use your content to train AI models. We only use it to run Takewon for you.
+        We do not sell your information, use it for advertising, or use your content to train AI models. We only use it to run takewon for you.
       </p>
 
       <h2 data-clip="AI apps">AI chat apps</h2>
       <p>
-        When you connect an AI chat app (such as Claude or ChatGPT) to Takewon, that app sends us only what it needs for the tool it calls: for example
+        When you connect an AI chat app (such as Claude or ChatGPT) to takewon, that app sends us only what it needs for the tool it calls: for example
         which automation to start or which approval to decide. It can only reach the team you chose when you allowed it, and only what your account
         can do there. What you type into that app is handled by the app&apos;s maker under their own privacy policy; we never ask the app for your chat
         history or other conversations. You can remove an app&apos;s access at any time under Settings, Integrations, AI Apps in the dashboard.
       </p>
 
-      <h2 data-clip="Helpers">Who helps us run Takewon</h2>
-      <p>We share information only with the services that run Takewon for us, and only what each one needs:</p>
+      <h2 data-clip="Helpers">Who helps us run takewon</h2>
+      <p>We share information only with the services that run takewon for us, and only what each one needs:</p>
       <ul>
         <li>
           <strong>Hosting:</strong> Vercel (the website and dashboard), Hostinger (the servers that store data and process media), Cloudflare (domain
           names).
         </li>
         <li>
-          <strong>Storage:</strong> the file storage your team connects, or ours if your team uses Takewon&apos;s.
+          <strong>Storage:</strong> the file storage your team connects, or ours if your team uses takewon&apos;s.
         </li>
         <li>
-          <strong>AI:</strong> Anthropic, which runs the model behind the Takewon agent. Your chats with the agent, and the details of your work it needs
+          <strong>AI:</strong> Anthropic, which runs the model behind the takewon agent. Your chats with the agent, and the details of your work it needs
           to answer, are sent to it.
         </li>
         <li>
@@ -142,7 +142,7 @@ export default function PrivacyPage() {
         <li>Videos tried on the website: deleted after 7 days.</li>
         <li>Security records: only as long as they are needed to keep accounts safe.</li>
       </ul>
-      <p>If you run your own copy of Takewon on your own server, your data stays there and this policy covers only what you send us directly.</p>
+      <p>If you run your own copy of takewon on your own computer or a server you own, your data stays there and this policy covers only what you send us directly.</p>
 
       <h2 data-clip="Choices">Your choices</h2>
       <p>
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 data-clip="Children">Children</h2>
-      <p>Takewon is not for children under 13, and we do not knowingly collect their information.</p>
+      <p>takewon is not for children under 13, and we do not knowingly collect their information.</p>
 
       <h2 data-clip="Changes">Changes</h2>
       <p>If we change this policy, we update the date at the top, and we email account holders about any change that matters.</p>

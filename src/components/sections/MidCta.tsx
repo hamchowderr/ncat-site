@@ -82,8 +82,8 @@ export function MidCta() {
           <FactoryLine />
           <h2 id="mid-cta-title">Use AI once. Every recording after that runs by itself.</h2>
           <p>
-            Build your content factory once. From then on it runs on a server or
-            an always-on machine you own, with no fee for each video.
+            Build your content factory once. From then on it runs on your own computer or a server you own, with no
+            fee for each video.
           </p>
           <a className="btn primary" href="#early">
             Join the beta

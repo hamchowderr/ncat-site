@@ -14,7 +14,7 @@ export const GETS: { title: string; body: string }[] = [
     title: "The full app, early",
     body: "Ready-made automations you switch on, the agent that sets up your own, your library with transcripts, captions, clips for each platform, effects, edit styles, thumbnails, carousels and hand-off to your editor.",
   },
-  { title: "Free while it’s in beta", body: "No card and no trial clock. You use Takewon for nothing while we build it together." },
+  { title: "Free while it’s in beta", body: "No card and no trial clock. You use takewon for nothing while we build it together." },
   { title: "A direct line to me", body: "Ask a question or report a problem from Get Help in the app. It comes straight to me, and I answer every one myself." },
   { title: "A say in what’s built next", body: "What testers run into decides what I build next." },
 ];
@@ -29,12 +29,12 @@ export const ASKS: { title: string; body: string }[] = [
 /** What happens after someone applies, in order. */
 export const AFTER: { title: string; body: string }[] = [
   { title: "I read your application", body: "Every one, myself. I invite a few people at a time so I can help each of them properly." },
-  { title: "You get an invite email", body: "It comes from Takewon and has the link to create your account." },
+  { title: "You get an invite email", body: "It comes from takewon and has the link to create your account." },
   { title: "You create your account", body: `With the email you were invited on, at ${APP_HOST}. Only invited addresses can sign up during the beta.` },
-  { title: "A short email on day 3", body: "Takewon sends one automatic email three days in, asking how it’s going and what got in your way." },
+  { title: "A short email on day 3", body: "takewon sends one automatic email three days in, asking how it’s going and what got in your way." },
 ];
 
-/** The goal behind Takewon, said in three plain parts. These don't change between releases. */
+/** The goal behind takewon, said in three plain parts. These don't change between releases. */
 export const AIMS: { title: string; body: string }[] = [
   {
     title: "It runs by itself",
@@ -46,7 +46,7 @@ export const AIMS: { title: string; body: string }[] = [
   },
   {
     title: "It’s yours",
-    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own server.",
+    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own computer or a server you own.",
   },
 ];
 
@@ -56,7 +56,7 @@ export const ROADMAP: { stage: string; note: string; items: string[] }[] = [
     stage: "Live in the beta",
     note: "Hosted for you, ready the day you’re invited.",
     items: [
-      `Takewon, hosted for you at ${APP_HOST}`,
+      `takewon, hosted for you at ${APP_HOST}`,
       "Ready-made automations, plus the agent that builds your own",
       "Your library, with a transcript for every upload",
       "Captions, including translated captions",
@@ -88,14 +88,14 @@ export const ROADMAP: { stage: string; note: string; items: string[] }[] = [
   },
   {
     stage: "Not planned",
-    note: "Takewon works on footage and audio you really recorded.",
+    note: "takewon works on footage and audio you really recorded.",
     items: ["Text-to-video", "AI dubbing", "AI avatars"],
   },
 ];
 
 export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "What does the beta cost?", a: "Nothing. There’s no card to enter and no trial that runs out." },
-  { q: "How long does the beta run?", a: "There’s no end date yet. It runs until Takewon is ready to launch." },
+  { q: "How long does the beta run?", a: "There’s no end date yet. It runs until takewon is ready to launch." },
   {
     q: "What happens to my files?",
     a: "They stay in your account, and you can download them at any time. You can delete your account and everything in it yourself, from Settings.",
@@ -106,11 +106,11 @@ export const BETA_FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Do I need my own server for the beta?",
-    a: `No. Beta testers use Takewon at ${APP_HOST}, and it runs for you. Running it on your own server comes with the one-time purchase.`,
+    a: `No. Beta testers use takewon at ${APP_HOST}, and it runs for you. Running it on your own computer or a server you own comes with the one-time purchase.`,
   },
   {
     q: "Can I see the code?",
-    a: "Yes. Takewon is source-available: anyone can read the code, and an owned copy can be changed and run for your own business. It isn’t open source, so it can’t be resold or hosted for others, and paid features need a licence key.",
+    a: "Yes. takewon is source-available: anyone can read the code, and an owned copy can be changed and run for your own business. It isn’t open source, so it can’t be resold or hosted for others, and paid features need a licence key.",
   },
   {
     q: "Can I just sign up?",
@@ -174,11 +174,11 @@ export function BetaHero() {
           <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
         </p>
         <h1 id="beta-title">
-          Help build <span className="about-wall">Takewon</span>.
+          Help build <span className="about-wall">takewon</span>.
         </h1>
         <p className="beta-motto">Your content, social media ready.</p>
         <p className="beta-lede">
-          Takewon is free while it’s in beta. I’m inviting testers a few at a time to run it on real content and shape what comes next.
+          takewon is free while it’s in beta. I’m inviting testers a few at a time to run it on real content and shape what comes next.
         </p>
         <div className="beta-hero-cta">
           <a className="btn primary lg" href="#early">
@@ -233,7 +233,7 @@ export function BetaDeal() {
         <Reveal className="sec-head">
           <p className="beta-eyebrow">The deal</p>
           <h2 id="deal-title">What the beta is</h2>
-          <p>A small group using Takewon early, for free, in exchange for honest feedback.</p>
+          <p>A small group using takewon early, for free, in exchange for honest feedback.</p>
         </Reveal>
         <div className="beta-deal">
           <div>

@@ -10,7 +10,7 @@ import { ROADMAP } from "@/components/sections/Beta";
 describe("the beta page", () => {
   it("has one heading and the motto, word for word", () => {
     render(<BetaPage />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Help build Takewon.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Help build takewon.");
     expect(document.body.textContent).toContain("Your content, social media ready.");
   });
 
