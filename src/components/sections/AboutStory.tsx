@@ -39,7 +39,7 @@ export const CHAPTERS: { n: string; when: string; title: string; body: string; s
     n: "05",
     when: "Which is why",
     title: "takewon is the missing piece",
-    body: "The engine has no interface. You either wire it up in n8n or write scripts. takewon is the fine-tuned shell around it: ready-made automations, an agent that sets up new ones, review before anything goes out. You pay once and own your version.",
+    body: "The engine has no interface. You either wire it up in n8n or write scripts. takewon is the fine-tuned shell around it: ready-made automations, an agent that sets up new ones, review before anything goes out. Its code is source-available.",
     scene: "shell",
   },
 ];
@@ -174,7 +174,7 @@ export function AboutQuote() {
   return (
     <section data-clip="Quote" className="about-quote" aria-label="What creators told me">
       <div className="wrap">
-        <FillText className="about-fill" text="After every talk I heard the same thing: creators don’t want to [rent one more tool]. So you pay once and [own your version]." />
+        <FillText className="about-fill" text="After every talk I heard the same thing: creators don’t want to [rent one more tool]. So takewon is [source-available] and runs on [your own computer]." />
       </div>
     </section>
   );

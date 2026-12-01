@@ -1,11 +1,11 @@
 /**
- * The buyer docs. Every page is on this site; nothing links to the code repository, which is
- * private to buyers (Chowderr, 2026-11-27). Content is adapted in plain words from the app's own
+ * The buyer docs. Every page is on this site; nothing links out to the code repository
+ * (Chowderr, 2026-11-27; the code is source-available since 2026-11-29). Content is adapted in plain words from the app's own
  * guides (docs/self-hosting.md, docs/desktop-app.md, docs/webhooks.md, docs/install-with-ai.md).
  */
 
 /** The date the docs pages last changed. */
-export const DOCS_UPDATED = "2026-11-27";
+export const DOCS_UPDATED = "2026-12-01";
 
 export type DocLink = { path: string; title: string; what: string };
 export type DocGroup = { id: string; title: string; docs: DocLink[] };
@@ -15,7 +15,10 @@ export const DOC_GROUPS: DocGroup[] = [
   {
     id: "start",
     title: "Before you start",
-    docs: [{ path: "/docs/requirements", title: "What you need", what: "The computer it needs, the storage, the model key and the addresses." }],
+    docs: [
+      { path: "/docs/editions", title: "Choose how to use takewon", what: "Hosted or your own copy, and the free Community edition or the paid licence key." },
+      { path: "/docs/requirements", title: "What you need", what: "The computer it needs, the storage, the model key and the addresses." },
+    ],
   },
   {
     id: "install",

@@ -39,7 +39,7 @@ export default function InstallServerPage() {
           The same minimum as a computer: 4 cores, 8 GB of memory and 60 GB of free SSD disk. See <Link href="/docs/requirements">What you need</Link>.
         </li>
         <li>Any Linux server, Intel, AMD or ARM, with SSH access and sudo. Nothing else runs there, so takewon can use every core.</li>
-        <li>Docker Engine with the Compose plugin, started at boot, plus git, curl, openssl and the GitHub CLI.</li>
+        <li>Docker Engine with the Compose plugin, started at boot, plus git, curl and openssl.</li>
         <li>HTTPS in front of it: Coolify, Caddy, Traefik or nginx, or a Cloudflare Tunnel with no ports opened.</li>
         <li>A domain where you can add DNS records, your storage bucket and an Anthropic key.</li>
       </ul>
@@ -54,10 +54,9 @@ export default function InstallServerPage() {
 
       <h2>2. Get the code</h2>
       <p>
-        Sign in to the GitHub CLI with the account that has your invitation, then clone the repository. On a server without a browser, the sign in shows
-        a one time code to enter at github.com/login/device.
+        Clone the repository. The code is source-available, so no sign in is needed.
       </p>
-      <DocCode label="Get the code" code={"gh auth login --hostname github.com --git-protocol https\ncd ~ && gh repo clone hamchowderr/takewon && cd takewon"} />
+      <DocCode label="Get the code" code={"cd ~ && git clone https://github.com/hamchowderr/takewon.git && cd takewon"} />
 
       <h2>3. Fill in the settings file</h2>
       <p>

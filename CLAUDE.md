@@ -1,6 +1,6 @@
 # ncat-site
 
-Marketing website for takewon. The dashboard itself is the private `ncat-dash` repo; buyers get that repo, never this one.
+Marketing website for takewon. The app itself is the source-available `takewon` repo (public; buyers get a licence key for its paid features). This repo is never shared.
 
 ## Stack
 - Next.js 16 App Router, React 19, TypeScript, pnpm. Plain CSS in `src/app/globals.css` (design tokens on `:root`); no Tailwind.

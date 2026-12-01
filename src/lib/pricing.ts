@@ -5,6 +5,8 @@
  * owner's server wording applied.
  */
 
+import { CODE_URL } from "@/lib/contact";
+
 /** Shown in place of the founding price until the owner sets it. Never struck through. */
 export const FOUNDING_PRICE = "[FOUNDING_PRICE]";
 export const LIST_PRICE = 1500;
@@ -15,9 +17,9 @@ export const FOUNDING_ENDS_LABEL = "Mon Nov 30, 11:59 PM PT";
 
 export const SERVER_LINE = "Runs on your own computer, or on a server you own.";
 /** What the one-time purchase is (owner, 2026-11-28): the code, never where it runs. */
-export const PURCHASE_LINE = "The one-time purchase gets you takewon itself: the code.";
+export const PURCHASE_LINE = "The one-time purchase is a licence key that turns on the paid features in your own copy.";
 
-export const HERO_TITLE = "Pay once. Own your version.";
+export const HERO_TITLE = "Read the code. Run it on your own computer.";
 export const HERO_LEDE =
   "After every talk I heard the same thing: creators don’t want to rent one more tool. So this is a one-time purchase, not a subscription. The engine underneath is free and open source, so you never pay for processing, only for the fine-tuned shell that runs it.";
 
@@ -54,6 +56,12 @@ export const HOSTED_PLAN = {
 } as const;
 
 export const RUNGS = [
+  {
+    name: "Community edition",
+    status: "Free",
+    text: "Free under the Sustainable Use License. Runs on your own computer, or on a server you own, for one person per team.",
+    link: { label: "Get the code on GitHub", href: CODE_URL },
+  },
   {
     name: "The editing engine",
     status: "Free",
@@ -121,7 +129,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
   {
     group: "The software",
     title: "Your own copy of takewon",
-    text: "Runs on your own Mac, Windows or Linux computer, or on a server you own. Automations run while that machine is on.",
+    text: "Runs on your own Mac, Windows or Linux computer through the desktop app, or on a server you own. Automations run while that machine is on.",
     status: "Beta",
     media: { kind: "video", src: "/media/live-run.mp4", poster: "/media/live-run.jpg", label: "A run in takewon: each step lights up as it finishes" },
   },
@@ -134,8 +142,8 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     status: "Included",
     media: art("skills"),
   },
-  { group: "The software", title: "The private code repository", text: "Access to the private code repository once you buy.", status: "Included", media: art("repo") },
-  { group: "The software", title: "Updates for good", text: "Every update, for good, when you buy at the founding price.", status: "Included", media: art("updates") },
+  { group: "The software", title: "The full source code", text: "Read and change every line. takewon is source-available, and your licence key unlocks the paid features.", status: "Included", media: art("repo") },
+  { group: "The software", title: "Updates", text: "Updates are included, for now.", status: "Included", media: art("updates") },
   { group: "The software", title: "A written licence for client work", text: "A written licence that lets you run takewon for your clients.", status: "Included", media: art("licence") },
   {
     group: "What it does",
@@ -201,7 +209,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     status: "Beta",
     media: feature("editors", "Cuts opening in an editor"),
   },
-  { group: "What it does", title: "Your brand, set once", text: "Logo, colour, font and music are saved in settings and used by every step that needs them.", status: "Beta", media: feature("brand", "Setting your brand once") },
+  { group: "What it does", title: "Brand kits", text: "A brand kit for your team and one for each client: logo, colours, fonts and music, used by every step that needs them.", status: "Beta", media: feature("brand", "Setting your brand once") },
   { group: "What it does", title: "Caption style presets", text: "Caption styles to pick from, used on every clip.", status: "Included", media: image("/media/pricing/caption-presets.jpg", "The Captions page with its caption styles") },
   {
     group: "What it does",
@@ -313,19 +321,18 @@ export const AI_PLANS = [
   { id: "max", name: "Claude Max", perYear: 1200, note: "from $100 a month" },
 ] as const;
 export const AI_PLAN_SOURCE = "Claude Pro is $200 a year billed up front, Claude Max starts at $100 a month (claude.com/pricing). Each person editing needs their own plan. Tools sold on top of the plan are not counted.";
-export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 list price; the founding price is lower.";
+export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 price.";
 
 export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
-  { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code." },
-  { q: "What is the founding price?", a: `${FOUNDING_PRICE}, paid once, until ${FOUNDING_ENDS_LABEL}. After that takewon is ${LIST_PRICE_LABEL}, paid once.` },
+  { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy." },
   {
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content. You never pay for the processing itself.",
   },
-  { q: "What does “own it” mean?", a: "You pay once and get a licence key for your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team." },
+  { q: "What do I pay for?", a: "A one-time licence key that turns on the paid features in your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The paid features are team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team." },
   { q: "Can I read and change the code?", a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan." },
-  { q: "Where does it run?", a: "On your own computer, or on a server you own. Automations run while that machine is on, so one that stays on runs them while you sleep." },
+  { q: "Where does it run?", a: "On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that machine is on, so one that stays on runs them while you sleep." },
   { q: "How does setup help work?", a: "By email, until it runs. The address arrives in your purchase email." },
   { q: "What about the hosted version?", a: "It is what beta testers use today, at app.takewon.com: we run takewon for you. You will pay for what you process with credits, with starting credits included for now. Details are coming." },
   { q: "Can I finish a clip in my own editor?", a: "Yes. An Export for editors step makes timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro with every cut adjustable, plus CapCut-ready clip packs, because CapCut can’t import a timeline. Caption files come with them." },
@@ -353,9 +360,9 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
   {
     id: "founding",
     when: "Now",
-    title: "The founding purchase",
-    text: `${PURCHASE_LINE} ${FOUNDING_PRICE} until ${FOUNDING_ENDS_LABEL}, then ${LIST_PRICE_LABEL}, paid once.`,
-    items: ["Updates for good at the founding price", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
+    title: "The one-time licence key",
+    text: `${PURCHASE_LINE} ${LIST_PRICE_LABEL}, paid once.`,
+    items: ["Updates included, for now", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
   },
   {
     id: "editions",

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
 import { Reveal } from "@/components/Reveal";
 export const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is in a closed beta. Apply on the beta page and you’ll get an invite as places open." },
@@ -16,15 +16,20 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How is this different from Opus Clip and other clipping apps?",
-    a: "Those apps sell AI editing one video at a time and charge per minute or credit for it. Most of that work is plain editing that doesn’t need AI. Here you set the job up once on a canvas you can read, your content stays organized in your own storage, and every new upload is handled the same way with no fee per video. Anything left over goes to your editing app or your editor. And you own it.",
+    a: "Those apps sell AI editing one video at a time and charge per minute or credit for it. Most of that work is plain editing that doesn’t need AI. Here you set the job up once on a canvas you can read, your content stays organized in your own storage, and every new upload is handled the same way with no fee per video. Anything left over goes to your editing app or your editor. And you can read every line of its code.",
   },
   {
-    q: "What does “own it” mean?",
-    a: "You pay once and get a licence key for your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team.",
+    q: "What do I pay for?",
+    a: "A one-time licence key that turns on the paid features in your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The paid features are team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team.",
   },
   {
     q: "Can I read and change the code?",
-    a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan.",
+    a: (
+      <>
+        Yes. The code is on <a href={CODE_URL}>GitHub</a>. You can change it and run it for your own business, but not resell it or host it for
+        others. See <a href="/licence">Licence</a>.
+      </>
+    ),
   },
   {
     q: "Where does the AI come in?",

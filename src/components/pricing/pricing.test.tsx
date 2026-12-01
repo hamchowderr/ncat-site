@@ -3,12 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 // the whole page renders many motion pieces; give each test room on a busy machine
 vi.setConfig({ testTimeout: 30_000 });
-import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
+import { CODE_URL } from "@/lib/contact";
+import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_ENDS_AT, FOUNDING_ENDS_LABEL, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
 import { LAB, PricingLab, PricingSections } from "./Lab";
 
 /** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
 const LIVE = [
-  "Pay once. Own your version.",
+  "Read the code. Run it on your own computer.",
   "After every talk I heard the same thing: creators don’t want to rent one more tool.",
   "you never pay for processing, only for the fine-tuned shell that runs it",
   "Self-hosted",
@@ -47,13 +48,21 @@ describe("pricing page", () => {
     expect(screen.getAllByRole("link", { name: "Join the beta" }).length).toBeGreaterThan(0);
   });
 
-  it("shows the list price and the founding placeholder, never struck through", () => {
-    const { container } = render(<PricingSections />);
-    expect(container.textContent).toContain(FOUNDING_PRICE);
-    expect(container.textContent).toContain("$1,500");
-    expect(container.textContent).toContain("Mon Nov 30, 11:59 PM PT");
-    expect(container.querySelector("s, del, strike")).toBeNull();
-    for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
+  it("after the founding offer ended, shows only the list price and no ended date, never struck through", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(Date.parse(FOUNDING_ENDS_AT) + 60_000);
+      const { container } = render(<PricingSections />);
+      expect(container.textContent).toContain("$1,500");
+      expect(container.textContent).not.toContain(FOUNDING_PRICE);
+      // Chowderr 2026-12-01: the ended offer's date is gone from the FAQ and the roadmap
+      expect(container.textContent).not.toContain(FOUNDING_ENDS_LABEL);
+      expect(container.textContent).not.toContain("What is the founding price?");
+      expect(container.querySelector("s, del, strike")).toBeNull();
+      for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("lists what you get with a status on every part", () => {
@@ -71,14 +80,14 @@ describe("pricing page", () => {
     const titles = GET.map((g) => g.title);
     expect(new Set(titles).size).toBe(titles.length);
     // direction B on the 42 board, which the owner liked
-    for (const t of ["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team", "Export to your editor", "The private code repository", "Setup help by email from Chowderr", "Docs and AI install instructions", "A 4-week group cohort, recorded", "Posting to the networks"])
+    for (const t of ["Your own copy of takewon", "Unlimited runs, no meter", "One price for your whole team", "Export to your editor", "The full source code", "Setup help by email from Chowderr", "Docs and AI install instructions", "A 4-week group cohort, recorded", "Posting to the networks"])
       expect(titles, t).toContain(t);
     // every feature recording on the home page has its part
     const srcs = GET.map((g) => (g.media.kind === "video" ? g.media.src : ""));
     for (const v of ["templates", "runs", "review", "editors", "brand", "files", "alerts", "schedule", "zoom", "library", "calendar", "moments", "follow", "steps", "mcp"])
       expect(srcs, v).toContain(`/media/features/${v}.mp4`);
     // the offer items from the brief
-    for (const t of ["Updates for good", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
+    for (const t of ["Updates", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
       expect(titles, t).toContain(t);
     // owner 2026-11-28: everything a buyer gets is "Included"; only software features carry Beta or Not built yet
     expect(GET.some((g) => g.status === "[status]")).toBe(false);
@@ -90,19 +99,34 @@ describe("pricing page", () => {
     expect(Array.from(container.querySelectorAll(".pr-get-group")).map((e) => e.textContent)).toEqual(["The software", "What it does", "Getting it running", "Learning it", "Guarantee"]);
   });
 
+  it("says your own copy runs through the desktop app, and names brand kits", () => {
+    const own = GET.find((g) => g.title === "Your own copy of takewon")!;
+    expect(own.text).toContain("desktop app");
+    expect(PRICING_FAQ.find((f) => f.q === "Where does it run?")!.a).toContain("desktop app");
+    const titles = GET.map((g) => g.title);
+    expect(titles).toContain("Brand kits");
+    expect(titles).not.toContain("Your brand, set once");
+  });
+
   it("says the engine is free and that we help anyone set it up, beta testers included", () => {
     const { container } = render(<PricingSections />);
     const text = container.textContent ?? "";
-    expect(RUNGS[0]!.name).toBe("The editing engine");
+    expect(RUNGS.find((r) => r.name === "The editing engine")).toBeDefined();
     expect(text).toMatch(/we help you set it up by email, beta testers included/);
     expect(text).toMatch(/the free NCA Toolkit/);
     expect(GET.find((g) => g.title === "Help setting up the free engine")!.status).toBe("Included");
   });
 
+  it("offers the free Community edition first, with a link to the code", () => {
+    const { container } = render(<PricingSections />);
+    expect(RUNGS[0]!.name).toBe("Community edition");
+    expect(container.querySelector(`a.pr-rung-link[href="${CODE_URL}"]`)).toHaveTextContent("Get the code on GitHub");
+  });
+
   it("answers where beta testers run it in the owner's words, with no bare No", () => {
     const f = PRICING_FAQ.find((x) => x.q === "Where do beta testers run it?")!;
     expect(f.a).toBe(
-      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code.",
+      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy.",
     );
     expect(f.a).not.toMatch(/^No\b|\bTakewon\b/);
   });

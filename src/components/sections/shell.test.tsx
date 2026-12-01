@@ -105,7 +105,7 @@ describe("FAQ and pricing", () => {
         <HeroStage />
       </>,
     );
-    expect(container).toHaveTextContent(/You pay once for the shell around it, never for the processing/);
+    expect(container).toHaveTextContent(/You pay for a licence key for the shell around it, never for the processing/);
     expect(container).toHaveTextContent(/never pay for processing, only for the fine-tuned shell/);
     // Chowderr 2026-11-28: $1,500 paid once, the founding price a placeholder until it is set
     expect((container.textContent!.match(/\$\d[\d,]*\d/g) ?? []).every((p) => p === "$1,500")).toBe(true);
