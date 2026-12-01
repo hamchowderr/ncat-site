@@ -6,6 +6,7 @@ import {
   siDavinciresolve,
   siFacebook,
   siFfmpeg,
+  siGithub,
   siInstagram,
   siSpotify,
   siTiktok,
@@ -49,6 +50,7 @@ export const icons = {
   ffmpeg: siFfmpeg,
   claude: siClaude,
   resolve: siDavinciresolve,
+  github: siGithub,
 };
 
 /** One logo by key, whichever source it comes from. */

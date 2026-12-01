@@ -65,7 +65,7 @@ export const RUNGS = [
   {
     name: "The editing engine",
     status: "Free",
-    text: "The NCA Toolkit, the free open-source engine under takewon. Run it on your own computer or a server you own and we help you set it up by email, beta testers included; during the beta you can use ours.",
+    text: "The free editing engine under takewon. Run it on your own computer or a server you own and we help you set it up by email, beta testers included; during the beta you can use ours.",
   },
   { name: "social-clips", status: "Free", text: "A smaller version of the idea that you clone and run yourself. A good first step if you are not ready for takewon." },
   { name: "Video editing skills", status: "Price to be announced", text: "A plugin for Claude Code and other agents: cut silences, add captions, reframe to vertical and join clips, right on your computer." },
@@ -325,7 +325,7 @@ export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its si
 
 export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
-  { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy." },
+  { q: "Where do beta testers run it?", a: "Beta testers use the hosted edition: we run takewon for them. The free engine behind it is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy." },
   {
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content. You never pay for the processing itself.",
@@ -334,7 +334,7 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Can I read and change the code?", a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan." },
   { q: "Where does it run?", a: "On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that machine is on, so one that stays on runs them while you sleep." },
   { q: "How does setup help work?", a: "By email, until it runs. The address arrives in your purchase email." },
-  { q: "What about the hosted version?", a: "It is what beta testers use today, at app.takewon.com: we run takewon for you. You will pay for what you process with credits, with starting credits included for now. Details are coming." },
+  { q: "What about the hosted version?", a: "It is what beta testers use today: we run takewon for you. You will pay for what you process with credits, with starting credits included for now. Details are coming." },
   { q: "Can I finish a clip in my own editor?", a: "Yes. An Export for editors step makes timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro with every cut adjustable, plus CapCut-ready clip packs, because CapCut can’t import a timeline. Caption files come with them." },
   { q: "Do I need n8n?", a: "No. Automations run inside the shell itself. If you already use n8n, it can still start an automation." },
 ];
@@ -347,21 +347,21 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
     id: "engine",
     when: "Now",
     title: "The free engine, with setup help",
-    text: "The engine, the free NCA Toolkit, runs on your own computer or a server you own, and we help you set it up. During the beta you can use ours.",
-    items: ["The NCA Toolkit, free and open source", "Setup help by email, beta testers included", "Our engine to use during the beta"],
+    text: "The editing engine under takewon is free. It runs on your own computer or a server you own, and we help you set it up. During the beta you can use ours.",
+    items: ["Free to run yourself", "Setup help by email, beta testers included", "Our engine to use during the beta"],
   },
   {
     id: "hosted",
     when: "Now",
-    title: "Hosted, at app.takewon.com",
-    text: "takewon run for you at app.takewon.com. It is what beta testers use today. You will pay for what you process with credits, with starting credits included for now.",
-    items: ["takewon in beta at app.takewon.com", "We run it for you", "Credits, with starting credits included for now"],
+    title: "Hosted",
+    text: "We run takewon for you. It is what beta testers use today. You will pay for what you process with credits, with starting credits included for now.",
+    items: ["takewon in beta, run by us", "We set it up and keep it running", "Credits, with starting credits included for now"],
   },
   {
     id: "founding",
     when: "Now",
     title: "The one-time licence key",
-    text: `${PURCHASE_LINE} ${LIST_PRICE_LABEL}, paid once.`,
+    text: `${PURCHASE_LINE} Contact us for the price.`,
     items: ["Updates included, for now", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
   },
   {

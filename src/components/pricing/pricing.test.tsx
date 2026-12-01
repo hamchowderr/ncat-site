@@ -113,7 +113,8 @@ describe("pricing page", () => {
     const text = container.textContent ?? "";
     expect(RUNGS.find((r) => r.name === "The editing engine")).toBeDefined();
     expect(text).toMatch(/we help you set it up by email, beta testers included/);
-    expect(text).toMatch(/the free NCA Toolkit/);
+    // the toolkit is named only on /about and in the terms
+    expect(text).not.toMatch(/toolkit/i);
     expect(GET.find((g) => g.title === "Help setting up the free engine")!.status).toBe("Included");
   });
 
@@ -126,7 +127,7 @@ describe("pricing page", () => {
   it("answers where beta testers run it in the owner's words, with no bare No", () => {
     const f = PRICING_FAQ.find((x) => x.q === "Where do beta testers run it?")!;
     expect(f.a).toBe(
-      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy.",
+      "Beta testers use the hosted edition: we run takewon for them. The free engine behind it is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy.",
     );
     expect(f.a).not.toMatch(/^No\b|\bTakewon\b/);
   });
@@ -140,7 +141,7 @@ describe("pricing page", () => {
     const ids = Array.from(container.querySelectorAll("section[aria-labelledby]")).map((e) => e.getAttribute("aria-labelledby"));
     expect(ids.indexOf("road-title")).toBe(ids.indexOf("get-title") + 1);
     expect(ROADMAP.map((r) => r.when)).toEqual(["Now", "Now", "Now", "Next", "Later"]);
-    // owner 2026-11-28: hosted exists now, at app.takewon.com
+    // owner 2026-11-28: hosted exists now; owner 2026-12-01: the page doesn't name its address
     expect(ROADMAP.find((r) => r.id === "hosted")!.when).toBe("Now");
     const text = ROADMAP.map((r) => [r.title, r.text, ...r.items].join(" ")).join(" ");
     expect(text).not.toMatch(/\bTakewon\b/);
