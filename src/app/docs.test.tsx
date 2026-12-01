@@ -59,6 +59,14 @@ describe("the privacy, terms, support and docs pages", () => {
     }
   });
 
+  it("sends people to Get Help in the app first, with email for when they can't sign in", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    expect(screen.getByRole("heading", { level: 2, name: "Get Help in the app" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get Help" })).toHaveAttribute("href", "https://app.takewon.com/help");
+    expect(container).toHaveTextContent("Can't sign in? Email " + CONTACT_EMAIL);
+  });
+
   it("lists what the app keeps today and every service that helps run it", async () => {
     const { default: Privacy } = await import("./privacy/page");
     const { container } = render(<Privacy />);
