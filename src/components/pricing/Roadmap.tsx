@@ -25,7 +25,7 @@ function Head() {
       <h2 className="pr-h2" id="road-title">
         {ROADMAP_TITLE}
       </h2>
-      <p className="pr-sub">In order, from what is set today. The only date on it is the end of the founding price.</p>
+      <p className="pr-sub">In order, from what is set today.</p>
     </div>
   );
 }

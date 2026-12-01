@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // the whole page renders many motion pieces; give each test room on a busy machine
 vi.setConfig({ testTimeout: 30_000 });
-import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
+import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_ENDS_AT, FOUNDING_ENDS_LABEL, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
 import { LAB, PricingLab, PricingSections } from "./Lab";
 
 /** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
@@ -47,13 +47,21 @@ describe("pricing page", () => {
     expect(screen.getAllByRole("link", { name: "Join the beta" }).length).toBeGreaterThan(0);
   });
 
-  it("shows the list price and the founding placeholder, never struck through", () => {
-    const { container } = render(<PricingSections />);
-    expect(container.textContent).toContain(FOUNDING_PRICE);
-    expect(container.textContent).toContain("$1,500");
-    expect(container.textContent).toContain("Mon Nov 30, 11:59 PM PT");
-    expect(container.querySelector("s, del, strike")).toBeNull();
-    for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
+  it("after the founding offer ended, shows only the list price and no ended date, never struck through", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(Date.parse(FOUNDING_ENDS_AT) + 60_000);
+      const { container } = render(<PricingSections />);
+      expect(container.textContent).toContain("$1,500");
+      expect(container.textContent).not.toContain(FOUNDING_PRICE);
+      // Chowderr 2026-12-01: the ended offer's date is gone from the FAQ and the roadmap
+      expect(container.textContent).not.toContain(FOUNDING_ENDS_LABEL);
+      expect(container.textContent).not.toContain("What is the founding price?");
+      expect(container.querySelector("s, del, strike")).toBeNull();
+      for (const el of Array.from(container.querySelectorAll<HTMLElement>("[style]"))) expect(el.style.textDecoration).not.toMatch(/line-through/);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("lists what you get with a status on every part", () => {

@@ -318,7 +318,6 @@ export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its si
 export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
   { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code." },
-  { q: "What is the founding price?", a: `${FOUNDING_PRICE}, paid once, until ${FOUNDING_ENDS_LABEL}. After that takewon is ${LIST_PRICE_LABEL}, paid once.` },
   {
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content. You never pay for the processing itself.",
@@ -354,7 +353,7 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
     id: "founding",
     when: "Now",
     title: "The founding purchase",
-    text: `${PURCHASE_LINE} ${FOUNDING_PRICE} until ${FOUNDING_ENDS_LABEL}, then ${LIST_PRICE_LABEL}, paid once.`,
+    text: `${PURCHASE_LINE} ${LIST_PRICE_LABEL}, paid once.`,
     items: ["Updates for good at the founding price", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
   },
   {
