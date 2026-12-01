@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { FOUNDING_ENDS_AT, FOUNDING_PRICE } from "@/lib/pricing";
 import { Engine, WAYS } from "./Engine";
 import { FAQ, Faq } from "./Faq";
 import { NoFees } from "./NoFees";
@@ -108,6 +109,21 @@ describe("FAQ and pricing", () => {
     expect(container).toHaveTextContent(/never pay for processing, only for the fine-tuned shell/);
     // Chowderr 2026-11-28: $1,500 paid once, the founding price a placeholder until it is set
     expect((container.textContent!.match(/\$\d[\d,]*\d/g) ?? []).every((p) => p === "$1,500")).toBe(true);
-    expect(container).toHaveTextContent("[FOUNDING_PRICE]");
+  });
+
+  it("shows the founding price only while the founding window is open", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(Date.parse(FOUNDING_ENDS_AT) - 60_000);
+      const before = render(<HeroStage />);
+      expect(before.container).toHaveTextContent(FOUNDING_PRICE);
+      before.unmount();
+      vi.setSystemTime(Date.parse(FOUNDING_ENDS_AT) + 60_000);
+      const after = render(<HeroStage />);
+      expect(after.container).not.toHaveTextContent(FOUNDING_PRICE);
+      expect(after.container).toHaveTextContent("$1,500");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

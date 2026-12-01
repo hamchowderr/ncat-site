@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { COMPARE, FOUNDING_PRICE, GET, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
+import { COMPARE, FOUNDING_ENDS_AT, FOUNDING_PRICE, GET, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
 
 const norm = (s: string) => s.replace(/\s+/g, " ");
 
@@ -16,12 +16,20 @@ test("pricing keeps every line of the live page, with the lowercase name and the
 });
 
 test("the founding placeholder and the list price show, and no price is struck through", async ({ page }) => {
+  await page.clock.setFixedTime(Date.parse(FOUNDING_ENDS_AT) - 60 * 60_000);
   await page.goto("/pricing");
   await expect(page.locator(".pr-hero .pr-price-amt")).toHaveText(FOUNDING_PRICE);
   await expect(page.locator(".pr-hero")).toContainText("Then $1,500, paid once.");
   await expect(page.locator(".pr-hero [role=timer]")).toBeVisible();
   const struck = await page.evaluate(() => Array.from(document.querySelectorAll("main *")).filter((e) => getComputedStyle(e).textDecorationLine.includes("line-through")).length);
   expect(struck).toBe(0);
+});
+
+test("after the founding window closes, only the list price shows", async ({ page }) => {
+  await page.clock.setFixedTime(Date.parse(FOUNDING_ENDS_AT) + 60 * 60_000);
+  await page.goto("/pricing");
+  await expect(page.locator(".pr-hero .pr-price-amt")).toHaveText("$1,500");
+  await expect(page.locator(".pr-hero [role=timer]")).toHaveCount(0);
 });
 
 test("what you get shows every part with its status, and picking one swaps the panel", async ({ page, isMobile }) => {

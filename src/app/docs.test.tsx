@@ -59,6 +59,14 @@ describe("the privacy, terms, support and docs pages", () => {
     }
   });
 
+  it("terms cover site sign-ins, the free Community edition and the ChatGPT plan", async () => {
+    const { default: Terms } = await import("./terms/page");
+    const { container } = render(<Terms />);
+    expect(container).toHaveTextContent("Pasting sign-ins for a site that are not yours to use");
+    expect(container).toHaveTextContent("free Community edition: one person per team");
+    expect(container).toHaveTextContent("ChatGPT plan uses your own plan");
+  });
+
   it("sends people to Get Help in the app first, with email for when they can't sign in", async () => {
     const { default: Support } = await import("./support/page");
     const { container } = render(<Support />);

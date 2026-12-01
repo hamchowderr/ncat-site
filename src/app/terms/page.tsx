@@ -37,6 +37,7 @@ export default function TermsPage() {
       <ul>
         <li>Content you have no right to use, or that is illegal, sexual content involving minors, or made to harass or deceive people.</li>
         <li>Getting into accounts, teams or systems that are not yours, or trying to get around limits or security.</li>
+        <li>Pasting sign-ins for a site that are not yours to use, or using them to download what that site does not allow.</li>
         <li>Overloading takewon or using it to send spam.</li>
         <li>Reselling hosted takewon as your own service without an agreement with us.</li>
       </ul>
@@ -59,7 +60,8 @@ export default function TermsPage() {
       <h2 data-clip="Licence">Licence</h2>
       <p>
         takewon&apos;s code is source-available, not open source. Its core is under the Sustainable Use License, version 1.0, and its paid features are
-        under the Takewon License, which needs a paid licence key or a hosted plan. You may read the code, change it and run it for your own business
+        under the Takewon License, which needs a paid licence key or a hosted plan. A copy run without a key is the free Community edition: one person
+        per team, without team invitations, approvals or client review. You may read the code, change it and run it for your own business
         or personal use; you may not sell it, host it for others as a paid service or remove its notices. Copies published before this change keep the
         licence they were published under. The toolkit it drives has its own open source licence. Those licences, not these terms, cover what you may do
         with the code. These terms cover the hosted service we run.
@@ -68,7 +70,8 @@ export default function TermsPage() {
       <h2 data-clip="Services">Other services</h2>
       <p>
         takewon can connect to services run by others, such as Slack, Discord, Dropbox, Zoom, Google, Microsoft and AI chat apps. Their own terms apply to
-        them, and we are not responsible for how they work.
+        them, and we are not responsible for how they work. On a copy you run yourself, signing the agent in with your ChatGPT plan uses your own plan,
+        under OpenAI&apos;s terms.
       </p>
 
       <h2 data-clip="AI">AI features</h2>
