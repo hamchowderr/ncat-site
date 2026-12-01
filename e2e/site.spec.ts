@@ -11,7 +11,7 @@ async function pickTab(page: Page, isMobile: boolean, name: string) {
 
 const pages = [
   { path: "/", h1: "Your content, social media ready." },
-  { path: "/pricing", h1: "Pay once. Own your version." },
+  { path: "/pricing", h1: "Read the code. Run it on your own computer." },
   { path: "/about", h1: "Built for everyone who hit the same wall." },
 ];
 
@@ -778,7 +778,7 @@ test("each page has its own share card and description", async ({ page, request 
   const want = {
     "/": { title: "takewon: Your content, social media ready.", desc: /sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X/ },
     "/about": { title: "About takewon", desc: /Why takewon exists/ },
-    "/pricing": { title: "takewon pricing", desc: /Pay once and own your version of takewon/ },
+    "/pricing": { title: "takewon pricing", desc: /takewon is source-available: a one-time licence key/ },
   } as const;
   const images = new Set<string>();
   for (const [path, w] of Object.entries(want)) {

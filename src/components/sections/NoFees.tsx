@@ -40,7 +40,7 @@ export function NoFees() {
             <h2 id="fees-title">Stop paying fees to edit your own content</h2>
             <p>
               Clipping apps charge for upload minutes, render credits and seats, every month, just to cut and caption what you already made. The engine
-              underneath does that editing for free. You pay once for the shell around it, never for the processing.
+              underneath does that editing for free. You pay for a licence key for the shell around it, never for the processing.
             </p>
             <ul className="ticks">
               <li>Run it on your own computer, or on a server you own, for unlimited runs with no meter</li>

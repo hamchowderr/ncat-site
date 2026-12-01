@@ -59,7 +59,7 @@ export function Engine() {
             <p>
               It is also a foundation to build on. The automations are a content factory: recordings in, your steps, your brand and your approvals,
               files out, the same way every time. The agent around them is your own agent harness, with your team&apos;s instructions, skills and
-              history, reachable from the app, your team chat and any MCP client. Own a copy and you can read and change every line to build your own.
+              history, reachable from the app, your team chat and any MCP client. takewon is source-available, so you can read and change every line to build your own.
             </p>
           </Reveal>
         </div>

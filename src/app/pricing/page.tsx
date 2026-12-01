@@ -3,7 +3,7 @@ import { PricingSections } from "@/components/pricing/Lab";
 import "@/components/pricing/pricing.css";
 
 const description =
-  "Pay once and own your version of takewon, with a 4-week group cohort with Chowderr to build it out. It runs on your own computer, or on a server you own, with no fee for each video.";
+  "takewon is source-available: a one-time licence key turns on its paid features, with a 4-week group cohort with Chowderr to build it out. It runs on your own computer, or on a server you own, with no fee for each video.";
 
 export const metadata: Metadata = {
   title: { absolute: "Pricing · takewon" },

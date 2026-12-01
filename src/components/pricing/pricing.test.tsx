@@ -8,7 +8,7 @@ import { LAB, PricingLab, PricingSections } from "./Lab";
 
 /** Every line the live takewon.com/pricing shows (read 2026-11-28), as it must still read on the new page. */
 const LIVE = [
-  "Pay once. Own your version.",
+  "Read the code. Run it on your own computer.",
   "After every talk I heard the same thing: creators don’t want to rent one more tool.",
   "you never pay for processing, only for the fine-tuned shell that runs it",
   "Self-hosted",

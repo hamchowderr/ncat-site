@@ -5,7 +5,7 @@ const norm = (s: string) => s.replace(/\s+/g, " ");
 
 test("pricing keeps every line of the live page, with the lowercase name and the owner's server wording", async ({ page }) => {
   await page.goto("/pricing");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pay once. Own your version.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Read the code. Run it on your own computer.");
   const text = norm(await page.locator("main").innerText());
   for (const line of [...SELF, ...HOSTED, ...RUNGS.map((r) => r.text), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the beta", "Tell me you’re interested"])
     expect(text, line).toContain(norm(line));
