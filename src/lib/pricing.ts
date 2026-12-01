@@ -121,7 +121,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
   {
     group: "The software",
     title: "Your own copy of takewon",
-    text: "Runs on your own Mac, Windows or Linux computer, or on a server you own. Automations run while that machine is on.",
+    text: "Runs on your own Mac, Windows or Linux computer through the desktop app, or on a server you own. Automations run while that machine is on.",
     status: "Beta",
     media: { kind: "video", src: "/media/live-run.mp4", poster: "/media/live-run.jpg", label: "A run in takewon: each step lights up as it finishes" },
   },
@@ -201,7 +201,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     status: "Beta",
     media: feature("editors", "Cuts opening in an editor"),
   },
-  { group: "What it does", title: "Your brand, set once", text: "Logo, colour, font and music are saved in settings and used by every step that needs them.", status: "Beta", media: feature("brand", "Setting your brand once") },
+  { group: "What it does", title: "Brand kits", text: "A brand kit for your team and one for each client: logo, colours, fonts and music, used by every step that needs them.", status: "Beta", media: feature("brand", "Setting your brand once") },
   { group: "What it does", title: "Caption style presets", text: "Caption styles to pick from, used on every clip.", status: "Included", media: image("/media/pricing/caption-presets.jpg", "The Captions page with its caption styles") },
   {
     group: "What it does",
@@ -324,7 +324,7 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
   },
   { q: "What does “own it” mean?", a: "You pay once and get a licence key for your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team." },
   { q: "Can I read and change the code?", a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan." },
-  { q: "Where does it run?", a: "On your own computer, or on a server you own. Automations run while that machine is on, so one that stays on runs them while you sleep." },
+  { q: "Where does it run?", a: "On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that machine is on, so one that stays on runs them while you sleep." },
   { q: "How does setup help work?", a: "By email, until it runs. The address arrives in your purchase email." },
   { q: "What about the hosted version?", a: "It is what beta testers use today, at app.takewon.com: we run takewon for you. You will pay for what you process with credits, with starting credits included for now. Details are coming." },
   { q: "Can I finish a clip in my own editor?", a: "Yes. An Export for editors step makes timelines for Premiere Pro, DaVinci Resolve and Final Cut Pro with every cut adjustable, plus CapCut-ready clip packs, because CapCut can’t import a timeline. Caption files come with them." },
