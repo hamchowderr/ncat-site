@@ -15,7 +15,7 @@ export const FOUNDING_ENDS_LABEL = "Mon Nov 30, 11:59 PM PT";
 
 export const SERVER_LINE = "Runs on your own computer, or on a server you own.";
 /** What the one-time purchase is (owner, 2026-11-28): the code, never where it runs. */
-export const PURCHASE_LINE = "The one-time purchase gets you takewon itself: the code.";
+export const PURCHASE_LINE = "The one-time purchase is a licence key that turns on the paid features in your own copy.";
 
 export const HERO_TITLE = "Pay once. Own your version.";
 export const HERO_LEDE =
@@ -135,7 +135,7 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     media: art("skills"),
   },
   { group: "The software", title: "The private code repository", text: "Access to the private code repository once you buy.", status: "Included", media: art("repo") },
-  { group: "The software", title: "Updates for good", text: "Every update, for good, when you buy at the founding price.", status: "Included", media: art("updates") },
+  { group: "The software", title: "Updates", text: "Updates are included, for now.", status: "Included", media: art("updates") },
   { group: "The software", title: "A written licence for client work", text: "A written licence that lets you run takewon for your clients.", status: "Included", media: art("licence") },
   {
     group: "What it does",
@@ -313,11 +313,11 @@ export const AI_PLANS = [
   { id: "max", name: "Claude Max", perYear: 1200, note: "from $100 a month" },
 ] as const;
 export const AI_PLAN_SOURCE = "Claude Pro is $200 a year billed up front, Claude Max starts at $100 a month (claude.com/pricing). Each person editing needs their own plan. Tools sold on top of the plan are not counted.";
-export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 list price; the founding price is lower.";
+export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 price.";
 
 export const PRICING_FAQ: { q: string; a: string }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
-  { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code." },
+  { q: "Where do beta testers run it?", a: "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy." },
   {
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content. You never pay for the processing itself.",
@@ -352,9 +352,9 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
   {
     id: "founding",
     when: "Now",
-    title: "The founding purchase",
+    title: "The one-time licence key",
     text: `${PURCHASE_LINE} ${LIST_PRICE_LABEL}, paid once.`,
-    items: ["Updates for good at the founding price", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
+    items: ["Updates included, for now", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
   },
   {
     id: "editions",

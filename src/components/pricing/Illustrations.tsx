@@ -57,7 +57,7 @@ function Updates() {
         </span>
         <RefreshCw className="pr-art-spin" size={18} />
       </div>
-      <p className="pr-art-foot">Every update, for good, at the founding price</p>
+      <p className="pr-art-foot">Updates included, for now</p>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export const APP_URL = "https://app.takewon.com";
 export const LEGAL_UPDATED = "2026-11-23";
 
 /** The date the terms last changed: site sign-ins and editions, after the refund rule and the source-available licence. */
-export const TERMS_UPDATED = "2026-11-30";
+export const TERMS_UPDATED = "2026-12-01";
 
 /** The privacy policy changes on its own dates; it says so at the top. */
 export const PRIVACY_UPDATED = "2026-11-30";

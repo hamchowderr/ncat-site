@@ -86,7 +86,7 @@ describe("pricing page", () => {
     for (const v of ["templates", "runs", "review", "editors", "brand", "files", "alerts", "schedule", "zoom", "library", "calendar", "moments", "follow", "steps", "mcp"])
       expect(srcs, v).toContain(`/media/features/${v}.mp4`);
     // the offer items from the brief
-    for (const t of ["Updates for good", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
+    for (const t of ["Updates", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
       expect(titles, t).toContain(t);
     // owner 2026-11-28: everything a buyer gets is "Included"; only software features carry Beta or Not built yet
     expect(GET.some((g) => g.status === "[status]")).toBe(false);
@@ -110,7 +110,7 @@ describe("pricing page", () => {
   it("answers where beta testers run it in the owner's words, with no bare No", () => {
     const f = PRICING_FAQ.find((x) => x.q === "Where do beta testers run it?")!;
     expect(f.a).toBe(
-      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase gets you takewon itself: the code.",
+      "Beta testers use takewon at app.takewon.com. The engine behind it, the free NCA Toolkit, is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy.",
     );
     expect(f.a).not.toMatch(/^No\b|\bTakewon\b/);
   });
