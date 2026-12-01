@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // the whole page renders many motion pieces; give each test room on a busy machine
 vi.setConfig({ testTimeout: 30_000 });
+import { CODE_URL } from "@/lib/contact";
 import { AGENT_POINTS, AGENT_TITLE, COMPARE, FOUNDING_ENDS_AT, FOUNDING_ENDS_LABEL, FOUNDING_PRICE, GET, HOSTED, HOSTED_PLAN, PRICING_FAQ, ROADMAP, RUNGS, SELF, SELF_PLAN } from "@/lib/pricing";
 import { LAB, PricingLab, PricingSections } from "./Lab";
 
@@ -101,10 +102,16 @@ describe("pricing page", () => {
   it("says the engine is free and that we help anyone set it up, beta testers included", () => {
     const { container } = render(<PricingSections />);
     const text = container.textContent ?? "";
-    expect(RUNGS[0]!.name).toBe("The editing engine");
+    expect(RUNGS.find((r) => r.name === "The editing engine")).toBeDefined();
     expect(text).toMatch(/we help you set it up by email, beta testers included/);
     expect(text).toMatch(/the free NCA Toolkit/);
     expect(GET.find((g) => g.title === "Help setting up the free engine")!.status).toBe("Included");
+  });
+
+  it("offers the free Community edition first, with a link to the code", () => {
+    const { container } = render(<PricingSections />);
+    expect(RUNGS[0]!.name).toBe("Community edition");
+    expect(container.querySelector(`a.pr-rung-link[href="${CODE_URL}"]`)).toHaveTextContent("Get the code on GitHub");
   });
 
   it("answers where beta testers run it in the owner's words, with no bare No", () => {

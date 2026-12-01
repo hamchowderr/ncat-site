@@ -8,6 +8,12 @@ export const TALKS = {
   kinn: "https://claude.ai/artifact/6Eub1y5ZXra6K9FbhypK2H",
 } as const;
 
+/** Where anyone can read takewon's code. It is source-available, like n8n's. */
+export const CODE_URL = "https://github.com/hamchowderr/takewon";
+
+/** The date the licence page last changed. */
+export const LICENCE_UPDATED = "2026-12-01";
+
 /** The company that builds and runs takewon, as the legal pages name it. */
 export const COMPANY = "Otaku Solutions";
 

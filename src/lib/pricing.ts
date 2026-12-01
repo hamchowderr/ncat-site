@@ -5,6 +5,8 @@
  * owner's server wording applied.
  */
 
+import { CODE_URL } from "@/lib/contact";
+
 /** Shown in place of the founding price until the owner sets it. Never struck through. */
 export const FOUNDING_PRICE = "[FOUNDING_PRICE]";
 export const LIST_PRICE = 1500;
@@ -54,6 +56,12 @@ export const HOSTED_PLAN = {
 } as const;
 
 export const RUNGS = [
+  {
+    name: "Community edition",
+    status: "Free",
+    text: "takewon's core, free under the Sustainable Use License. Get the code on GitHub and run it on your own computer or a server you own, one person per team. The licence key adds team members, more teams, approvals and client review.",
+    link: { label: "Get the code on GitHub", href: CODE_URL },
+  },
   {
     name: "The editing engine",
     status: "Free",

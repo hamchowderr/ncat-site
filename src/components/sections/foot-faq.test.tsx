@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Faq, FAQ } from "./Faq";
 import { Footer } from "./Footer";
 import { EarlyAccess } from "./EarlyAccess";
-import { CONTACT_EMAIL, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_EMAIL, TALKS } from "@/lib/contact";
 
 describe("Footer", () => {
   it("is the mark, one line and short link columns, with no small print underneath", () => {
@@ -121,5 +121,23 @@ describe("Early access close", () => {
     const out = FAQ.find((x) => x.q === "Is it out yet?")!;
     expect(String(out.a)).toMatch(/closed beta/);
     expect(String(out.a)).not.toMatch(/early access list/);
+  });
+});
+
+describe("Footer licence links", () => {
+  it("links to the code on GitHub and to the licence page", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: "Code on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(screen.getByRole("link", { name: "Licence" })).toHaveAttribute("href", "/licence");
+    expect(screen.getByRole("link", { name: "Report a vulnerability" })).toHaveAttribute("href", `${CODE_URL}/security/advisories/new`);
+  });
+});
+
+describe("FAQ code answer", () => {
+  it("links to the code on GitHub and to the licence page", () => {
+    const { container } = render(<Faq />);
+    const answer = Array.from(container.querySelectorAll("details")).find((d) => d.querySelector("summary")?.textContent?.includes("Can I read and change the code?"))!;
+    expect(answer.querySelector(`a[href="${CODE_URL}"]`)).not.toBeNull();
+    expect(answer.querySelector('a[href="/licence"]')).not.toBeNull();
   });
 });
