@@ -24,6 +24,8 @@ describe("pricing top", () => {
     const rows = Object.fromEntries(EDITION_TABLE.flatMap((g) => g.rows).map((r) => [r[0], r.slice(1)]));
     for (const paid of ["More than one team", "Approvals", "Client review"]) expect(rows[paid]).toEqual([false, true, true]);
     expect(rows["We run it for you"]).toEqual([false, true, false]);
+    // Chowderr 2026-12-01: the desktop app opens a hosted takewon too
+    expect(rows["The desktop app for Mac, Windows and Linux"]).toEqual([true, true, true]);
     expect(rows["Every editing step"]).toEqual([true, true, true]);
     expect(rows["Webhooks and the MCP server"]).toEqual([true, true, true]);
   });

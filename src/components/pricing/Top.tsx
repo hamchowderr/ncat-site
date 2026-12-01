@@ -69,6 +69,7 @@ export const EDITIONS: Edition[] = [
       "Updates arrive on their own",
       "Starting credits included, for now",
       "Pay for what you process",
+      "The desktop app for Mac, Windows and Linux",
     ],
   },
   {
@@ -120,7 +121,8 @@ export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] 
   {
     group: "Where it runs",
     rows: [
-      ["Your own computer, through the desktop app", true, false, true],
+      ["The desktop app for Mac, Windows and Linux", true, true, true],
+      ["Runs on your own computer", true, false, true],
       ["A server you own", true, false, true],
       ["We run it for you", false, true, false],
       ["Read and change the code", true, false, true],
