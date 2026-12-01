@@ -24,7 +24,10 @@ test("the editions sit side by side on a computer and stack on a phone, with the
   const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   if (isMobile) expect(new Set(tops).size).toBe(3);
   else expect(new Set(tops).size).toBe(1);
-  await expect(page.locator(".pt-ed.is-key")).toContainText("$1,500");
+  // Chowderr 2026-12-01: like n8n, the paid plan comes last, with no price, and buyers contact us
+  await expect(cards.last()).toHaveClass(/is-key/);
+  await expect(cards.last().getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "mailto:support@takewon.com");
+  expect(await page.locator("main").innerText()).not.toMatch(/\$\s?\d/);
   await expect(page.locator(".pt-ed").first().getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
   await expect(page.getByRole("table", { name: "What each edition includes" })).toBeVisible();
   const text = await page.locator("main").innerText();
@@ -70,8 +73,9 @@ test("what you get shows every part with its status, and picking one swaps the p
   }
 });
 
+// the calculator is built on the list price, so it lives on the lab page only (Chowderr 2026-12-01: no price on /pricing)
 test("the team slider grows the AI plan bill while takewon stays one payment", async ({ page }) => {
-  await page.goto("/pricing");
+  await page.goto("/pricing/lab");
   const slider = page.locator("#ppl-bars");
   await slider.scrollIntoViewIfNeeded();
   await slider.fill("5");
@@ -113,7 +117,6 @@ test.describe("with reduced motion", () => {
     }
     // the headline words are not blurred and the bill shows its final number
     expect(await page.locator(".pr-te-w").first().evaluate((e) => getComputedStyle(e).filter)).not.toMatch(/blur\([1-9]/);
-    await expect(page.locator(".pr-calc-col").first()).toContainText("$600");
     const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
     expect(playing).toBe(0);
     // the what-you-get list never moves on by itself

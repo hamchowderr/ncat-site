@@ -1,21 +1,25 @@
 import { Check, Minus } from "lucide-react";
-import { CODE_URL } from "@/lib/contact";
-import { HERO_TITLE, LIST_PRICE_LABEL, SERVER_LINE } from "@/lib/pricing";
+import { CODE_URL, CONTACT_HREF } from "@/lib/contact";
+import { HERO_TITLE, SERVER_LINE } from "@/lib/pricing";
 import { BrandIcon, icons } from "@/components/brand/Logo";
 import { Tick } from "./shared";
 
 /**
  * The top of /pricing: the headline, the three editions side by side, then a table of what each
- * edition includes. Editions follow the takewon repo's packages/license (paid features: team
+ * edition includes. Laid out like n8n's: the paid self-hosted plan comes last, with no price
+ * on the page, and buyers contact us (Chowderr, 2026-12-01). Editions follow the takewon repo's packages/license (paid features: team
  * members, more than one team, approvals, client review; every editing step, webhooks and MCP
  * are free in every edition, and Community has no user limit).
  */
 
+/** The paid self-hosted edition's name. The licence key is only how it is delivered. */
+export const PAID_NAME = "Business";
+
 export const TOP_LEDE =
-  "takewon is source-available. Start free with the Community edition, turn on the team features with a one-time licence key, or let us run it for you.";
+  `takewon is source-available. Start free with the Community edition, let us run it for you, or talk to us about ${PAID_NAME} for your own copy.`;
 
 type Edition = {
-  id: "community" | "licence" | "hosted";
+  id: "community" | "hosted" | "business";
   name: string;
   /** Shown as a chip beside the name; empty when the price already says it. */
   status: string;
@@ -50,13 +54,31 @@ export const EDITIONS: Edition[] = [
     ],
   },
   {
-    id: "licence",
-    name: "Licence key",
+    id: "hosted",
+    name: "Hosted",
     status: "Beta",
-    price: LIST_PRICE_LABEL,
-    priceNote: "One-time, for your whole team",
+    price: "Credits",
+    priceNote: "Details coming",
+    desc: "We run takewon for you. It’s what beta testers use today.",
+    cta: { label: "Tell me you’re interested", href: "#early", kind: "ghost" },
+    lead: "Everything in Community, plus",
+    items: [
+      "Team members and more than one team",
+      "Approvals and client review",
+      "We set it up and keep it running",
+      "Updates arrive on their own",
+      "Starting credits included, for now",
+      "Pay for what you process",
+    ],
+  },
+  {
+    id: "business",
+    name: PAID_NAME,
+    status: "Beta",
+    price: "Contact us",
+    priceNote: "One-time licence, for your whole team",
     desc: "The paid features, turned on in your own copy. One price however big your team is.",
-    cta: { label: "Join the beta", href: "#early", kind: "primary" },
+    cta: { label: "Contact us", href: CONTACT_HREF, kind: "primary" },
     lead: "Everything in Community, plus",
     items: [
       "Team members in one team",
@@ -69,20 +91,9 @@ export const EDITIONS: Edition[] = [
       "A 4-week group cohort with Chowderr",
     ],
   },
-  {
-    id: "hosted",
-    name: "Hosted",
-    status: "Beta",
-    price: "Credits",
-    priceNote: "Details coming",
-    desc: "We run takewon for you. It’s what beta testers use today.",
-    cta: { label: "Tell me you’re interested", href: "#early", kind: "ghost" },
-    lead: "The team features, plus",
-    items: ["We set it up and keep it running", "Updates arrive on their own", "Starting credits included, for now", "Pay for what you process"],
-  },
 ];
 
-/** What each edition includes, in the order Community, Licence key, Hosted. A string is shown as written. */
+/** What each edition includes, in the order Community, Hosted, Business. A string is shown as written. */
 type Cell = boolean | string;
 export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
   {
@@ -92,7 +103,7 @@ export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] 
       ["The canvas and the agent", true, true, true],
       ["Ready-made automations", true, true, true],
       ["Runs on every new recording or on a schedule", true, true, true],
-      ["Runs", "Unlimited", "Unlimited", "Credits"],
+      ["Runs", "Unlimited", "Credits", "Unlimited"],
       ["Webhooks and the MCP server", true, true, true],
     ],
   },
@@ -109,15 +120,15 @@ export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] 
   {
     group: "Where it runs",
     rows: [
-      ["Your own computer, through the desktop app", true, true, false],
-      ["A server you own", true, true, false],
-      ["We run it for you", false, false, true],
-      ["Read and change the code", true, true, false],
+      ["Your own computer, through the desktop app", true, false, true],
+      ["A server you own", true, false, true],
+      ["We run it for you", false, true, false],
+      ["Read and change the code", true, false, true],
     ],
   },
   {
     group: "Help",
-    rows: [["4-week group cohort with Chowderr", false, true, false]],
+    rows: [["4-week group cohort with Chowderr", false, false, true]],
   },
 ];
 
@@ -162,7 +173,7 @@ export function PricingTop() {
 
         <div className="pt-row">
           {EDITIONS.map((e) => (
-            <article key={e.id} className={`pt-ed${e.id === "licence" ? " is-key" : ""}`} aria-labelledby={`ed-${e.id}`}>
+            <article key={e.id} className={`pt-ed${e.id === "business" ? " is-key" : ""}`} aria-labelledby={`ed-${e.id}`}>
               <h2 id={`ed-${e.id}`} className="pr-plan-name">
                 {e.name} <Status s={e.status} />
               </h2>
@@ -194,7 +205,7 @@ export function PricingTop() {
                     <span className="sr">Feature</span>
                   </th>
                   {EDITIONS.map((e) => (
-                    <th scope="col" key={e.id} className={e.id === "licence" ? "is-key" : undefined}>
+                    <th scope="col" key={e.id} className={e.id === "business" ? "is-key" : undefined}>
                       {e.name}
                     </th>
                   ))}
@@ -211,7 +222,7 @@ export function PricingTop() {
                     <tr key={label}>
                       <th scope="row">{label}</th>
                       {cells.map((c, i) => (
-                        <td key={i} className={i === 1 ? "is-key" : undefined}>
+                        <td key={i} className={i === 2 ? "is-key" : undefined}>
                           <Mark v={c} />
                         </td>
                       ))}

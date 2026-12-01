@@ -361,7 +361,7 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
     id: "founding",
     when: "Now",
     title: "The one-time licence key",
-    text: `${PURCHASE_LINE} ${LIST_PRICE_LABEL}, paid once.`,
+    text: `${PURCHASE_LINE} Contact us for the price.`,
     items: ["Updates included, for now", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
   },
   {
