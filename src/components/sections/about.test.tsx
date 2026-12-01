@@ -32,7 +32,7 @@ describe("About page", () => {
     expect(text).toMatch(/GPL-2\.0/);
     expect(text).toMatch(/Edit and transform content for less/);
     expect(text).toMatch(/The KINN AI Cafe/);
-    expect(text).toMatch(/pay once and own your version/);
+    expect(text).toMatch(/Its code is source-available\./);
     expect(text).not.toMatch(/no server required|Zapier|\bMake\b/);
   });
 

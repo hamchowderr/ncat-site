@@ -52,7 +52,7 @@ export const SHARE_CARDS = {
   home: { eyebrow: "takewon", title: "Your content, social media ready.", line: "One recording in, a clip for every feed out. No fee for each video.", art: "clips" },
   about: { eyebrow: "About takewon", title: "Built for everyone who hit the same wall.", line: "A free engine, creators tired of paying for every step, and two talks.", art: "talks" },
   beta: { eyebrow: "The takewon beta", title: "Help build takewon.", line: "Free while it’s in beta. Testers invited a few at a time.", art: "clips" },
-  pricing: { eyebrow: "takewon pricing", title: "Pay once. Own your version.", line: "One purchase, a 4-week cohort with Chowderr, no fee for each video.", art: "plan" },
+  pricing: { eyebrow: "takewon pricing", title: "Read the code. Run it on your own computer.", line: "A one-time licence key, a 4-week cohort with Chowderr, no fee for each video.", art: "plan" },
 } satisfies Record<string, ShareCard>;
 
 export function shareImage(card: ShareCard) {

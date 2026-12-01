@@ -19,7 +19,7 @@ export const SERVER_LINE = "Runs on your own computer, or on a server you own.";
 /** What the one-time purchase is (owner, 2026-11-28): the code, never where it runs. */
 export const PURCHASE_LINE = "The one-time purchase is a licence key that turns on the paid features in your own copy.";
 
-export const HERO_TITLE = "Pay once. Own your version.";
+export const HERO_TITLE = "Read the code. Run it on your own computer.";
 export const HERO_LEDE =
   "After every talk I heard the same thing: creators don’t want to rent one more tool. So this is a one-time purchase, not a subscription. The engine underneath is free and open source, so you never pay for processing, only for the fine-tuned shell that runs it.";
 
@@ -330,7 +330,7 @@ export const PRICING_FAQ: { q: string; a: string }[] = [
     q: "If the editing engine is free, what am I paying for?",
     a: "The shell around it. The engine underneath is free and open source: it cuts, captions, transcribes and reframes video through an API, but it has no screens and nothing that runs on its own. We built the fine-tuned shell that makes it run your content. You never pay for the processing itself.",
   },
-  { q: "What does “own it” mean?", a: "You pay once and get a licence key for your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The key unlocks the paid features: team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team." },
+  { q: "What do I pay for?", a: "A one-time licence key that turns on the paid features in your own copy. takewon is source-available: anyone can read the code and run its core for their own business. The paid features are team members, more than one team, approvals and client review. For now, updates are included. The price doesn’t change with the size of your team." },
   { q: "Can I read and change the code?", a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan." },
   { q: "Where does it run?", a: "On your own computer, or on a server you own. Your Mac, Windows or Linux computer runs it through the desktop app. Automations run while that machine is on, so one that stays on runs them while you sleep." },
   { q: "How does setup help work?", a: "By email, until it runs. The address arrives in your purchase email." },

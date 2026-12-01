@@ -46,7 +46,7 @@ export const AIMS: { title: string; body: string }[] = [
   },
   {
     title: "It’s yours",
-    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or own a copy and run it on your own computer or a server you own.",
+    body: "You can read every line of the code. Use it hosted at " + APP_HOST + ", or run your own copy on your own computer or a server you own.",
   },
 ];
 
