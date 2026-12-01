@@ -9,7 +9,8 @@ import { trialUrl } from "@/lib/trial";
 
 /**
  * Receives the "Join the beta" form. Each sign-up goes to the takewon app's Beta Testers
- * page (lib/beta.ts) and is kept in the site's Blob store as a backup (lib/leads.ts), then
+ * page (lib/beta.ts) and is kept in the site's Blob store as a backup (lib/leads.ts), which
+ * re-sends any the app missed, then
  * emailed to Chowderr through toSend, and the visitor gets a short note saying it arrived.
  * Any one of those is enough to count as signed up; only when none is set up does the form
  * say the list is not open yet.
@@ -40,10 +41,10 @@ export async function POST(request: Request) {
   if (checked.value.website) return NextResponse.json({ ok: true });
   const { website: _bot, ...answers } = checked.value; // eslint-disable-line @typescript-eslint/no-unused-vars
 
-  const [inApp, inBlob] = await Promise.all([
-    sendToApp(checked.value, request.headers.get("user-agent")),
-    saveLead("early-access", answers),
-  ]);
+  // The app first, so the kept copy says whether it got there. One it missed is sent
+  // again by /api/leads/resend (daily, vercel.json) once the app answers.
+  const inApp = await sendToApp(checked.value, request.headers.get("user-agent"));
+  const inBlob = await saveLead("early-access", { ...answers, inApp });
   const kept = inApp || inBlob;
   console.log("beta sign-up", { inApp, inBlob, newsletter: checked.value.newsletter === true });
   const setup = mailSetup();
