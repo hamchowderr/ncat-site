@@ -24,7 +24,7 @@ export default function InstallWithAiPage() {
     >
       <h2>Before you start</h2>
       <p>
-        Have everything in <Link href="/docs/requirements">What you need</Link> ready, including the GitHub account with your invitation. The agent
+        Have everything in <Link href="/docs/requirements">What you need</Link> ready. The agent
         asks for each item when it needs it.
       </p>
 

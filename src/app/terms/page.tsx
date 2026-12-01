@@ -51,10 +51,10 @@ export default function TermsPage() {
 
       <h2 id="refunds" data-clip="Refunds">Refunds</h2>
       <p>
-        A takewon purchase gets you takewon itself, the code, and a seat in a live group cohort. You get a full refund, for any reason, if you ask
+        A takewon purchase gets you takewon itself, a licence key for its paid features, and a seat in a live group cohort. You get a full refund, for any reason, if you ask
         before the first live session of your cohort. After that, you still get a full refund if we cannot get takewon running on your computer or a
         server you own. To ask, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a> from the address you paid with. The refund goes back to the card
-        you paid with, and your access to the code and the cohort ends.
+        you paid with, and your licence key and your seat in the cohort end.
       </p>
 
       <h2 data-clip="Licence">Licence</h2>

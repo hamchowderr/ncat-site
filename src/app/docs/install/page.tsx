@@ -44,7 +44,7 @@ export default function InstallPage() {
 
       <h2>3. Install the desktop app</h2>
       <p>
-        Download the installer for your computer from the Releases page of the takewon repository you were invited to: a <code>.dmg</code> for a Mac,
+        Download the installer for your computer from the Releases page of the takewon repository on GitHub: a <code>.dmg</code> for a Mac,
         an <code>.exe</code> or <code>.msi</code> for Windows, and an <code>.AppImage</code>, <code>.deb</code> or <code>.rpm</code> for Linux.
       </p>
       <p>The installers are not signed yet, so the first open needs one extra step:</p>

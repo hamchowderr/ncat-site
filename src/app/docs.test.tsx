@@ -130,7 +130,7 @@ describe("the privacy, terms, support and docs pages", () => {
     expect(listed).toEqual(DOC_GROUPS.flatMap((g) => g.docs).map((d) => [d.title, d.path]));
   });
 
-  it("no docs page links to the code repository, which is private to buyers", async () => {
+  it("no docs page links out to the code repository", async () => {
     for (const page of PAGES.filter((p) => p.path.startsWith("/docs"))) {
       const mod = await page.load();
       const { container, unmount } = render(<mod.default />);
