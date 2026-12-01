@@ -109,6 +109,14 @@ describe("Early access close", () => {
     expect(container).not.toHaveTextContent(/no server required/i);
   });
 
+  it("answers how it is a foundation for your own content factory and agent harness", () => {
+    const f = FAQ.find((x) => x.q === "Can I build my own content factory on it?")!;
+    expect(String(f.a)).toMatch(/content factory|the factory/);
+    expect(String(f.a)).toMatch(/agent harness/);
+    expect(String(f.a)).toMatch(/no AI used per video/);
+    expect(String(f.a)).not.toMatch(/toolkit|open source/i);
+  });
+
   it("says takewon is in a closed beta, not an early access list", () => {
     const out = FAQ.find((x) => x.q === "Is it out yet?")!;
     expect(String(out.a)).toMatch(/closed beta/);

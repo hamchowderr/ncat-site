@@ -4,7 +4,7 @@ import { DocPage, docMetadata } from "@/components/DocPage";
 
 export const metadata = docMetadata(
   "Support",
-  "How to get help with takewon: one email address, what to include, and where to look first.",
+  "How to get help with takewon: Get Help in the app, email if you can't sign in, what to include, and where to look first.",
   "/support",
 );
 
@@ -15,13 +15,26 @@ export default function SupportPage() {
       updated={LEGAL_UPDATED}
       lead={
         <>
-          Email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a> for anything: a question, a problem, a run that failed, or deleting your account. A person answers.
+          In the app, choose Get Help at the bottom of the side menu to ask a question or report a problem. A person answers, and the answer comes
+          to you by email too. Can&apos;t sign in? Email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
         </>
       }
     >
+      <h2 data-clip="Get Help">Get Help in the app</h2>
+      <ul>
+        <li>
+          <strong>Ask a Question</strong> or <strong>Report a Problem</strong> from <a href={`${APP_URL}/help`}>Get Help</a>. It tells us which page you
+          were on and your latest run, so you don&apos;t have to.
+        </li>
+        <li>
+          <strong>Your Questions</strong> keeps every question you asked, open or solved, with our answers.
+        </li>
+        <li>You can also ask the takewon agent, or an AI app you connected, to send us a question for you.</li>
+      </ul>
+
       <h2 data-clip="Include">What to include</h2>
       <ul>
-        <li>The email address on your takewon account and your team&apos;s name.</li>
+        <li>If you email us, the email address on your takewon account and your team&apos;s name.</li>
         <li>What you did, what you expected, and what happened instead.</li>
         <li>For a run that went wrong, a link to it from the dashboard. It shows us every step and its log.</li>
         <li>For an AI chat app, which app it was (Claude, ChatGPT, Cursor or another) and what you asked it.</li>
