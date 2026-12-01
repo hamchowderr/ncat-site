@@ -1,23 +1,21 @@
-"use client";
-
-import { useState } from "react";
+import { Check, Minus } from "lucide-react";
 import { CODE_URL } from "@/lib/contact";
-import { HERO_TITLE, LIST_PRICE_LABEL, RUNGS, SERVER_LINE } from "@/lib/pricing";
+import { HERO_TITLE, LIST_PRICE_LABEL, SERVER_LINE } from "@/lib/pricing";
 import { BrandIcon, icons } from "@/components/brand/Logo";
 import { Tick } from "./shared";
-import type { TopVariant } from "./top-variants";
 
 /**
- * Three directions for the top of /pricing (the headline and the plans), shown at /pricing/top?v=a|b|c
- * for the owner to pick one. Editions follow how n8n.io presents its own (Community free on GitHub, a
- * paid licence key, hosted). Facts come from the app's packages/license and the site's pricing copy.
+ * The top of /pricing: the headline, the three editions side by side, then a table of what each
+ * edition includes. Editions follow the takewon repo's packages/license (paid features: team
+ * members, more than one team, approvals, client review; every editing step, webhooks and MCP
+ * are free in every edition, and Community has no user limit).
  */
 
 export const TOP_LEDE =
   "takewon is source-available. Start free with the Community edition, turn on the team features with a one-time licence key, or let us run it for you.";
 
 type Edition = {
-  id: string;
+  id: "community" | "licence" | "hosted";
   name: string;
   /** Shown as a chip beside the name; empty when the price already says it. */
   status: string;
@@ -25,6 +23,8 @@ type Edition = {
   priceNote: string;
   desc: string;
   cta: { label: string; href: string; kind: "primary" | "ghost"; github?: boolean };
+  /** The line above the ticks, e.g. "Everything in Community, plus". */
+  lead: string;
   items: string[];
 };
 
@@ -35,9 +35,19 @@ export const EDITIONS: Edition[] = [
     status: "",
     price: "Free",
     priceNote: "Sustainable Use License",
-    desc: `The source-available core. ${SERVER_LINE}`,
+    desc: `The source-available core, for one person per team. ${SERVER_LINE}`,
     cta: { label: "Get the code on GitHub", href: CODE_URL, kind: "ghost", github: true },
-    items: ["Every editing step, the canvas and the agent", "Unlimited runs, no meter", "Webhooks and the MCP server", "One person per team"],
+    lead: "What you get",
+    items: [
+      "Every editing step: cuts, captions, reframes and clips",
+      "The canvas and the agent that sets up your automations",
+      "Ready-made automations to start from",
+      "Runs on every new recording, or on a schedule",
+      "Unlimited runs, no meter",
+      "Webhooks and the MCP server",
+      "The desktop app for Mac, Windows and Linux",
+      "Any number of people, each in a team of their own",
+    ],
   },
   {
     id: "licence",
@@ -45,11 +55,15 @@ export const EDITIONS: Edition[] = [
     status: "Beta",
     price: LIST_PRICE_LABEL,
     priceNote: "One-time, for your whole team",
-    desc: "Everything in Community, plus the paid features in your own copy.",
+    desc: "The paid features, turned on in your own copy. One price however big your team is.",
     cta: { label: "Join the beta", href: "#early", kind: "primary" },
+    lead: "Everything in Community, plus",
     items: [
-      "Team members and more than one team",
-      "Approvals and client review",
+      "Team members in one team",
+      "More than one team, one for each client",
+      "Approvals before anything goes out",
+      "Client review",
+      "A written licence for client work",
       "Updates included, for now",
       "Setup help by email from Chowderr",
       "A 4-week group cohort with Chowderr",
@@ -61,18 +75,51 @@ export const EDITIONS: Edition[] = [
     status: "Beta",
     price: "Credits",
     priceNote: "Details coming",
-    desc: "We run takewon for you at app.takewon.com. It’s what beta testers use today.",
+    desc: "We run takewon for you. It’s what beta testers use today.",
     cta: { label: "Tell me you’re interested", href: "#early", kind: "ghost" },
-    items: ["Everything in the licence key", "We set it up and keep it running", "Starting credits included, for now", "Pay for what you process"],
+    lead: "The team features, plus",
+    items: ["We set it up and keep it running", "Updates arrive on their own", "Starting credits included, for now", "Pay for what you process"],
   },
 ];
 
-/** The smaller things: the free engine, social-clips and the skills plugin. The engine is never named here. */
-const EXTRAS = RUNGS.filter((r) => r.name !== "Community edition").map((r) =>
-  r.name === "The editing engine"
-    ? { ...r, text: "The free editing engine under takewon. Run your own and we help you set it up by email, beta testers included; during the beta you can use ours." }
-    : r,
-);
+/** What each edition includes, in the order Community, Licence key, Hosted. A string is shown as written. */
+type Cell = boolean | string;
+export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
+  {
+    group: "Editing and automations",
+    rows: [
+      ["Every editing step", true, true, true],
+      ["The canvas and the agent", true, true, true],
+      ["Ready-made automations", true, true, true],
+      ["Runs on every new recording or on a schedule", true, true, true],
+      ["Runs", "Unlimited", "Unlimited", "Credits"],
+      ["Webhooks and the MCP server", true, true, true],
+    ],
+  },
+  {
+    group: "Teams and clients",
+    rows: [
+      ["People who can sign in", "Any number", "Any number", "Any number"],
+      ["Members in a team", "Just you", "Any number", "Any number"],
+      ["More than one team", false, true, true],
+      ["Approvals", false, true, true],
+      ["Client review", false, true, true],
+    ],
+  },
+  {
+    group: "Where it runs",
+    rows: [
+      ["Your own computer, through the desktop app", true, true, false],
+      ["A server you own", true, true, false],
+      ["We run it for you", false, false, true],
+      ["Read and change the code", true, true, false],
+    ],
+  },
+  {
+    group: "Help",
+    rows: [["4-week group cohort with Chowderr", false, true, false]],
+  },
+];
 
 function Status({ s }: { s: string }) {
   return s ? <span className="pr-plan-status">{s}</span> : null;
@@ -87,54 +134,33 @@ function EditionCta({ e }: { e: Edition }) {
   );
 }
 
-function Ticks({ items }: { items: string[] }) {
-  return (
-    <ul className="pr-ticks">
-      {items.map((s) => (
-        <li key={s}>
-          <Tick>{s}</Tick>
-        </li>
-      ))}
-    </ul>
+function Mark({ v }: { v: Cell }) {
+  if (typeof v === "string") return <span className="pt-cell-text">{v}</span>;
+  return v ? (
+    <span className="pt-mark is-yes">
+      <Check size={13} strokeWidth={3} aria-hidden="true" />
+      <span className="sr">Included</span>
+    </span>
+  ) : (
+    <span className="pt-mark">
+      <Minus size={13} strokeWidth={3} aria-hidden="true" />
+      <span className="sr">Not included</span>
+    </span>
   );
 }
 
-function Head({ center = true }: { center?: boolean }) {
+export function PricingTop() {
   return (
-    <div className={`pt-head${center ? " is-center" : ""}`}>
-      <h1 id="pricing-title" className="pr-h1">
-        {HERO_TITLE}
-      </h1>
-      <p className="pr-lede">{TOP_LEDE}</p>
-    </div>
-  );
-}
-
-function Extras() {
-  return (
-    <div className="pt-extras">
-      <h2>Also free, or coming</h2>
-      <ul>
-        {EXTRAS.map((r) => (
-          <li key={r.name}>
-            <h3>
-              {r.name} <span className="pr-plan-status">{r.status}</span>
-            </h3>
-            <p>{r.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** A · Editions, side by side: like n8n's plan row. Three columns of equal standing, the licence key on the violet wash. */
-function TopA() {
-  return (
-    <section data-clip="Pricing" className="pt pt-a" aria-labelledby="pricing-title">
+    <section data-clip="Pricing" className="pt" aria-labelledby="pricing-title">
       <div className="wrap">
-        <Head />
-        <div className="pt-a-row">
+        <div className="pt-head">
+          <h1 id="pricing-title" className="pr-h1">
+            {HERO_TITLE}
+          </h1>
+          <p className="pr-lede">{TOP_LEDE}</p>
+        </div>
+
+        <div className="pt-row">
           {EDITIONS.map((e) => (
             <article key={e.id} className={`pt-ed${e.id === "licence" ? " is-key" : ""}`} aria-labelledby={`ed-${e.id}`}>
               <h2 id={`ed-${e.id}`} className="pr-plan-name">
@@ -144,93 +170,59 @@ function TopA() {
               <p className="pt-price-note">{e.priceNote}</p>
               <p className="pr-plan-desc">{e.desc}</p>
               <EditionCta e={e} />
-              <Ticks items={e.items} />
+              <p className="pt-lead">{e.lead}</p>
+              <ul className="pr-ticks">
+                {e.items.map((s) => (
+                  <li key={s}>
+                    <Tick>{s}</Tick>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
-        <Extras />
-      </div>
-    </section>
-  );
-}
 
-/** B · The key, then the rest: one wide panel for the licence key, with Community and Hosted as a quiet pair beneath. */
-function TopB() {
-  const [community, key, hosted] = EDITIONS;
-  return (
-    <section data-clip="Pricing" className="pt pt-b" aria-labelledby="pricing-title">
-      <div className="wrap">
-        <Head />
-        <article className="pt-b-key" aria-labelledby="ed-licence">
-          <div>
-            <h2 id="ed-licence" className="pr-plan-name">
-              {key.name} <Status s={key.status} />
-            </h2>
-            <p className="pt-price is-big">{key.price}</p>
-            <p className="pt-price-note">{key.priceNote}</p>
-            <p className="pr-plan-desc">{key.desc}</p>
-            <EditionCta e={key} />
+        <div className="pt-table-wrap">
+          <h2 className="pt-table-title" id="editions-title">
+            What each edition includes
+          </h2>
+          <div className="pt-table-scroll">
+            <table className="pt-table" aria-labelledby="editions-title">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr">Feature</span>
+                  </th>
+                  {EDITIONS.map((e) => (
+                    <th scope="col" key={e.id} className={e.id === "licence" ? "is-key" : undefined}>
+                      {e.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              {EDITION_TABLE.map((g) => (
+                <tbody key={g.group}>
+                  <tr className="pt-group">
+                    <th scope="colgroup" colSpan={4}>
+                      {g.group}
+                    </th>
+                  </tr>
+                  {g.rows.map(([label, ...cells]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {cells.map((c, i) => (
+                        <td key={i} className={i === 1 ? "is-key" : undefined}>
+                          <Mark v={c} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
           </div>
-          <Ticks items={key.items} />
-        </article>
-        <div className="pt-b-pair">
-          {[community, hosted].map((e) => (
-            <article key={e.id} className="pt-b-small" aria-labelledby={`ed-${e.id}`}>
-              <div>
-                <h2 id={`ed-${e.id}`} className="pr-plan-name">
-                  {e.name} <Status s={e.status} />
-                </h2>
-                <p className="pt-price-note">
-                  {e.price} · {e.priceNote}
-                </p>
-                <p className="pr-plan-desc">{e.desc}</p>
-              </div>
-              <EditionCta e={e} />
-            </article>
-          ))}
         </div>
-        <Extras />
       </div>
     </section>
   );
-}
-
-/** C · Choose how you run it: three choices on the left, the chosen edition's panel on the right. */
-function TopC() {
-  const [at, setAt] = useState(1);
-  const e = EDITIONS[at];
-  return (
-    <section data-clip="Pricing" className="pt pt-c" aria-labelledby="pricing-title">
-      <div className="wrap">
-        <Head center={false} />
-        <div className="pt-c-grid">
-          <div className="pt-c-pick" role="tablist" aria-label="Editions">
-            {EDITIONS.map((x, i) => (
-              <button key={x.id} type="button" role="tab" id={`tab-${x.id}`} aria-selected={i === at} aria-controls="pt-c-panel" onClick={() => setAt(i)}>
-                <span className="pt-c-name">{x.name}</span>
-                <span className="pt-c-price">
-                  {x.price} · {x.priceNote}
-                </span>
-              </button>
-            ))}
-          </div>
-          <article id="pt-c-panel" role="tabpanel" aria-labelledby={`tab-${e.id}`} className={`pt-c-panel${e.id === "licence" ? " is-key" : ""}`}>
-            <h2 className="pr-plan-name">
-              {e.name} <Status s={e.status} />
-            </h2>
-            <p className="pt-price is-big">{e.price}</p>
-            <p className="pt-price-note">{e.priceNote}</p>
-            <p className="pr-plan-desc">{e.desc}</p>
-            <EditionCta e={e} />
-            <Ticks items={e.items} />
-          </article>
-        </div>
-        <Extras />
-      </div>
-    </section>
-  );
-}
-
-export function PricingTop({ v }: { v: TopVariant }) {
-  return v === "a" ? <TopA /> : v === "b" ? <TopB /> : <TopC />;
 }

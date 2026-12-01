@@ -54,7 +54,8 @@ test("the licence page answers the licence questions and links to the code", asy
 
 test("pricing offers the free Community edition with the code on GitHub", async ({ page }) => {
   await page.goto("/pricing");
-  const card = page.locator(".pr-rung", { hasText: "Community edition" });
+  const card = page.locator(".pt-ed").first();
+  await expect(card.getByRole("heading", { level: 2 })).toHaveText("Community");
   await expect(card).toBeVisible();
   await expect(card.getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
 });
@@ -864,10 +865,9 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 });
 
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
-// and the licence note in the terms. Chowderr 2026-11-28: /pricing names it too (the free NCA Toolkit,
-// in the free options, the roadmap and the beta answer).
+// and the licence note in the terms. (/pricing named it for a while from 2026-11-28; it no longer does.)
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -932,7 +932,7 @@ test("the AI install prompts fit the page, with no box wider than the screen", a
 test.describe("footer timeline", () => {
   const expected: Record<string, string[]> = {
     "/": ["Intro", "Proof", "How", "Once", "Ready-mades", "Around", "Try it", "Feeds", "Who", "Fees", "FAQ", "Beta", "End"],
-    "/pricing": ["Pricing", "Plans", "Compare", "FAQ", "Beta", "End"],
+    "/pricing": ["Pricing", "Compare", "FAQ", "Beta", "End"],
     "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
   };
 

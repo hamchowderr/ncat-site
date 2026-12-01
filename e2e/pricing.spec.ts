@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { COMPARE, FOUNDING_ENDS_AT, FOUNDING_PRICE, GET, HOSTED, RUNGS, SELF } from "../src/lib/pricing";
+import { COMPARE, FOUNDING_ENDS_AT, FOUNDING_PRICE, GET } from "../src/lib/pricing";
+import { EDITIONS } from "../src/components/pricing/Top";
 
 const norm = (s: string) => s.replace(/\s+/g, " ");
 
-test("pricing keeps every line of the live page, with the lowercase name and the owner's server wording", async ({ page }) => {
+test("pricing shows the three editions and the comparison, with the lowercase name and the owner's server wording", async ({ page }) => {
   await page.goto("/pricing");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Read the code. Run it on your own computer.");
   const text = norm(await page.locator("main").innerText());
-  for (const line of [...SELF, ...HOSTED, ...RUNGS.map((r) => r.text), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the beta", "Tell me you’re interested"])
+  for (const line of [...EDITIONS.flatMap((e) => [e.name, e.price, e.priceNote, e.desc, ...e.items]), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the beta", "Tell me you’re interested"])
     expect(text, line).toContain(norm(line));
   expect(text).not.toMatch(/\bTakewon\b/);
   expect(text).not.toMatch(/no server (required|needed)|rented server|server you host|always-on/i);
@@ -15,9 +16,25 @@ test("pricing keeps every line of the live page, with the lowercase name and the
   expect(await page.title()).toBe("Pricing · takewon");
 });
 
+// Chowderr 2026-12-01: direction A, more detailed, with no "Also free, or coming" and no app address.
+test("the editions sit side by side on a computer and stack on a phone, with the table under them", async ({ page, isMobile }) => {
+  await page.goto("/pricing");
+  const cards = page.locator(".pt-ed");
+  await expect(cards).toHaveCount(3);
+  const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  if (isMobile) expect(new Set(tops).size).toBe(3);
+  else expect(new Set(tops).size).toBe(1);
+  await expect(page.locator(".pt-ed.is-key")).toContainText("$1,500");
+  await expect(page.locator(".pt-ed").first().getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
+  await expect(page.getByRole("table", { name: "What each edition includes" })).toBeVisible();
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/Also free, or coming|app\.takewon\.com|toolkit/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test("the founding placeholder and the list price show, and no price is struck through", async ({ page }) => {
   await page.clock.setFixedTime(Date.parse(FOUNDING_ENDS_AT) - 60 * 60_000);
-  await page.goto("/pricing");
+  await page.goto("/pricing/lab");
   await expect(page.locator(".pr-hero .pr-price-amt")).toHaveText(FOUNDING_PRICE);
   await expect(page.locator(".pr-hero")).toContainText("Then $1,500, paid once.");
   await expect(page.locator(".pr-hero [role=timer]")).toBeVisible();
@@ -27,7 +44,7 @@ test("the founding placeholder and the list price show, and no price is struck t
 
 test("after the founding window closes, only the list price shows", async ({ page }) => {
   await page.clock.setFixedTime(Date.parse(FOUNDING_ENDS_AT) + 60 * 60_000);
-  await page.goto("/pricing");
+  await page.goto("/pricing/lab");
   await expect(page.locator(".pr-hero .pr-price-amt")).toHaveText("$1,500");
   await expect(page.locator(".pr-hero [role=timer]")).toHaveCount(0);
 });
@@ -89,7 +106,7 @@ test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("everything shows at once, nothing loops and recordings stay paused", async ({ page }) => {
     await page.goto("/pricing");
-    for (const sel of [".pr-hero h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
+    for (const sel of [".pt h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
       const first = page.locator(sel).first();
       await first.scrollIntoViewIfNeeded();
       await expect(first).toHaveCSS("opacity", "1");
