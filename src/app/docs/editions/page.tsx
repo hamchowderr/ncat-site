@@ -22,7 +22,7 @@ const EDITIONS: [string, string, string][] = [
   ["Client review", "No", "Yes"],
 ];
 
-/** Laid out like n8n's "Choose how to use n8n" and "Compare editions" docs (Chowderr, 2026-12-01). Facts from the app's docs/paid-code.md and the terms. */
+/** Hosted vs own copy, and the editions compared. Facts from the app's docs/paid-code.md and the terms. */
 export default function EditionsPage() {
   return (
     <DocPage
@@ -38,8 +38,7 @@ export default function EditionsPage() {
       <h2>Hosted or your own copy</h2>
       <ul>
         <li>
-          <strong>Hosted.</strong> We run it for you at <a href={APP_URL}>app.takewon.com</a>, with nothing to install. It&apos;s what beta testers use
-          today.
+          <strong>Hosted.</strong> We run it for you at <a href={APP_URL}>app.takewon.com</a>, with nothing to install.
         </li>
         <li>
           <strong>Your own copy.</strong> Runs on your own computer, or on a server you own. You keep your files in your own storage and choose where
@@ -69,9 +68,8 @@ export default function EditionsPage() {
           ))}
         </tbody>
       </table>
-      <p>A free registration key is coming next. It will add automation folders and searching your run history to the Community edition.</p>
       <p>
-        What the licence allows, in plain words: <Link href="/licence">Licence</Link>. Prices: <Link href="/pricing">Pricing</Link>.
+        See <Link href="/licence">Licence</Link> and <Link href="/pricing">Pricing</Link>.
       </p>
       <DocHelp />
     </DocPage>

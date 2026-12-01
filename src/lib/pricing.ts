@@ -59,7 +59,7 @@ export const RUNGS = [
   {
     name: "Community edition",
     status: "Free",
-    text: "takewon's core, free under the Sustainable Use License. Get the code on GitHub and run it on your own computer or a server you own, one person per team. The licence key adds team members, more teams, approvals and client review.",
+    text: "Free under the Sustainable Use License. Runs on your own computer, or on a server you own, for one person per team.",
     link: { label: "Get the code on GitHub", href: CODE_URL },
   },
   {

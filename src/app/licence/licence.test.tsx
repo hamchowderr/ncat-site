@@ -9,7 +9,7 @@ describe("the licence page", () => {
     const questions = Array.from(container.querySelectorAll("h2")).map(
       (h) => h.textContent,
     );
-    expect(questions).toContain("Which licence does takewon use?");
+    expect(questions).toContain("Which licences apply?");
     expect(questions).toContain("Is takewon open source?");
     expect(questions).toContain("Can I contribute?");
     expect(container.querySelector(`a[href="${CODE_URL}"]`)).not.toBeNull();

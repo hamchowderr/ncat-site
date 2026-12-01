@@ -38,7 +38,7 @@ for (const { path, h1 } of pages) {
   });
 }
 
-// Laid out like n8n's own licence page (Chowderr, 2026-12-01): the plain-words FAQ, the code on GitHub, linked from the footer.
+// The licence summary, linked from the footer, with the code on GitHub.
 test("the licence page answers the licence questions and links to the code", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
