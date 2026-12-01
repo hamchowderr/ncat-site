@@ -4886,6 +4886,16 @@ html:has(.ea-dialog[open]) {
 .doc-body a {
   color: var(--accent-ink);
 }
+/* Support page: the Discord invite, a ghost button with Discord's own mark */
+.doc-body a.doc-discord {
+  color: var(--ink);
+  text-decoration: none;
+  margin-top: 4px;
+}
+.doc-discord .bi {
+  width: 18px;
+  height: 18px;
+}
 .doc-table {
   margin-top: 16px;
   width: 100%;

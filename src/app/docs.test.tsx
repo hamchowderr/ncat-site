@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Footer } from "@/components/sections/Footer";
-import { CONTACT_EMAIL, MCP_URL } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_HREF, DISCORD_URL, MCP_URL } from "@/lib/contact";
 import { HELP_LINE } from "@/components/DocHelp";
 import { DOC_GROUPS, DOC_PATHS, LOCAL_PROMPT, SERVER_PROMPT } from "@/lib/docs";
 import sitemap from "./sitemap";
@@ -74,6 +74,20 @@ describe("the privacy, terms, support and docs pages", () => {
     const { container } = render(<Support />);
     expect(screen.getByRole("heading", { level: 2, name: "Get Help in the app" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get Help" })).toHaveAttribute("href", "https://app.takewon.com/help");
+    expect(container).toHaveTextContent("Can't sign in? Email " + CONTACT_EMAIL);
+  });
+
+  it("invites people to the takewon Discord with its logo, and keeps email for account and billing", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    const section = screen.getByRole("heading", { level: 2, name: "The takewon Discord" });
+    const join = screen.getByRole("link", { name: "Join the takewon Discord" });
+    expect(join).toHaveAttribute("href", DISCORD_URL);
+    expect(join.querySelector("svg")).toHaveAttribute("fill", "#5865F2");
+    const text = section.nextElementSibling?.textContent ?? "";
+    expect(text).toMatch(/account or billing go to support@takewon\.com/);
+    expect(section.nextElementSibling?.querySelector("a")).toHaveAttribute("href", CONTACT_HREF);
+    // email stays the way to reach us
     expect(container).toHaveTextContent("Can't sign in? Email " + CONTACT_EMAIL);
   });
 

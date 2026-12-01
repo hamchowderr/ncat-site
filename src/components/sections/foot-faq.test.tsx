@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Faq, FAQ } from "./Faq";
 import { Footer } from "./Footer";
 import { EarlyAccess } from "./EarlyAccess";
-import { CODE_URL, CONTACT_EMAIL, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_EMAIL, DISCORD_URL, TALKS } from "@/lib/contact";
 
 describe("Footer", () => {
   it("is the mark, one line and short link columns, with no small print underneath", () => {
@@ -18,7 +18,19 @@ describe("Footer", () => {
     render(<Footer />);
     const social = screen.getByRole("list", { name: "Follow" });
     for (const name of ["Instagram", "X", "LinkedIn"]) expect(screen.getByRole("link", { name })).toBeInTheDocument();
-    expect(social.querySelectorAll("svg, img")).toHaveLength(3);
+    expect(social.querySelectorAll("svg, img")).toHaveLength(4);
+  });
+
+  it("links to the takewon Discord with Discord's own mark, beside the socials and under Company", () => {
+    render(<Footer />);
+    expect(DISCORD_URL).toBe("https://discord.gg/DxSJu4Ypgn");
+    const icon = screen.getByRole("link", { name: "Join the takewon Discord" });
+    expect(icon).toHaveAttribute("href", DISCORD_URL);
+    expect(icon.querySelector("svg")).toHaveAttribute("fill", "#5865F2");
+    const company = screen.getByRole("navigation", { name: "Company" });
+    const labels = Array.from(company.querySelectorAll("a")).map((a) => a.textContent);
+    expect(labels.slice(1, 3)).toEqual(["Support", "Discord community"]);
+    expect(screen.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", DISCORD_URL);
   });
 
   it("has a Contact link that emails the takewon address", () => {

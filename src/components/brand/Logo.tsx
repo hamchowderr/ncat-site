@@ -4,6 +4,7 @@ import {
   siApplepodcasts,
   siClaude,
   siDavinciresolve,
+  siDiscord,
   siFacebook,
   siFfmpeg,
   siGithub,
@@ -51,6 +52,7 @@ export const icons = {
   claude: siClaude,
   resolve: siDavinciresolve,
   github: siGithub,
+  discord: siDiscord,
 };
 
 /** One logo by key, whichever source it comes from. */

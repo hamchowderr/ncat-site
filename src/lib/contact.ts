@@ -2,6 +2,9 @@
 export const CONTACT_EMAIL = "support@takewon.com";
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 
+/** The takewon community on Discord: anyone can join; account and billing questions still go to email. */
+export const DISCORD_URL = "https://discord.gg/DxSJu4Ypgn";
+
 /** The two talk pages: the only resources the site links to. */
 export const TALKS = {
   summit: "https://claude.ai/code/artifact/220e99d3-ed63-4ff9-90ec-c61a32e82dde",

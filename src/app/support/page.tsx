@@ -1,6 +1,7 @@
-import { APP_URL, CONTACT_EMAIL, CONTACT_HREF, LEGAL_UPDATED } from "@/lib/contact";
+import { APP_URL, CONTACT_EMAIL, CONTACT_HREF, DISCORD_URL, LEGAL_UPDATED } from "@/lib/contact";
 import Link from "next/link";
 import { DocPage, docMetadata } from "@/components/DocPage";
+import { BrandIcon, icons } from "@/components/brand/Logo";
 
 export const metadata = docMetadata(
   "Support",
@@ -31,6 +32,18 @@ export default function SupportPage() {
         </li>
         <li>You can also ask the takewon agent, or an AI app you connected, to send us a question for you.</li>
       </ul>
+
+      <h2 data-clip="Community">The takewon Discord</h2>
+      <p>
+        Ask other takewon users how they set things up, and share what you made. Questions about your account or billing go to{" "}
+        <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
+      </p>
+      <p>
+        <a className="btn ghost doc-discord" href={DISCORD_URL}>
+          <BrandIcon icon={icons.discord} />
+          Join the takewon Discord
+        </a>
+      </p>
 
       <h2 data-clip="Include">What to include</h2>
       <ul>
