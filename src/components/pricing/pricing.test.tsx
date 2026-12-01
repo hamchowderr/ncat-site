@@ -99,6 +99,15 @@ describe("pricing page", () => {
     expect(Array.from(container.querySelectorAll(".pr-get-group")).map((e) => e.textContent)).toEqual(["The software", "What it does", "Getting it running", "Learning it", "Guarantee"]);
   });
 
+  it("says your own copy runs through the desktop app, and names brand kits", () => {
+    const own = GET.find((g) => g.title === "Your own copy of takewon")!;
+    expect(own.text).toContain("desktop app");
+    expect(PRICING_FAQ.find((f) => f.q === "Where does it run?")!.a).toContain("desktop app");
+    const titles = GET.map((g) => g.title);
+    expect(titles).toContain("Brand kits");
+    expect(titles).not.toContain("Your brand, set once");
+  });
+
   it("says the engine is free and that we help anyone set it up, beta testers included", () => {
     const { container } = render(<PricingSections />);
     const text = container.textContent ?? "";

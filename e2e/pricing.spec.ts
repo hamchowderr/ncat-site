@@ -118,3 +118,11 @@ test("the lab page switches each section between its variants and keeps the choi
   await page.goto("/pricing/lab?compare=2");
   await expect(page.locator('[data-part="compare"] .pr-cmp-switch')).toBeVisible();
 });
+
+test("what you get says your own copy runs through the desktop app, and lists brand kits", async ({ page }) => {
+  await page.goto("/pricing");
+  const text = norm(await page.locator("main").innerText());
+  expect(text).toContain("through the desktop app");
+  expect(text).toContain("Brand kits");
+  expect(text).not.toContain("Your brand, set once");
+});
