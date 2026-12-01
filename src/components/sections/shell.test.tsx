@@ -9,6 +9,12 @@ import { CASES, UseCases } from "./UseCases";
 const text = (n: React.ReactNode) => (typeof n === "string" ? n : "");
 
 describe("Engine and shell", () => {
+  it("says the shell is a foundation: a content factory and your own agent harness", () => {
+    const { container } = render(<Engine />);
+    expect(container).toHaveTextContent("The automations are a content factory");
+    expect(container).toHaveTextContent("your own agent harness");
+  });
+
   it("says the engine is free and the price is for the shell, never the processing", () => {
     render(<Engine />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Free engine. Fine-tuned shell.");
