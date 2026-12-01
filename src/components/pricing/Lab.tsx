@@ -116,11 +116,11 @@ export const LAB: LabPart[] = [
   },
 ];
 
-/** The recommended page: each section's picked variant, in order. */
-export function PricingSections() {
+/** The recommended page: each section's picked variant, in order, leaving out any named in `skip`. */
+export function PricingSections({ skip = [] }: { skip?: string[] }) {
   return (
     <>
-      {LAB.map((p) => {
+      {LAB.filter((p) => !skip.includes(p.id)).map((p) => {
         const C = p.variants[p.pick]!.C;
         return <C key={p.id} />;
       })}

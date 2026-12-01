@@ -1,0 +1,267 @@
+/* The three directions for the top of /pricing (/pricing/top?v=a|b|c). Same world as pricing.css:
+   white ground, grey mats, one violet wash for the licence key, no outlines. */
+
+.pt-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--panel);
+}
+.pt-switch a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 14px;
+  text-decoration: none;
+}
+.pt-switch a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.pt {
+  padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px);
+}
+.pt-head {
+  max-width: 760px;
+  margin: 0 0 clamp(40px, 5vw, 56px);
+}
+.pt-head.is-center {
+  margin-inline: auto;
+  text-align: center;
+}
+.pt-head:not(.is-center) .pr-h1,
+.pt-head:not(.is-center) .pr-lede {
+  margin-inline: 0;
+}
+
+/* price lines shared by all three */
+.pt-price {
+  margin-top: 8px;
+  font: 700 clamp(2rem, 3.4vw, 2.5rem)/1 var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pt-price.is-big {
+  font-size: clamp(2.75rem, 5.5vw, 4rem);
+}
+.pt-price-note {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- A · editions side by side ---------- */
+.pt-a-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.pt-ed {
+  padding: 32px 28px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pt-ed.is-key {
+  background: var(--accent-soft);
+}
+.pt-ed .pr-plan-name {
+  font-size: 1.375rem;
+}
+.pt-ed .pr-plan-desc {
+  min-height: 72px;
+}
+.pt-ed .btn {
+  margin-top: 8px;
+  align-self: stretch;
+  justify-content: center;
+}
+.pt-ed .btn.ghost,
+.pt-b-small .btn.ghost,
+.pt-c-panel .btn.ghost {
+  background: #fff;
+}
+.pt-ed .pr-ticks {
+  margin-top: 16px;
+}
+.pt-ed .pr-ticks li {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ---------- B · the key, then the rest ---------- */
+.pt-b-key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+}
+.pt-b-key > div {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.pt-b-key .btn {
+  margin-top: 8px;
+}
+.pt-b-key .pr-ticks {
+  margin: 0;
+}
+.pt-b-pair {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pt-b-small {
+  padding: 28px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.pt-b-small > div {
+  display: grid;
+  gap: 8px;
+}
+.pt-b-small .pr-plan-name {
+  font-size: 1.25rem;
+}
+
+/* ---------- C · choose how you run it ---------- */
+.pt-c-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+.pt-c-pick {
+  display: grid;
+  gap: 8px;
+}
+.pt-c-pick button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s var(--pr-ease);
+}
+.pt-c-pick button:hover {
+  background: var(--panel-2);
+}
+.pt-c-pick button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.pt-c-pick button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pt-c-name {
+  font: 700 1.125rem/1.2 var(--display);
+}
+.pt-c-price {
+  font-size: 14px;
+  opacity: 0.75;
+}
+.pt-c-panel {
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-height: 100%;
+}
+.pt-c-panel.is-key {
+  background: var(--accent-soft);
+}
+.pt-c-panel .btn {
+  margin-top: 8px;
+}
+
+/* ---------- the smaller things under every direction ---------- */
+.pt-extras {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+.pt-extras h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin-bottom: 20px;
+}
+.pt-extras ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.pt-extras h3 {
+  font-size: 1.0625rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pt-extras .pr-plan-status {
+  background: var(--panel);
+}
+.pt-extras p {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (max-width: 900px) {
+  .pt-a-row,
+  .pt-b-key,
+  .pt-b-pair,
+  .pt-c-grid,
+  .pt-extras ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-ed .pr-plan-desc {
+    min-height: 0;
+  }
+  .pt-extras ul {
+    gap: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .pt-ed,
+  .pt-b-small {
+    padding: 24px 20px;
+  }
+  .pt-b-key .btn,
+  .pt-c-panel .btn,
+  .pt-b-small .btn {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-c-pick button {
+    transition: none;
+  }
+}
