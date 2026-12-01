@@ -1,4 +1,4 @@
-import { CONTACT_HREF, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_HREF, TALKS } from "@/lib/contact";
 import Link from "next/link";
 import { siInstagram, siX } from "simple-icons";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -16,6 +16,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Questions", href: "/#faq" },
       { label: "Docs", href: "/docs" },
       { label: "Use from AI apps", href: "/docs/ai-apps" },
+      { label: "Code on GitHub", href: CODE_URL },
     ],
   },
   {
@@ -33,6 +34,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Contact", href: CONTACT_HREF },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
+      { label: "Licence", href: "/licence" },
+      { label: "Report a vulnerability", href: `${CODE_URL}/security/advisories/new` },
     ],
   },
 ];

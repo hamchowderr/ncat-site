@@ -38,6 +38,27 @@ for (const { path, h1 } of pages) {
   });
 }
 
+// The licence summary, linked from the footer, with the code on GitHub.
+test("the licence page answers the licence questions and links to the code", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "Licence" }).click();
+  await expect(page).toHaveURL(/\/licence$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Licence");
+  await expect(page.getByRole("heading", { name: "Is takewon open source?" })).toBeVisible();
+  await expect(page.locator(".doc-lead").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("pricing offers the free Community edition with the code on GitHub", async ({ page }) => {
+  await page.goto("/pricing");
+  const card = page.locator(".pr-rung", { hasText: "Community edition" });
+  await expect(card).toBeVisible();
+  await expect(card.getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
+});
+
 test("every internal link points at a real page or section", async ({ page, request }) => {
   for (const path of ["/", "/pricing", "/about"]) {
     await page.goto(path);
@@ -721,7 +742,7 @@ test("the pages call the product takewon, never the dashboard or an old name", a
 });
 
 test("every page writes takewon lowercase, in its text, labels, title and share text", async ({ page }) => {
-  for (const path of ["/", "/pricing", "/about", "/privacy", "/terms", "/support", "/docs/ai-apps"]) {
+  for (const path of ["/", "/pricing", "/about", "/privacy", "/terms", "/licence", "/support", "/docs/ai-apps"]) {
     await page.goto(path);
     const text = await page.locator("body").innerText();
     const labels = await page.$$eval("[aria-label], [alt], [title]", (els) => els.map((e) => [e.getAttribute("aria-label"), e.getAttribute("alt"), e.getAttribute("title")].filter(Boolean).join(" ")));
@@ -846,7 +867,7 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 // and the licence note in the terms. Chowderr 2026-11-28: /pricing names it too (the free NCA Toolkit,
 // in the free options, the roadmap and the beta answer).
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/beta", "/support", "/privacy", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -915,7 +936,7 @@ test.describe("footer timeline", () => {
     "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
   };
 
-  for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/docs/ai-apps"]) {
+  for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/licence", "/docs/ai-apps"]) {
     test(`${path} has the timeline, its playhead follows the scroll and the page end is never under it`, async ({ page }) => {
       await page.goto(path);
       const bar = page.getByTestId("timeline");

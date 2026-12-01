@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
 import { Reveal } from "@/components/Reveal";
 export const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "Is it out yet?", a: "Not yet. takewon is in a closed beta. Apply on the beta page and you’ll get an invite as places open." },
@@ -24,7 +24,12 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Can I read and change the code?",
-    a: "Yes. takewon is source-available, not open source. Under the Sustainable Use License you can read every line, change it and run it for your own business, but you can’t resell it or host it for others. Paid features need a licence key or a hosted plan.",
+    a: (
+      <>
+        Yes. The code is on <a href={CODE_URL}>GitHub</a>. You can change it and run it for your own business, but not resell it or host it for
+        others. See <a href="/licence">Licence</a>.
+      </>
+    ),
   },
   {
     q: "Where does the AI come in?",

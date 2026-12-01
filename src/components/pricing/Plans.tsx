@@ -73,6 +73,11 @@ function Rungs({ className }: { className?: string }) {
               {r.name} <span className="pr-plan-status">{r.status}</span>
             </h3>
             <p>{r.text}</p>
+            {"link" in r && (
+              <a className="pr-rung-link" href={r.link.href}>
+                {r.link.label}
+              </a>
+            )}
           </SpotlightCard>
         </BlurFade>
       ))}

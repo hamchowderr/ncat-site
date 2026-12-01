@@ -3,5 +3,5 @@ import { DOC_PATHS } from "@/lib/docs";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/pricing", "/beta", "/about", ...DOC_PATHS, "/support", "/privacy", "/terms"].map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "weekly", priority: path ? 0.8 : 1 }));
+  return ["", "/pricing", "/beta", "/about", ...DOC_PATHS, "/support", "/privacy", "/terms", "/licence"].map((path) => ({ url: `${siteUrl}${path}`, changeFrequency: "weekly", priority: path ? 0.8 : 1 }));
 }
