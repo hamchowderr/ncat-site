@@ -87,7 +87,7 @@ describe("pricing page", () => {
     for (const v of ["templates", "runs", "review", "editors", "brand", "files", "alerts", "schedule", "zoom", "library", "calendar", "moments", "follow", "steps", "mcp"])
       expect(srcs, v).toContain(`/media/features/${v}.mp4`);
     // the offer items from the brief
-    for (const t of ["Updates", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "3 months of Otaku Membership", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
+    for (const t of ["Updates", "A written licence for client work", "A course on takewon, inside and out", "An FFmpeg course", "Start from a ready-made automation", "Caption style presets", "It runs, or your money back"])
       expect(titles, t).toContain(t);
     // owner 2026-11-28: everything a buyer gets is "Included"; only software features carry Beta or Not built yet
     expect(GET.some((g) => g.status === "[status]")).toBe(false);

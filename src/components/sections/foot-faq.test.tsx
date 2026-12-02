@@ -153,3 +153,13 @@ describe("FAQ code answer", () => {
     expect(answer.querySelector('a[href="/licence"]')).not.toBeNull();
   });
 });
+
+describe("Is it out yet, on every page", () => {
+  it("never answers Not yet while the beta is open", async () => {
+    const { PRICING_FAQ } = await import("@/lib/pricing");
+    for (const list of [FAQ, PRICING_FAQ]) {
+      const a = String(list.find((x) => x.q === "Is it out yet?")!.a);
+      expect(a).toMatch(/^Yes, as a closed beta/);
+    }
+  });
+});
