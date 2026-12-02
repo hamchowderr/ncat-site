@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
+import { MCP_CONNECT, MCP_TOOLS } from "@/lib/mcp-tools";
 import sitemap from "./sitemap";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
@@ -10,22 +11,28 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ 
 const LOAD: Record<string, () => Promise<{ default: () => React.JSX.Element }>> = {
   features: () => import("./features/page"),
   "how-it-works": () => import("./how-it-works/page"),
+  "ai-apps": () => import("./ai-apps/page"),
 };
 const PRODUCT = MENU.find((g) => g.label === "Product")!.items;
 
 describe("the Product pages", () => {
-  it("Features and How it works are their own pages, not parts of the home page", () => {
-    expect(PRODUCT.slice(0, 2).map((i) => i.href)).toEqual(["/features", "/how-it-works"]);
+  it("every Product menu item but Install is its own page, not a part of the home page or a doc", () => {
+    for (const i of PRODUCT.filter((x) => x.label !== "Install on your computer")) {
+      expect(i.href, i.label).not.toContain("#");
+      expect(i.href, i.label).not.toMatch(/^\/docs\//);
+    }
+    expect(PRODUCT.map((i) => i.href)).toEqual(["/features", "/how-it-works", "/ai-apps", "/docs/install", "/beta"]);
   });
 
   it("are in the sitemap", () => {
     const urls = sitemap().map((e) => new URL(e.url).pathname);
-    for (const i of PRODUCT.slice(0, 2)) expect(urls, i.href).toContain(i.href);
+    for (const i of PRODUCT) expect(urls, i.href).toContain(i.href);
   });
 
   it.each([
     ["features", "Build it once. Every recording runs by itself.", "Features"],
     ["how-it-works", "From a recording to clips for every feed", "How it works"],
+    ["ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
     const { container } = render(<Page />);
@@ -67,6 +74,31 @@ describe("the Product pages", () => {
     expect(steps).toHaveLength(5);
     steps.forEach((s) => expect(s.querySelector("video")).not.toBeNull());
     expect(container.querySelector("#how-it-works")).not.toBeNull();
+  });
+
+  // laid out like n8n's MCP page: the old way, now, rows, connect steps, flow, questions
+  it("/ai-apps has the old way, the apps, the connect steps, the flow, every tool group and its own questions", async () => {
+    const { default: Page } = await LOAD["ai-apps"]!();
+    const { container } = render(<Page />);
+    expect(screen.getByRole("link", { name: "View the setup guide" })).toHaveAttribute("href", "/docs/ai-apps");
+    expect(screen.getByRole("list", { name: "Works with" }).textContent).toContain("ChatGPT");
+    expect(container.querySelectorAll("#before-title ~ .fp-cards li, section[aria-labelledby='before-title'] .fp-cards > li")).toHaveLength(3);
+    expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
+    for (const t of MCP_TOOLS) expect(screen.getByRole("heading", { name: t.group, level: 3 })).toBeInTheDocument();
+    expect(screen.getByText("Do I need an API key?")).toBeInTheDocument();
+  });
+
+  it("/ai-apps shows one app's connect steps at a time, from the same list the docs use", async () => {
+    const { default: Page } = await LOAD["ai-apps"]!();
+    render(<Page />);
+    const tabs = screen.getByRole("tablist", { name: "Connect an app" });
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(MCP_CONNECT.map((c) => c.app));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(MCP_CONNECT[0]!.steps[0]!);
+    fireEvent.click(within(tabs).getByRole("tab", { name: "n8n" }));
+    expect(within(tabs).getByRole("tab", { name: "n8n" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("MCP Client Tool");
+    fireEvent.keyDown(within(tabs).getByRole("tab", { name: "n8n" }), { key: "ArrowRight" });
+    expect(within(tabs).getByRole("tab", { name: "Claude" })).toHaveAttribute("aria-selected", "true");
   });
 
   it("keep their phone-only rules out of the desktop styles", () => {

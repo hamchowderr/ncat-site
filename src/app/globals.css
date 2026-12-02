@@ -6618,6 +6618,185 @@ body {
   }
 }
 
+.pp-rows {
+  margin-top: clamp(28px, 5vw, 56px);
+}
+.pp-rows .pp-asks li {
+  background: var(--bg, #fff);
+  font-size: 15px;
+}
+.pp-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.pp-connect h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.pp-connect p {
+  margin-top: 12px;
+}
+.ct {
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--panel);
+}
+.ct-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ct-tabs button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--soft);
+  cursor: pointer;
+}
+.ct-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.ct-panel {
+  margin-top: 16px;
+}
+.ct-panel ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+.ct-panel li + li {
+  margin-top: 8px;
+}
+.ct-panel code {
+  overflow-wrap: anywhere;
+}
+.ct-url {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+.pp-flow {
+  list-style: none;
+  counter-reset: flow;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.pp-flow li {
+  counter-increment: flow;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.pp-flow li::before {
+  content: counter(flow);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .pp-connect,
+  .pp-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pp-apps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 880px;
+}
+.pp-apps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.pp-apps .bi,
+.pp-apps .fl {
+  width: 22px;
+  height: 22px;
+}
+.uc-job-text h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.pp-asks {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pp-asks li {
+  padding: 12px 16px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--panel);
+  font-weight: 500;
+}
+.pp-tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.pp-tools > li {
+  grid-column: span 2;
+}
+.pp-tools > li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.pp-tools > li {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--panel);
+}
+.pp-tools h3 {
+  font-size: 1.1rem;
+}
+.pp-tools ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--soft);
+}
+.pp-tools ul li + li {
+  margin-top: 4px;
+}
+@media (max-width: 860px) {
+  .pp-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pp-tools > li,
+  .pp-tools > li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+}
+
 /* ---------- Phones: a layout made for the phone, not the desktop rows stacked ----------
    Desktop is untouched. The feature tiles become one soft grouped list: each row is an icon and a title
    that opens to its recording and words (the first starts open). Recordings keep the whole window and
