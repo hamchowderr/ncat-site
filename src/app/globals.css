@@ -2382,6 +2382,11 @@ fieldset[aria-invalid="true"] .pill span {
   }
 }
 
+/* The animated icons carry Tailwind's inline-flex; inside .mi they stay block so no baseline gap adds height. */
+.mi > div {
+  display: block;
+}
+
 /* ---------- One recording in, a clip for every feed out (scroll scene) ---------- */
 .split {
   padding-top: clamp(72px, 9vw, 112px);

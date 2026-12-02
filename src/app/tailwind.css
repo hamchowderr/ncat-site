@@ -1,0 +1,38 @@
+/* Tailwind v4 for pages built from shadcn registry blocks.
+   No preflight: the site's own reset in globals.css stays in charge, so existing pages do not move.
+   source(none) + @source: only classes written in src/ are generated. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../";
+
+/* Block colour, radius and font names mapped to the site tokens on :root (globals.css). */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--bg);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--panel);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--panel);
+  --color-muted-foreground: var(--mute);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent-ink);
+  --color-destructive: var(--bad);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: var(--r);
+  --radius-xl: var(--r-lg);
+
+  --font-sans: var(--text);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+}
