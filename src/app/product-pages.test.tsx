@@ -12,16 +12,17 @@ const LOAD: Record<string, () => Promise<{ default: () => React.JSX.Element }>> 
   features: () => import("./features/page"),
   "how-it-works": () => import("./how-it-works/page"),
   "ai-apps": () => import("./ai-apps/page"),
+  install: () => import("./install/page"),
 };
 const PRODUCT = MENU.find((g) => g.label === "Product")!.items;
 
 describe("the Product pages", () => {
-  it("every Product menu item but Install is its own page, not a part of the home page or a doc", () => {
-    for (const i of PRODUCT.filter((x) => x.label !== "Install on your computer")) {
+  it("every Product menu item is its own page, not a part of the home page or a doc", () => {
+    for (const i of PRODUCT) {
       expect(i.href, i.label).not.toContain("#");
       expect(i.href, i.label).not.toMatch(/^\/docs\//);
     }
-    expect(PRODUCT.map((i) => i.href)).toEqual(["/features", "/how-it-works", "/ai-apps", "/docs/install", "/beta"]);
+    expect(PRODUCT.map((i) => i.href)).toEqual(["/features", "/how-it-works", "/ai-apps", "/install", "/beta"]);
   });
 
   it("are in the sitemap", () => {
@@ -33,6 +34,7 @@ describe("the Product pages", () => {
     ["features", "Build it once. Every recording runs by itself.", "Features"],
     ["how-it-works", "From a recording to clips for every feed", "How it works"],
     ["ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
+    ["install", "Runs on your own computer, or on a server you own", "Install on your computer"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
     const { container } = render(<Page />);
@@ -99,6 +101,16 @@ describe("the Product pages", () => {
     expect(screen.getByRole("tabpanel")).toHaveTextContent("MCP Client Tool");
     fireEvent.keyDown(within(tabs).getByRole("tab", { name: "n8n" }), { key: "ArrowRight" });
     expect(within(tabs).getByRole("tab", { name: "Claude" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("/install links the three install guides, shows where it runs and what the desktop app does, and never says no server is needed", async () => {
+    const { default: Page } = await LOAD.install!();
+    const { container } = render(<Page />);
+    for (const href of ["/docs/install", "/docs/install-server", "/docs/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    expect(container.querySelectorAll(".pp-where li")).toHaveLength(2);
+    expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
+    expect(container.textContent).not.toMatch(/no server (required|needed)/i);
+    expect(container.textContent).toContain("must be on for automations to run");
   });
 
   it("keep their phone-only rules out of the desktop styles", () => {
