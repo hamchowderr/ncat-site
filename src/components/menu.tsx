@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BookOpen, Info, LayoutGrid, LifeBuoy, MessagesSquare, Mic, Monitor, Route, Ticket } from "lucide-react";
+import { BookOpen, GraduationCap, Info, LayoutGrid, LifeBuoy, MessagesSquare, Mic, Monitor, Route, Ticket } from "lucide-react";
 import { siDiscord } from "simple-icons";
 import { BrandIcon } from "@/components/brand/Logo";
 import { MovingIcon } from "@/components/MovingIcon";
@@ -37,6 +37,7 @@ export const MENU: MenuGroup[] = [
     label: "Resources",
     items: [
       { label: "Docs", line: "Install, update and connect takewon", href: "/docs", icon: <BookOpen size={20} /> },
+      { label: "Academy", line: "Short video lessons, step by step", href: "/academy", icon: <GraduationCap size={20} /> },
       { label: "Discord", line: "Talk with other people using takewon", href: DISCORD_URL, icon: <BrandIcon icon={siDiscord} /> },
       { label: "Support", line: "Help with your account or a run", href: "/support", icon: <LifeBuoy size={20} /> },
       { label: "Claude Code Creators Summit Talk", line: "The talk at Tech Week LA", href: TALKS.summit, icon: <Mic size={20} /> },

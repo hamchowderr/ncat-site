@@ -6452,6 +6452,198 @@ body {
   }
 }
 
+/* ---------- Academy: courses of short video lessons ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ac-note {
+  margin: 12px auto 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+.ac-courses {
+  list-style: none;
+  margin: clamp(32px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+.ac-course {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.ac-course:hover,
+.ac-course:focus-visible {
+  background: var(--panel-2);
+}
+.ac-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.ac-course-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ac-course-line {
+  color: var(--soft);
+  line-height: 1.5;
+}
+.ac-meta {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.ac-progress {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ac-course-page {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 8vw, 104px);
+}
+.ac-course-page h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.ac-lede {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  color: var(--soft);
+}
+.ac-count {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.ac-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  margin-top: 32px;
+  align-items: start;
+}
+.ac-video {
+  display: block;
+  scroll-margin-top: 96px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #0b0b12;
+}
+.ac-lesson-text {
+  margin-top: 20px;
+}
+.ac-lesson-text h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+.ac-lesson-text p {
+  margin-top: 8px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.ac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.ac-actions .btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ac-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--panel);
+  display: grid;
+  gap: 2px;
+}
+.ac-lesson {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ac-lesson:hover,
+.ac-lesson:focus-visible {
+  background: var(--panel-2);
+}
+.ac-lesson[aria-current="true"] {
+  background: #fff;
+  font-weight: 600;
+}
+.ac-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.ac-lesson[aria-current="true"] .ac-tick {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ac-tick.is-done {
+  background: var(--accent);
+  color: #fff;
+}
+.ac-length {
+  font-size: 13px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 960px) {
+  .ac-courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ac-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .ac-courses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ac-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
 /* ---------- Phones: a layout made for the phone, not the desktop rows stacked ----------
    Desktop is untouched. The feature tiles become one soft grouped list: each row is an icon and a title
    that opens to its recording and words (the first starts open). Recordings keep the whole window and
