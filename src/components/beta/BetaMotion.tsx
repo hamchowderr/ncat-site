@@ -265,7 +265,7 @@ export function HorizontalSteps({ steps, children }: { steps: { title: string; b
     <div className={rich ? "beta-hscroll rich" : "beta-hscroll"} ref={ref}>
       <div className="beta-hscroll-pin">
         {children}
-        <motion.ol className="beta-after" ref={track} style={rich ? { x } : undefined}>
+        <motion.ol className="beta-after" ref={track} style={rich ? { x } : undefined} tabIndex={rich ? undefined : 0} aria-label="After you apply">
           {rich ? <motion.span className="beta-after-line" style={{ scaleX: line }} aria-hidden="true" /> : null}
           {steps.map((s, i) => {
             const Icon = AFTER_ICONS[i]!;

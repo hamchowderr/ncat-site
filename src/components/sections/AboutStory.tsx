@@ -93,7 +93,7 @@ export function AboutStory() {
 function ChapterScene({ name }: { name: (typeof CHAPTERS)[number]["scene"] }) {
   if (name === "video")
     return (
-      <a className="cs cs-video" href="https://youtu.be/ZHeDsV7diMw" aria-label="Watch “FACELESS Videos 100% Automated” by Stephen G. Pope on YouTube">
+      <a className="cs cs-video" href="https://youtu.be/ZHeDsV7diMw">
         <span className="cs-thumb">
           <Image src="/media/about/faceless-videos.jpg" alt="" width={1280} height={480} sizes="(max-width: 860px) 90vw, 460px" />
         </span>

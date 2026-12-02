@@ -221,7 +221,7 @@ export function UseCases() {
             return (
               <li key={x.id} className="case-card" style={{ "--i": i } as CSSProperties}>
                 <div className="case-card-tab">
-                  <span className="case-card-icon" aria-hidden="true">
+                  <span className="case-card-icon" aria-hidden="true" inert>
                     <XIcon size={16} />
                   </span>
                   {x.tab}

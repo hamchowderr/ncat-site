@@ -40,22 +40,24 @@ export function GetPanel() {
       <div className="wrap">
         <Head />
         <div className="pr-get-grid">
-          <ol className="pr-get-list" role="tablist" aria-label="What you get" aria-orientation="vertical">
+          <ol className="pr-get-list" role={narrow ? undefined : "tablist"} aria-label="What you get" aria-orientation={narrow ? undefined : "vertical"}>
             {GET.map((g, n) => (
               <Fragment key={g.title}>
               {(n === 0 || GET[n - 1]!.group !== g.group) && (
-                <li className="pr-get-group" role="presentation">
+                <li className="pr-get-group" role={narrow ? undefined : "presentation"}>
                   {g.group}
                 </li>
               )}
-              <li role="presentation">
+              <li role={narrow ? undefined : "presentation"}>
+                {/* phones show each part under its own button, so the list is plain buttons, not tabs */}
                 <button
                   type="button"
-                  role="tab"
+                  role={narrow ? undefined : "tab"}
                   id={`get-tab-${n}`}
-                  aria-selected={n === i}
-                  aria-controls="get-panel"
-                  tabIndex={n === i ? 0 : -1}
+                  aria-selected={narrow ? undefined : n === i}
+                  aria-expanded={narrow ? n === i : undefined}
+                  aria-controls={narrow ? undefined : "get-panel"}
+                  tabIndex={narrow || n === i ? 0 : -1}
                   onClick={() => pick(n)}
                   onKeyDown={(e) => {
                     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -79,7 +81,7 @@ export function GetPanel() {
               </Fragment>
             ))}
           </ol>
-          <div className="pr-get-panel" id="get-panel" role="tabpanel" aria-labelledby={`get-tab-${i}`}>
+          <div className="pr-get-panel" id="get-panel" role={narrow ? undefined : "tabpanel"} aria-labelledby={narrow ? undefined : `get-tab-${i}`}>
             <TransitionPanel active={i}>
               {GET.map((g) => (
                 <div key={g.title} className="pr-get-swap">

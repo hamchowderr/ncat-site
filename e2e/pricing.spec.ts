@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { COMPARE, FOUNDING_ENDS_AT, FOUNDING_PRICE, GET } from "../src/lib/pricing";
 import { EDITIONS } from "../src/components/pricing/Top";
 
@@ -52,17 +52,23 @@ test("after the founding window closes, only the list price shows", async ({ pag
   await expect(page.locator(".pr-hero [role=timer]")).toHaveCount(0);
 });
 
+/** What-you-get parts: tabs on a wide screen; on a phone each part opens under its own button. */
+function getParts(page: Page, isMobile: boolean) {
+  return isMobile ? page.getByRole("list", { name: "What you get" }).getByRole("button") : page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+}
+
 test("what you get shows every part with its status, and picking one swaps the panel", async ({ page, isMobile }) => {
   await page.goto("/pricing");
   // nothing moves on by itself: the first part is still picked after a wait
-  const first = page.getByRole("tablist", { name: "What you get" }).getByRole("tab").first();
+  const tabs = getParts(page, isMobile);
+  const picked = isMobile ? "aria-expanded" : "aria-selected";
+  const first = tabs.first();
   await first.scrollIntoViewIfNeeded();
   await page.waitForTimeout(5000);
-  await expect(first).toHaveAttribute("aria-selected", "true");
-  const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+  await expect(first).toHaveAttribute(picked, "true");
   await expect(tabs).toHaveCount(GET.length);
   await tabs.nth(5).click();
-  await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.nth(5)).toHaveAttribute(picked, "true");
   if (isMobile) {
     // on a phone the picked part opens under its own row
     await expect(tabs.nth(5).locator("xpath=..").locator(".pr-get-inline")).toContainText(GET[5]!.text);
@@ -108,7 +114,7 @@ test("nothing scrolls the page sideways", async ({ page }) => {
 
 test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("everything shows at once, nothing loops and recordings stay paused", async ({ page }) => {
+  test("everything shows at once, nothing loops and recordings stay paused", async ({ page, isMobile }) => {
     await page.goto("/pricing");
     for (const sel of [".pt h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
       const first = page.locator(sel).first();
@@ -120,10 +126,10 @@ test.describe("with reduced motion", () => {
     const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
     expect(playing).toBe(0);
     // the what-you-get list never moves on by itself
-    const tabs = page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
+    const tabs = getParts(page, isMobile);
     await tabs.first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(5000);
-    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.first()).toHaveAttribute(isMobile ? "aria-expanded" : "aria-selected", "true");
   });
 });
 
