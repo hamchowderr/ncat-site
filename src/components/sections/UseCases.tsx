@@ -157,7 +157,7 @@ export function UseCases() {
   const c = CASES[active];
   const CaseIcon = c.icon;
   return (
-    <section ref={section} data-clip="Who" className="cases" id="use-cases" aria-labelledby="cases-title">
+    <section data-clip="Who" ref={section} className="cases" id="use-cases" aria-labelledby="cases-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <h2 id="cases-title">Built for the people who were in the room</h2>
