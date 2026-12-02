@@ -37,7 +37,8 @@ test("on /features, picking an item shows its recording beside the list on a com
   await page.goto("/features");
   const build = page.locator("#build");
   await build.getByRole("button", { name: "Your brand, set once" }).click();
-  const video = isMobile ? build.locator(".fp-phone-stage video") : build.locator(".fp-stage video");
+  // on a phone the item that just closed keeps its recording for its 200ms close animation
+  const video = isMobile ? build.locator("[data-state=open] > [data-slot=accordion-content] .fp-phone-stage video") : build.locator(".fp-stage video");
   await expect(video).toBeVisible();
   await expect(video).toHaveAttribute("src", "/media/features/brand.mp4");
   await expect(build.locator(isMobile ? ".fp-stage" : ".fp-phone-stage").first()).toBeHidden();

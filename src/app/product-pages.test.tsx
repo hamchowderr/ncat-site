@@ -57,6 +57,17 @@ describe("the Product pages", () => {
     }
   });
 
+  it("/features lists Own and Also as open items with an icon each, and names every chat app logo", async () => {
+    const { default: Page } = await LOAD.features!();
+    render(<Page />);
+    const own = screen.getByRole("heading", { name: "Yours to run and keep", level: 2 }).closest("section")!;
+    expect(within(own).getAllByRole("heading", { level: 3 })).toHaveLength(8);
+    expect(own.querySelectorAll("[data-slot=item-icon] svg")).toHaveLength(8);
+    const also = screen.getByRole("heading", { name: "Also in takewon", level: 2 }).closest("section")!;
+    expect(within(also).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    for (const app of ["Slack", "Discord", "Microsoft Teams", "Telegram"]) expect(within(also).getByRole("img", { name: app })).toBeInTheDocument();
+  });
+
   it("picking an item in a part shows its words and its recording", async () => {
     const { default: Page } = await LOAD.features!();
     const { container } = render(<Page />);
