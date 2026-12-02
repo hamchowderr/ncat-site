@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { AcademyHub } from "@/components/Academy";
+import { AcademySoon } from "@/components/Academy";
 import { EarlyAccess } from "@/components/sections/EarlyAccess";
 
-const description = "Short video lessons on how takewon works, from your first upload to a team running automations for clients.";
+const description = "Step-by-step lessons on using takewon are coming soon.";
 
 export const metadata: Metadata = {
   title: "Academy",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AcademyPage() {
   return (
     <>
-      <AcademyHub />
+      <AcademySoon />
       <EarlyAccess />
     </>
   );
