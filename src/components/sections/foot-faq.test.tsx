@@ -6,19 +6,37 @@ import { EarlyAccess } from "./EarlyAccess";
 import { CODE_URL, CONTACT_EMAIL, DISCORD_URL, TALKS } from "@/lib/contact";
 
 describe("Footer", () => {
-  it("is the mark, one line and short link columns, with no small print underneath", () => {
+  it("is the mark and motto, four link columns, then the copyright and socials on one bottom line", () => {
     const { container } = render(<Footer />);
-    expect(screen.getAllByRole("navigation").map((n) => n.getAttribute("aria-label"))).toEqual(["Product", "Resources", "Company"]);
-    expect(container.querySelector(".legal")).toBeNull();
+    expect(screen.getAllByRole("navigation").map((n) => n.getAttribute("aria-label"))).toEqual(["Product", "Resources", "Company", "Legal"]);
     expect(container).not.toHaveTextContent("demo data");
-    expect(container).not.toHaveTextContent("©");
+    const bottom = container.querySelector(".foot-bottom")!;
+    expect(bottom.querySelector(".foot-copy")).toHaveTextContent(`© ${new Date().getFullYear()} takewon`);
+    expect(bottom.querySelector("ul[aria-label=Community]")).not.toBeNull();
+    const legal = Array.from(screen.getByRole("navigation", { name: "Legal" }).querySelectorAll("a")).map((a) => a.textContent);
+    expect(legal).toEqual(["Privacy", "Terms", "Licence"]);
   });
 
-  it("links to Chowderr's socials with their real marks", () => {
-    render(<Footer />);
-    const social = screen.getByRole("list", { name: "Follow" });
-    for (const name of ["Instagram", "X", "LinkedIn"]) expect(screen.getByRole("link", { name })).toBeInTheDocument();
-    expect(social.querySelectorAll("svg, img")).toHaveLength(4);
+
+
+  // Chowderr 2026-12-02: only the Discord and GitHub icons, no personal accounts
+  it("shows only the Discord and GitHub icons, and no personal accounts", () => {
+    const { container } = render(<Footer />);
+    const icons = screen.getByRole("list", { name: "Community" });
+    expect(Array.from(icons.querySelectorAll("a")).map((a) => a.getAttribute("aria-label"))).toEqual(["Join the takewon Discord", "takewon on GitHub"]);
+    expect(screen.getByRole("link", { name: "takewon on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(icons.querySelectorAll("svg")).toHaveLength(2);
+    const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => /instagram\.com|x\.com|twitter\.com|linkedin\.com|hamchowderr(?!\/takewon)/.test(h))).toEqual([]);
+  });
+
+  it("ends with the name set huge, hidden from screen readers, rising when it comes into view", () => {
+    const { container } = render(<Footer />);
+    const word = container.querySelector(".foot-word")!;
+    expect(word).toHaveAttribute("aria-hidden", "true");
+    expect(word.querySelector(".foot-word-base")).toHaveTextContent(/^takewon$/);
+    expect(word.querySelectorAll(".foot-word-base > span")).toHaveLength(7);
+    expect(word.parentElement).toBe(container.querySelector("footer"));
   });
 
   it("links to the takewon Discord with Discord's own mark, beside the socials and under Company", () => {
@@ -29,8 +47,8 @@ describe("Footer", () => {
     expect(icon.querySelector("svg")).toHaveAttribute("fill", "#5865F2");
     const company = screen.getByRole("navigation", { name: "Company" });
     const labels = Array.from(company.querySelectorAll("a")).map((a) => a.textContent);
-    expect(labels.slice(1, 3)).toEqual(["Support", "Discord community"]);
-    expect(screen.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", DISCORD_URL);
+    expect(labels).toEqual(["About", "Support", "Discord", "Contact"]);
+    expect(screen.getByRole("link", { name: /^Discord$/ })).toHaveAttribute("href", DISCORD_URL);
   });
 
   it("has a Contact link that emails the takewon address", () => {
@@ -40,10 +58,16 @@ describe("Footer", () => {
 });
 
 describe("Footer resources", () => {
-  it("lists only the two talks: the Claude Code Creators Summit and The KINN", () => {
+  // Chowderr 2026-12-02: Docs belong under Resources; Product is only the product's own pages
+  it("lists the docs, the questions and the two talks, and keeps Product to the product pages", () => {
     render(<Footer />);
+    const product = Array.from(screen.getByRole("navigation", { name: "Product" }).querySelectorAll("a")).map((a) => a.textContent);
+    expect(product).toEqual(["Features", "How it works", "Pricing", "Beta"]);
     const links = Array.from(screen.getByRole("navigation", { name: "Resources" }).querySelectorAll("a"));
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Docs", "/docs"],
+      ["Use from AI apps", "/docs/ai-apps"],
+      ["Questions", "/#faq"],
       ["Claude Code Creators Summit Talk", TALKS.summit],
       ["The KINN Talk", TALKS.kinn],
     ]);
@@ -137,11 +161,13 @@ describe("Early access close", () => {
 });
 
 describe("Footer licence links", () => {
-  it("links to the code on GitHub and to the licence page", () => {
+  // Chowderr 2026-12-02: the GitHub icon is the code link; no "Code on GitHub" text link, no vulnerability link
+  it("reaches the code through the GitHub icon only, and links to the licence page", () => {
     render(<Footer />);
-    expect(screen.getByRole("link", { name: "Code on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(screen.getByRole("link", { name: "takewon on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(screen.queryByRole("link", { name: "Code on GitHub" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /vulnerability/i })).toBeNull();
     expect(screen.getByRole("link", { name: "Licence" })).toHaveAttribute("href", "/licence");
-    expect(screen.getByRole("link", { name: "Report a vulnerability" })).toHaveAttribute("href", `${CODE_URL}/security/advisories/new`);
   });
 });
 
