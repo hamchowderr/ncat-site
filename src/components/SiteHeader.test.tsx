@@ -53,7 +53,7 @@ describe("Site header menu", () => {
     expect(groups.map((b) => b.textContent)).toEqual(["Product", "Use cases", "Resources"]);
     expect(within(phone).queryByRole("link", { name: /Features/ })).toBeNull();
     fireEvent.click(groups[0]!);
-    expect(within(phone).getByRole("link", { name: /Features/ })).toHaveAttribute("href", "/#features");
+    expect(within(phone).getByRole("link", { name: /Features/ })).toHaveAttribute("href", "/features");
     expect(within(phone).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
   });
 

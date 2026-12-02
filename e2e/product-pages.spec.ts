@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+
+// Chowderr 2026-12-02: every item under Product has its own page
+const PAGES: [string, string, string][] = [
+  ["/features", "Build it once. Every recording runs by itself.", "Features"],
+  ["/how-it-works", "From a recording to clips for every feed", "How it works"],
+];
+
+for (const [path, h1] of PAGES) {
+  test(`${path} shows its page and never scrolls sideways`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
+    for (let y = 0; y < 40; y++) await page.mouse.wheel(0, 700);
+    await expect(page.locator("#early")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const [path, , label] of PAGES) {
+  test(`the Product menu opens ${path}`, async ({ page, isMobile }) => {
+    await page.goto("/pricing");
+    if (isMobile) {
+      await page.getByRole("button", { name: "Menu" }).click();
+      await page.locator("#mnav").getByRole("button", { name: "Product" }).click();
+      await page.locator("#mnav").getByRole("link", { name: new RegExp(`^${label}`) }).click();
+    } else {
+      await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Product" }).click();
+      await page.getByRole("list", { name: "Product" }).getByRole("link", { name: new RegExp(`^${label}`) }).click();
+    }
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  });
+}
+
+test("on /features, picking an item shows its recording beside the list on a computer and under it on a phone", async ({ page, isMobile }) => {
+  await page.goto("/features");
+  const build = page.locator("#build");
+  await build.getByRole("button", { name: "Your brand, set once" }).click();
+  const video = isMobile ? build.locator(".fp-phone-stage video") : build.locator(".fp-stage video");
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("src", "/media/features/brand.mp4");
+  await expect(build.locator(isMobile ? ".fp-stage" : ".fp-phone-stage").first()).toBeHidden();
+});
