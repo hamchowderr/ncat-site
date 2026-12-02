@@ -3,7 +3,7 @@
 Marketing website for takewon. The app itself is the source-available `takewon` repo (public; buyers get a licence key for its paid features). This repo is never shared.
 
 ## Stack
-- Next.js 16 App Router, React 19, TypeScript, pnpm. Plain CSS in `src/app/globals.css` (design tokens on `:root`); no Tailwind.
+- Next.js 16 App Router, React 19, TypeScript, pnpm. Design tokens on `:root` in `src/app/globals.css`, which also styles the existing pages. Tailwind v4 (`src/app/tailwind.css`, no preflight, `source(none)` with `@source` on `src/`) for pages built from shadcn registry blocks; block colour names map to the site tokens there. `components.json` and `cn()` in `src/lib/utils.ts` are set up for `shadcn add`. New pages are built from free registry blocks (Chowderr, 2026-12-02).
 - Deployed on Vercel. Fonts via `next/font` (Geist, JetBrains Mono, Archivo).
 - Early-access form posts to `src/app/api/early-access/route.ts`, which keeps the sign-up in Blob and emails it through toSend. Env vars are in `.env.example`.
 - The homepage demo (`TryIt.tsx`, `src/lib/demo/`, `/api/demo/*`, `/clips/[id]`) runs a visitor’s video through the real toolkit after sign-up. Nothing on the site may pretend to process a video in the browser.
