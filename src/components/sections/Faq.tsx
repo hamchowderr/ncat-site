@@ -55,7 +55,8 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "Do I need n8n?", a: "No. Automations run inside the shell itself. If you already use n8n, it can still start an automation." },
 ];
 
-export function Faq() {
+/** The questions; a page can pass its own few with `items`. */
+export function Faq({ items = FAQ }: { items?: typeof FAQ } = {}) {
   return (
     <section data-clip="FAQ" className="faq" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq-in">
@@ -66,7 +67,7 @@ export function Faq() {
           </p>
         </Reveal>
         <div className="faq-list">
-          {FAQ.map((f, i) => (
+          {items.map((f, i) => (
             <details key={f.q} open={i === 0}>
               <summary>
                 <span>{f.q}</span>
