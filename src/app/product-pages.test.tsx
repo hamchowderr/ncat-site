@@ -64,9 +64,13 @@ describe("the Product pages", () => {
     expect(within(own).getAllByRole("heading", { level: 3 })).toHaveLength(6);
     expect(own.querySelectorAll("[data-slot=item-icon] svg")).toHaveLength(6);
     expect(own.style.background).not.toBe("");
-    for (const store of ["Cloudflare R2", "AWS S3", "DigitalOcean Spaces", "Backblaze B2", "MinIO"]) expect(within(own).getByRole("img", { name: store })).toBeInTheDocument();
+    for (const store of ["Mac", "Windows", "Hostinger", "Hetzner", "Cloudflare R2", "AWS S3", "DigitalOcean Spaces", "Backblaze B2", "MinIO", "GitHub", "Anthropic", "ChatGPT", "Google", "OpenRouter"]) expect(within(own).getByRole("img", { name: store })).toBeInTheDocument();
     expect(within(own).queryByText("Client review")).toBeNull();
     expect(within(own).queryByText("Started from anywhere")).toBeNull();
+    expect(within(own).getByText(/OpenRouter/)).toBeInTheDocument();
+    expect(within(own).getByText(/ChatGPT plan/)).toBeInTheDocument();
+    expect(within(own).queryByText(/runs on your Anthropic key/)).toBeNull();
+    for (const chip of ["Approve", "Send Back", "Time Limit"]) expect(within(own).getByText(chip)).toBeInTheDocument();
     const also = screen.getByRole("heading", { name: "Also in takewon", level: 2 }).closest("section")!;
     expect(within(also).getAllByRole("heading", { level: 3 })).toHaveLength(4);
     for (const app of ["Slack", "Discord", "Microsoft Teams", "Telegram"]) expect(within(also).getByRole("img", { name: app })).toBeInTheDocument();
