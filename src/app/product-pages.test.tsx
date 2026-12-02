@@ -57,12 +57,16 @@ describe("the Product pages", () => {
     }
   });
 
-  it("/features lists Own and Also as open items with an icon each, and names every chat app logo", async () => {
+  it("/features lists Own on its own band and Also as open items, and names every chat app and storage logo", async () => {
     const { default: Page } = await LOAD.features!();
     render(<Page />);
     const own = screen.getByRole("heading", { name: "Yours to run and keep", level: 2 }).closest("section")!;
-    expect(within(own).getAllByRole("heading", { level: 3 })).toHaveLength(8);
-    expect(own.querySelectorAll("[data-slot=item-icon] svg")).toHaveLength(8);
+    expect(within(own).getAllByRole("heading", { level: 3 })).toHaveLength(6);
+    expect(own.querySelectorAll("[data-slot=item-icon] svg")).toHaveLength(6);
+    expect(own.style.background).not.toBe("");
+    for (const store of ["Cloudflare R2", "AWS S3", "DigitalOcean Spaces", "Backblaze B2", "MinIO"]) expect(within(own).getByRole("img", { name: store })).toBeInTheDocument();
+    expect(within(own).queryByText("Client review")).toBeNull();
+    expect(within(own).queryByText("Started from anywhere")).toBeNull();
     const also = screen.getByRole("heading", { name: "Also in takewon", level: 2 }).closest("section")!;
     expect(within(also).getAllByRole("heading", { level: 3 })).toHaveLength(4);
     for (const app of ["Slack", "Discord", "Microsoft Teams", "Telegram"]) expect(within(also).getByRole("img", { name: app })).toBeInTheDocument();
