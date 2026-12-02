@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
 import sitemap from "./sitemap";
@@ -24,7 +24,7 @@ describe("the Product pages", () => {
   });
 
   it.each([
-    ["features", "Every editing step in one place", "Features"],
+    ["features", "Build it once. Every recording runs by itself.", "Features"],
     ["how-it-works", "From a recording to clips for every feed", "How it works"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
@@ -35,6 +35,38 @@ describe("the Product pages", () => {
     const more = screen.getByRole("region", { name: "More about takewon" });
     const hrefs = within(more).getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(PRODUCT.map((i) => i.href).filter((h) => h !== `/${dir}`));
+  });
+
+  // Chowderr 2026-12-02: "Did you look at n8n pages?" Features follows n8n's Build, Run and Govern parts
+  it("/features has Build, Run, Deliver and Own parts, each listing what it does with a recording", async () => {
+    const { default: Page } = await LOAD.features!();
+    const { container } = render(<Page />);
+    expect(Array.from(container.querySelectorAll(".fp-label")).map((l) => l.textContent)).toEqual(["Build", "Run", "Deliver", "Own"]);
+    for (const part of container.querySelectorAll("section.fp")) {
+      expect(part.querySelectorAll(".fp-list button").length, part.id).toBeGreaterThanOrEqual(4);
+      expect(part.querySelector(".fp-stage video"), part.id).not.toBeNull();
+    }
+  });
+
+  it("picking an item in a part shows its words and its recording", async () => {
+    const { default: Page } = await LOAD.features!();
+    const { container } = render(<Page />);
+    const build = container.querySelector("#build")!;
+    const item = within(build as HTMLElement).getByRole("button", { name: "Your brand, set once" });
+    expect(item).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(item);
+    expect(item).toHaveAttribute("aria-expanded", "true");
+    expect(build.querySelector(".fp-stage video")!.getAttribute("src")).toBe("/media/features/brand.mp4");
+    expect(within(build as HTMLElement).getByRole("button", { name: "Start from a ready-made automation" })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("/how-it-works walks one recording through five steps, each with its recording, then the walkthrough", async () => {
+    const { default: Page } = await LOAD["how-it-works"]!();
+    const { container } = render(<Page />);
+    const steps = container.querySelectorAll(".uc-job");
+    expect(steps).toHaveLength(5);
+    steps.forEach((s) => expect(s.querySelector("video")).not.toBeNull());
+    expect(container.querySelector("#how-it-works")).not.toBeNull();
   });
 
   it("keep their phone-only rules out of the desktop styles", () => {
