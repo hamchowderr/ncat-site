@@ -5,7 +5,7 @@
   --bg: #ffffff;
   --ink: #0b0b12;
   --soft: #4f5260;
-  --mute: #6b6e7c;
+  --mute: #5c5f6b;
   --panel: #f4f4f7;
   --panel-2: #ebebf0;
   --line: #e2e2e9;
@@ -2746,7 +2746,7 @@ fieldset[aria-invalid="true"] .pill span {
 }
 .sb-cap em {
   font-style: normal;
-  color: #e0a800;
+  color: #7a5900;
   margin-left: 2px;
 }
 .sb-logo {
@@ -5822,6 +5822,11 @@ body {
 .tl-clip[aria-current] {
   background: rgb(91 61 245 / 0.42);
   color: #fff;
+}
+.doc-code pre:focus-visible,
+.beta-after:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .tl-clip:focus-visible {
   outline: 2px solid #a996fb;

@@ -66,7 +66,7 @@ export function MovingIcon({
   }, [trigger, inView]);
 
   return (
-    <span ref={holder} className={`mi ${className ?? ""}`} aria-hidden="true">
+    <span ref={holder} className={`mi ${className ?? ""}`} aria-hidden="true" inert>
       <Icon ref={icon} size={size} strokeWidth={strokeWidth} />
     </span>
   );

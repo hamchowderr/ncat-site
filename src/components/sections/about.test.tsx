@@ -46,7 +46,7 @@ describe("About page", () => {
 
   it("shows the real thumbnail of Stephen's video, linking to it, with the Make box cropped off", () => {
     render(<AboutStory />);
-    const link = screen.getByRole("link", { name: /Watch “FACELESS Videos 100% Automated”/ });
+    const link = screen.getByRole("link", { name: /^FACELESS Videos 100% Automated/ });
     expect(link).toHaveAttribute("href", "https://youtu.be/ZHeDsV7diMw");
     expect(link.querySelector("img")!.getAttribute("src")).toContain("faceless-videos.jpg");
     expect(statSync("public/media/about/faceless-videos.jpg").size).toBeGreaterThan(20_000);

@@ -24,7 +24,8 @@ export function DocCode({ code, label }: { code: string; label: string }) {
           {state === "copied" ? "Copied" : state === "failed" ? "Select and copy" : "Copy"}
         </button>
       </figcaption>
-      <pre>
+      {/* a block that scrolls sideways must be reachable by keyboard (WCAG 2.1.1) */}
+      <pre tabIndex={0} aria-label={label}>
         <code>{code}</code>
       </pre>
     </figure>
