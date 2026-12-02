@@ -74,7 +74,7 @@ describe("NewsletterBox", () => {
     vi.stubEnv("NEXT_PUBLIC_NEWS_SIGNUP_URL", URL);
     render(<Footer />);
     await waitFor(() => expect(screen.getByRole("heading", { name: "Product news" })).toBeInTheDocument());
-    expect(screen.getByRole("heading", { name: "Product news" }).closest(".foot-about")).not.toBeNull();
+    expect(screen.getByRole("heading", { name: "Product news" }).closest(".foot-top")).not.toBeNull();
     vi.unstubAllEnvs();
   });
 });

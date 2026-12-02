@@ -24,7 +24,7 @@ export const HERO_LEDE =
   "After every talk I heard the same thing: creators don’t want to rent one more tool. So this is a one-time purchase, not a subscription. The engine underneath is free and open source, so you never pay for processing, only for the fine-tuned shell that runs it.";
 
 export const SELF = [
-  "Your own version of the platform",
+  "Your own copy of takewon",
   "Runs on your own computer, or on a server you own",
   "The agent that sets up your automations, plus templates, the canvas, files and outputs",
   "Unlimited runs, no meter",
@@ -73,7 +73,7 @@ export const RUNGS = [
 
 export const COMPARE_TITLE = "Compared with a typical clipping app";
 export const COMPARE: readonly (readonly [string, string, string])[] = [
-  ["How you pay", "Monthly, forever", "Once"],
+  ["How you pay", "Monthly, forever", "Free, credits or a licence"],
   ["Per-minute or per-credit fees", "Yes", "None when self-hosted"],
   ["Runs on its own for every new upload", "Only through an API or another tool", "Yes, that’s the point"],
   ["AI sets up the automation for you", "No", "Yes"],
@@ -100,11 +100,11 @@ export const COMPARE_GROUPS: { title: string; rows: number[] }[] = [
 
 /**
  * Status chips on "What you get". Wording from the 42 board's direction B where it had one
- * (Beta, On purchase, Live before checkout opens, Starts [TAKEWON COHORT START], Not built yet);
+ * (Beta, On purchase, Live before checkout opens, Not built yet);
  * Everything a buyer gets as part of the offer is "Included" (owner, 2026-11-28); software features keep
  * the state the site records (Beta, Not built yet).
  */
-export type Status = "Included" | "Ready" | "Beta" | "On purchase" | "Being built" | "Live before checkout opens" | "Starts [TAKEWON COHORT START]" | "Coming" | "Not built yet" | "[status]";
+export type Status = "Included" | "Ready" | "Beta" | "On purchase" | "Being built" | "Live before checkout opens" | "Coming" | "Not built yet" | "[status]";
 
 /** What fills a part's picture: a recording, a captured screen, a drawn scene from the home page, or an illustration drawn in code. */
 export type Media =
@@ -305,7 +305,6 @@ export const GET: { group: GetGroup; title: string; text: string; status: Status
     media: { kind: "video", src: "/watch/18-the-review-room.mp4", poster: "/media/pricing/course-lesson.jpg", label: "A lesson from the course: the review room" },
   },
   { group: "Learning it", title: "An FFmpeg course", text: "How the editing engine under every run works, so you can shape your own steps.", status: "Included", media: art("ffmpeg") },
-  { group: "Learning it", title: "3 months of Otaku Membership", text: "Three months of Otaku Membership, included.", status: "Included", media: image("/media/pricing/membership.jpg", "The Otaku Solutions Membership page") },
   {
     group: "Guarantee",
     title: "It runs, or your money back",
@@ -324,7 +323,7 @@ export const AI_PLAN_SOURCE = "Claude Pro is $200 a year billed up front, Claude
 export const TAKEWON_CALC_NOTE = "One price for your whole team, whatever its size. Shown at the $1,500 price.";
 
 export const PRICING_FAQ: { q: string; a: string }[] = [
-  { q: "Is it out yet?", a: "Not yet. takewon is working and in testing now. Join the beta and you’ll be first to try it." },
+  { q: "Is it out yet?", a: "Yes, as a closed beta. Apply for the beta and you’ll get an invite as places open." },
   { q: "Where do beta testers run it?", a: "Beta testers use the hosted edition: we run takewon for them. The free engine behind it is best run on your own computer or a server you own, and we'll help you set it up; during the beta you can use ours. The one-time purchase is a licence key that turns on the paid features in your own copy." },
   {
     q: "If the editing engine is free, what am I paying for?",
@@ -362,7 +361,7 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
     when: "Now",
     title: "The one-time licence key",
     text: `${PURCHASE_LINE} Contact us for the price.`,
-    items: ["Updates included, for now", "The 4-week group cohort, starting [TAKEWON COHORT START]", "A course on takewon and an FFmpeg course"],
+    items: ["Updates included, for now", "The 4-week group cohort with Chowderr", "A course on takewon and an FFmpeg course"],
   },
   {
     id: "editions",
@@ -375,7 +374,7 @@ export const ROADMAP: { id: string; when: RoadmapWhen; title: string; text: stri
     id: "features",
     when: "Later",
     title: "Next features",
-    text: "What the site and the product notes list as not built yet or coming.",
+    text: "Not built yet.",
     items: ["Final Cut Pro export (coming)", "Posting to the networks (not built yet)"],
   },
 ];

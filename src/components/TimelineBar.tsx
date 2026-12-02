@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PX_PER_SECOND, clipLabel, locate, readingPoint, timecode, type ClipSpan } from "@/lib/timeline";
 import { trialUrl } from "@/lib/trial";
 
@@ -42,6 +42,20 @@ function collectClips(): Clip[] {
   return clips.filter((c) => c.height > 0);
 }
 
+const PHONE = "(max-width: 640px)";
+/** True on phones, where the clips fold into a thin progress line that is not tapped. */
+function usePhone() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia?.(PHONE);
+      mq?.addEventListener?.("change", cb);
+      return () => mq?.removeEventListener?.("change", cb);
+    },
+    () => window.matchMedia?.(PHONE).matches ?? false,
+    () => false,
+  );
+}
+
 function reducedMotion() {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
@@ -53,6 +67,7 @@ function reducedMotion() {
  */
 export function TimelineBar() {
   const pathname = usePathname();
+  const phone = usePhone();
   const [clips, setClips] = useState<Clip[]>([]);
   const [active, setActive] = useState(0);
   const [betaHref, setBetaHref] = useState("#early");
@@ -131,7 +146,8 @@ export function TimelineBar() {
         <span className="tl-time" ref={clock} aria-hidden="true">
           00:00:00:00
         </span>
-        <nav className="tl-track" ref={track} aria-label="Page sections">
+        {/* on phones the line only shows progress, so its section buttons leave the tab order */}
+        <nav className="tl-track" ref={track} aria-label="Page sections" inert={phone}>
           {clips.map((c, i) => (
             <button
               key={`${c.label}-${i}`}

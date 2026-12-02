@@ -196,19 +196,51 @@ function FilesScene() {
   );
 }
 
+/** The pages the tour walks through, in the order a new teammate meets them. One full loop is 5 steps. */
+export const TOUR_STEPS = [
+  { page: "Uploads", tip: "Drop a recording here to start." },
+  { page: "Automations", tip: "Switch on a ready-made automation." },
+  { page: "Runs", tip: "Runs land here. Open one to see each step." },
+  { page: "Review", tip: "Approve clips before anything goes out." },
+  { page: "Library", tip: "Find any moment by what was said." },
+] as const;
+
+/** How long each tour step shows before the highlight moves on. */
+export const TOUR_STEP_MS = 2400;
+
 function ToursScene() {
+  const reduced = useReducedMotion();
+  const [n, setN] = useState(2);
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => setN((x) => (x + 1) % TOUR_STEPS.length), TOUR_STEP_MS);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+  const step = TOUR_STEPS[n];
   return (
-    <div className="tour">
-      <div className="tour-bar">
-        <span className="tour-dot" />
-        <span className="tour-line" />
-        <span className="tour-line short" />
+    <div className="tour" data-step={n + 1}>
+      <div className="tour-app">
+        <ul className="tour-nav">
+          {TOUR_STEPS.map((s, i) => (
+            <li key={s.page} className={i === n ? "tour-on" : undefined}>
+              <span className="tour-ico" />
+              {s.page}
+            </li>
+          ))}
+        </ul>
+        <div className="tour-main">
+          <span className="tour-line" />
+          <span className="tour-line short" />
+          <span className="tour-block" />
+        </div>
       </div>
-      <div className="tour-tip">
-        <p>Runs land here. Open one to see each step.</p>
+      <div className="tour-tip" key={step.page}>
+        <p>{step.tip}</p>
         <p className="tour-foot">
-          <span>2 of 5</span>
-          <span className="tour-next">Next</span>
+          <span>
+            {n + 1} of {TOUR_STEPS.length}
+          </span>
+          <span className="tour-next">{n === TOUR_STEPS.length - 1 ? "Done" : "Next"}</span>
         </p>
       </div>
     </div>

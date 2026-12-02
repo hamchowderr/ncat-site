@@ -148,15 +148,15 @@ const TICK = svg("M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z", "#5b3df5");
 
 /** Pricing: the self-hosted plan as the Pricing page lists it. */
 function Plan() {
-  const ticks = ["Your own version of the platform", "Unlimited runs, no meter", "One price for your whole team", "A 4-week group cohort with Chowderr"];
+  const ticks = ["Team members and more than one team", "Approvals and client review", "Unlimited runs, no meter", "A 4-week group cohort with Chowderr"];
   return (
     <div style={{ ...white, display: "flex", flexDirection: "column", width: 400, padding: "30px 32px", gap: 8 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 24, fontWeight: 600 }}>
-        Self-hosted
+        Business
         <span style={{ fontSize: 16, color: "#3d24c4", background: "#efebfe", borderRadius: 999, padding: "4px 12px" }}>Beta</span>
       </div>
-      <div style={{ fontFamily: "Archivo", fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>One-time purchase</div>
-      <div style={{ fontSize: 19, color: "#5c5f6a", marginBottom: 12 }}>Price announced at launch</div>
+      <div style={{ fontFamily: "Archivo", fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>Contact us</div>
+      <div style={{ fontSize: 19, color: "#5c5f6a", marginBottom: 12 }}>One-time licence, for your whole team</div>
       {ticks.map((t) => (
         <div key={t} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 20 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

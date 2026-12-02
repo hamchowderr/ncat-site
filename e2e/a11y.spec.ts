@@ -1,0 +1,25 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+// The site is held to WCAG 2.2 AA (Chowderr, 2026-12-02: "The site needs to be fully accessible").
+// axe checks every page on desktop and phone, after scrolling so revealed sections are checked too.
+const PAGES = ["/", "/pricing", "/about", "/beta", "/support", "/licence", "/privacy", "/terms", "/docs", "/docs/install", "/docs/install-server", "/docs/install-with-ai", "/docs/requirements", "/docs/webhooks", "/docs/ai-apps", "/docs/updating", "/docs/uninstall", "/docs/help", "/docs/editions"];
+
+for (const path of PAGES) {
+  test(`${path} has no WCAG 2.2 AA issues`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 30));
+      }
+      window.scrollTo(0, 0);
+    });
+    // sections fade in as they are reached; check them once they have arrived
+    await page.waitForTimeout(1500);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    const found = violations.map((v) => `${v.id}: ${v.nodes.length}x ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
+    expect(found).toEqual([]);
+  });
+}

@@ -412,7 +412,7 @@ test("the FAQ opens and closes", async ({ page }) => {
   await expect(q).not.toHaveAttribute("open", "");
 });
 
-test("the FAQ is one centred column with no boxes, and the footer has nothing under it", async ({ page }) => {
+test("the FAQ is one centred column with no boxes, and the footer fits the page", async ({ page }) => {
   await page.goto("/");
   const list = page.locator(".faq-list");
   await list.scrollIntoViewIfNeeded();
@@ -426,7 +426,7 @@ test("the FAQ is one centred column with no boxes, and the footer has nothing un
   const foot = page.locator("footer.foot");
   await expect(foot.locator(".legal")).toHaveCount(0);
   await expect(foot).not.toContainText("demo data");
-  await expect(foot.getByRole("link", { name: "Instagram" })).toBeVisible();
+  await expect(foot.getByRole("link", { name: "takewon on GitHub" })).toBeVisible();
   expect(await page.evaluate(() => document.scrollingElement!.scrollWidth > innerWidth + 1)).toBe(false);
 });
 
@@ -754,10 +754,12 @@ test("every page writes takewon lowercase, in its text, labels, title and share 
   }
 });
 
-test("the footer's resources are only the two talks", async ({ page }) => {
+// Chowderr 2026-12-02: Docs belong under Resources, with the two talks
+test("the footer's resources are the docs, the questions and the two talks", async ({ page }) => {
   await page.goto("/");
   const links = page.getByRole("navigation", { name: "Resources" }).getByRole("link");
-  await expect(links).toHaveText(["Claude Code Creators Summit Talk", "The KINN Talk"]);
+  await expect(links).toHaveText(["Docs", "Use from AI apps", "Questions", "Claude Code Creators Summit Talk", "The KINN Talk"]);
+  await expect(page.getByRole("navigation", { name: "Product" }).getByRole("link")).toHaveText(["Features", "How it works", "Pricing", "Beta"]);
   for (const path of ["/", "/pricing", "/about"]) {
     await page.goto(path);
     expect(await page.locator('a[href*="Y8og6PdvJ3D4y9VjdHRMX1"], a[href*="luma"]').count(), path).toBe(0);
@@ -800,7 +802,7 @@ test("each page has its own share card and description", async ({ page, request 
   const want = {
     "/": { title: "takewon: Your content, social media ready.", desc: /sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X/ },
     "/about": { title: "About takewon", desc: /Why takewon exists/ },
-    "/pricing": { title: "takewon pricing", desc: /takewon is source-available: a one-time licence key/ },
+    "/pricing": { title: "takewon pricing", desc: /takewon is source-available\. Start free with Community/ },
   } as const;
   const images = new Set<string>();
   for (const [path, w] of Object.entries(want)) {
@@ -990,7 +992,7 @@ test("the takewon Discord is in the footer and on the support page, with Discord
   const icon = foot.getByRole("link", { name: "Join the takewon Discord" });
   await expect(icon).toHaveAttribute("href", invite);
   await expect(icon.locator("svg")).toBeVisible();
-  await expect(foot.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", invite);
+  await expect(foot.getByRole("link", { name: "Discord", exact: true })).toHaveAttribute("href", invite);
 
   await page.goto("/support");
   const join = page.locator("main").getByRole("link", { name: "Join the takewon Discord" });
