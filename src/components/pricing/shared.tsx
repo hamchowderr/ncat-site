@@ -78,7 +78,6 @@ const CHIP: Record<Status, string> = {
   Beta: "is-beta",
   "Being built": "is-coming",
   "Live before checkout opens": "is-coming",
-  "Starts [TAKEWON COHORT START]": "is-coming",
   Coming: "is-coming",
   "Not built yet": "is-no",
   "[status]": "is-unknown",

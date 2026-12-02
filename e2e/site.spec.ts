@@ -800,7 +800,7 @@ test("each page has its own share card and description", async ({ page, request 
   const want = {
     "/": { title: "takewon: Your content, social media ready.", desc: /sized for TikTok, Instagram, YouTube, LinkedIn, Facebook and X/ },
     "/about": { title: "About takewon", desc: /Why takewon exists/ },
-    "/pricing": { title: "takewon pricing", desc: /takewon is source-available: a one-time licence key/ },
+    "/pricing": { title: "takewon pricing", desc: /takewon is source-available\. Start free with Community/ },
   } as const;
   const images = new Set<string>();
   for (const [path, w] of Object.entries(want)) {

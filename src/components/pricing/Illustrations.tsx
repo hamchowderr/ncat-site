@@ -123,7 +123,7 @@ function Cohort() {
           </li>
         ))}
       </ol>
-      <p className="pr-art-foot">Starts [TAKEWON COHORT START]</p>
+      <p className="pr-art-foot">With Chowderr</p>
     </div>
   );
 }
