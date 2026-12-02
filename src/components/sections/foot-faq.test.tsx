@@ -62,11 +62,11 @@ describe("Footer resources", () => {
   it("lists the docs, the questions and the two talks, and keeps Product to the product pages", () => {
     render(<Footer />);
     const product = Array.from(screen.getByRole("navigation", { name: "Product" }).querySelectorAll("a")).map((a) => a.textContent);
-    expect(product).toEqual(["Features", "How it works", "Pricing", "Beta"]);
+    expect(product).toEqual(["Features", "How It Works", "Pricing", "Beta"]);
     const links = Array.from(screen.getByRole("navigation", { name: "Resources" }).querySelectorAll("a"));
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["Docs", "/docs"],
-      ["Use from AI apps", "/docs/ai-apps"],
+      ["Use from AI Apps", "/docs/ai-apps"],
       ["Questions", "/#faq"],
       ["Claude Code Creators Summit Talk", TALKS.summit],
       ["The KINN Talk", TALKS.kinn],

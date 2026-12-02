@@ -19,7 +19,7 @@ test("the footer box sends an address and asks the visitor to confirm by email",
   await expect(box.getByText("We'll ask you to confirm first, and you can stop any time.", { exact: false })).toBeVisible();
   const wide = await page.evaluate(() => document.scrollingElement!.scrollWidth > innerWidth + 1);
   expect(wide, "the page scrolls sideways").toBe(false);
-  const field = box.getByRole("textbox", { name: "Email address" });
+  const field = box.getByRole("textbox", { name: "Email Address" });
   expect(await field.evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px");
   await field.fill("rosa@example.com");
   await box.getByRole("button", { name: "Subscribe" }).click();
@@ -35,7 +35,7 @@ test("a wrong address is answered next to the box", async ({ page }) => {
   );
   await page.goto("/pricing");
   const box = page.getByRole("region", { name: "Product news" });
-  await box.getByRole("textbox", { name: "Email address" }).fill("not-an-address");
+  await box.getByRole("textbox", { name: "Email Address" }).fill("not-an-address");
   await box.getByRole("button", { name: "Subscribe" }).click();
   await expect(box.getByRole("alert")).toHaveText("That address doesn't look right.");
 });

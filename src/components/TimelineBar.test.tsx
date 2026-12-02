@@ -91,7 +91,7 @@ describe("TimelineBar", () => {
     expect(Number(clips[0].style.flexGrow)).toBeGreaterThan(Number(clips[1].style.flexGrow));
     fireEvent.click(screen.getByRole("button", { name: "Go to Proof" }));
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
-    expect(screen.getByRole("link", { name: "Join the beta" })).toHaveAttribute("href", "#early");
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toHaveAttribute("href", "#early");
     done();
   });
 
@@ -103,7 +103,7 @@ describe("TimelineBar", () => {
     await act(async () => render(<TimelineBar />));
     fireEvent.click(screen.getByRole("button", { name: "Go to Intro" }));
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
-    expect(screen.getByRole("link", { name: "Join the beta" })).toHaveAttribute("href", "/beta#early");
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toHaveAttribute("href", "/beta#early");
     window.matchMedia = mm;
     done();
   });

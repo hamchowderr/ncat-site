@@ -34,7 +34,7 @@ export const EDITIONS: Edition[] = [
     price: "Free",
     priceNote: "Sustainable Use License",
     desc: `The source-available core, for one person per team. ${SERVER_LINE}`,
-    cta: { label: "Get the code on GitHub", href: CODE_URL, kind: "ghost", github: true },
+    cta: { label: "Get the Code on GitHub", href: CODE_URL, kind: "ghost", github: true },
     lead: "What you get",
     items: [
       "Every editing step: cuts, captions, reframes and clips",
@@ -54,7 +54,7 @@ export const EDITIONS: Edition[] = [
     price: "Credits",
     priceNote: "Details coming",
     desc: "We run takewon for you. It’s what beta testers use today.",
-    cta: { label: "Tell me you’re interested", href: "#early", kind: "ghost" },
+    cta: { label: "Tell Me You’re Interested", href: "#early", kind: "ghost" },
     lead: "Everything in Community, plus",
     items: [
       "Team members and more than one team",
@@ -70,10 +70,10 @@ export const EDITIONS: Edition[] = [
     id: "business",
     name: PAID_NAME,
     status: "Beta",
-    price: "Contact us",
+    price: "Contact Us",
     priceNote: "One-time licence, for your whole team",
     desc: "The paid features, turned on in your own copy. One price however big your team is.",
-    cta: { label: "Contact us", href: CONTACT_HREF, kind: "primary" },
+    cta: { label: "Contact Us", href: CONTACT_HREF, kind: "primary" },
     lead: "Everything in Community, plus",
     items: [
       "Team members in one team",

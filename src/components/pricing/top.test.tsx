@@ -16,8 +16,8 @@ describe("pricing top", () => {
     expect(community!.price).toBe("Free");
     expect(community!.cta.href).toBe(CODE_URL);
     expect(community!.items.join(" ")).toMatch(/Webhooks and the MCP server/);
-    expect(key!.price).toBe("Contact us");
-    expect(key!.cta).toMatchObject({ label: "Contact us", href: CONTACT_HREF });
+    expect(key!.price).toBe("Contact Us");
+    expect(key!.cta).toMatchObject({ label: "Contact Us", href: CONTACT_HREF });
     expect(key!.items.join(" ")).toMatch(/Team members in one team.*More than one team.*Approvals.*Client review/);
     expect(hosted!.price).toBe("Credits");
   });
@@ -45,7 +45,7 @@ describe("pricing top", () => {
     const table = screen.getByRole("table", { name: "What each edition includes" });
     // Cloud first, like n8n's switch
     expect(Array.from(table.querySelectorAll("thead th")).map((c) => c.textContent)).toEqual(["Feature", "Hosted"]);
-    expect(screen.getByRole("link", { name: /Get the code on GitHub/ })).toHaveAttribute("href", CODE_URL);
+    expect(screen.getByRole("link", { name: /Get the Code on GitHub/ })).toHaveAttribute("href", CODE_URL);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/toolkit|open source|pay once|own it|no server|app\.takewon\.com|Also free/i);
     expect(text).not.toMatch(/\bTakewon\b/);

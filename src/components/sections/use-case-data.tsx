@@ -24,10 +24,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "An hour each upload in an editor or an AI chat, or a clipping app billing you by the minute.",
     input: "One long video",
     outputs: [
-      { label: "Captioned vertical clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Square cut for the feed", shape: "square", logos: ["instagram", "facebook"] },
+      { label: "Captioned Vertical Clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Square Cut for the Feed", shape: "square", logos: ["instagram", "facebook"] },
       { label: "Thumbnail", shape: "wide", logos: ["youtube"] },
-      { label: "Searchable transcript", shape: "doc" },
+      { label: "Searchable Transcript", shape: "doc" },
     ],
   },
   {
@@ -39,10 +39,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "A script or n8n flow per client, approvals lost in email, and a bigger bill with every client you sign.",
     input: "Raw footage from each client",
     outputs: [
-      { label: "Clips in the client’s brand", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Waiting for the client’s yes", shape: "approve" },
-      { label: "Timeline for your editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
-      { label: "Every run in one list", shape: "doc" },
+      { label: "Clips in the Client’s Brand", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Waiting for the Client’s Yes", shape: "approve" },
+      { label: "Timeline for Your Editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
+      { label: "Every Run in One List", shape: "doc" },
     ],
   },
   {
@@ -54,10 +54,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "The same upload, pick, caption, crop and rename routine, every single episode.",
     input: "Episode recording",
     outputs: [
-      { label: "Audio for every podcast app", shape: "audio", logos: ["spotify", "applepodcasts"] },
-      { label: "Captioned clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Full episode video", shape: "wide", logos: ["youtube"] },
-      { label: "Transcript for show notes", shape: "doc" },
+      { label: "Audio for Every Podcast App", shape: "audio", logos: ["spotify", "applepodcasts"] },
+      { label: "Captioned Clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Full Episode Video", shape: "wide", logos: ["youtube"] },
+      { label: "Transcript for Show Notes", shape: "doc" },
     ],
   },
   {
@@ -69,10 +69,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "Every version of every release made by hand, one at a time.",
     input: "Finished track and cover art",
     outputs: [
-      { label: "Cover art video with a waveform", shape: "wide", logos: ["youtube"] },
-      { label: "Vertical short for every feed", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Lyric video from your lyrics", shape: "wide", logos: ["youtube"] },
-      { label: "Spotify Canvas loop", shape: "tall", logos: ["spotify"] },
+      { label: "Cover Art Video with a Waveform", shape: "wide", logos: ["youtube"] },
+      { label: "Vertical Short for Every Feed", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Lyric Video from Your Lyrics", shape: "wide", logos: ["youtube"] },
+      { label: "Spotify Canvas Loop", shape: "tall", logos: ["spotify"] },
     ],
   },
   {
@@ -84,10 +84,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "Someone downloads each call from Zoom, uploads it again somewhere else, and writes the notes by hand.",
     input: "A recorded coaching call or class",
     outputs: [
-      { label: "Chapters and notes for the replay", shape: "doc" },
-      { label: "Best moments as vertical clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Full replay for your course", shape: "wide", logos: ["youtube"] },
-      { label: "Searchable by what was said", shape: "doc" },
+      { label: "Chapters and Notes for the Replay", shape: "doc" },
+      { label: "Best Moments as Vertical Clips", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Full Replay for Your Course", shape: "wide", logos: ["youtube"] },
+      { label: "Searchable by What Was Said", shape: "doc" },
     ],
   },
   {
@@ -99,10 +99,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "The recording sits on the landing page because nobody has time to cut it.",
     input: "The webinar or live show recording",
     outputs: [
-      { label: "Chapters and show notes for YouTube", shape: "wide", logos: ["youtube"] },
-      { label: "Clips that follow the speaker", shape: "tall", logos: ["tiktok", "instagram", "linkedin"] },
-      { label: "Posts planned on the calendar", shape: "approve" },
-      { label: "Timeline for your editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
+      { label: "Chapters and Show Notes for YouTube", shape: "wide", logos: ["youtube"] },
+      { label: "Clips That Follow the Speaker", shape: "tall", logos: ["tiktok", "instagram", "linkedin"] },
+      { label: "Posts Planned on the Calendar", shape: "approve" },
+      { label: "Timeline for Your Editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
     ],
   },
   {
@@ -114,10 +114,10 @@ export const CASES: { id: string; tab: string; icon: typeof CameraIcon; title: s
     without: "Open the agent, explain the style again, wait, fix, re-run, and use up your plan’s limits or credits doing it, every week.",
     input: "This week’s recordings, and next week’s",
     outputs: [
-      { label: "The same edit on every new recording", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
-      { label: "Your settings, remembered", shape: "doc" },
-      { label: "Organized in your library", shape: "doc" },
-      { label: "Timeline for your editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
+      { label: "The Same Edit on Every New Recording", shape: "tall", logos: ["tiktok", "instagram", "youtube"] },
+      { label: "Your Settings, Remembered", shape: "doc" },
+      { label: "Organized in Your Library", shape: "doc" },
+      { label: "Timeline for Your Editor", shape: "edit", logos: ["premiere", "resolve", "finalcut"] },
     ],
   },
 ];

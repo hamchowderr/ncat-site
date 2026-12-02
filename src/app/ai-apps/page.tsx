@@ -64,12 +64,12 @@ const QUESTIONS = [
 
 const mcp = AROUND_TILES.find((t) => t.video === "mcp")!;
 
-export const metadata: Metadata = productMetadata("Use from AI apps", LEDE, PATH);
+export const metadata: Metadata = productMetadata("Use from AI Apps", LEDE, PATH);
 
 export default function AiAppsProductPage() {
   return (
     <>
-      <ProductHero href={PATH} title="Run takewon from inside your AI app" lede={LEDE} second={{ label: "View the setup guide", href: "/docs/ai-apps" }} />
+      <ProductHero href={PATH} title="Run takewon from inside your AI app" lede={LEDE} second={{ label: "View the Setup Guide", href: "/docs/ai-apps" }} />
 
       <section data-clip="Apps" className="fp-own" aria-label="AI apps">
         <div className="wrap">

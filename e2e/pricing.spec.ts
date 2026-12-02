@@ -8,7 +8,7 @@ test("pricing shows the three editions and the comparison, with the lowercase na
   await page.goto("/pricing");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Read the code. Run it on your own computer.");
   const text = norm(await page.locator("main").innerText());
-  for (const line of [...EDITIONS.flatMap((e) => [e.name, e.price, e.priceNote, e.desc, ...e.items]), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the beta", "Tell me you’re interested"])
+  for (const line of [...EDITIONS.flatMap((e) => [e.name, e.price, e.priceNote, e.desc, ...e.items]), ...COMPARE.flat(), "Compared with a typical clipping app", "Join the Beta", "Tell Me You’re Interested"])
     expect(text, line).toContain(norm(line));
   expect(text).not.toMatch(/\bTakewon\b/);
   expect(text).not.toMatch(/no server (required|needed)|rented server|server you host|always-on/i);
@@ -26,9 +26,9 @@ test("the editions sit side by side on a computer and stack on a phone, with the
   else expect(new Set(tops).size).toBe(1);
   // Chowderr 2026-12-01: like n8n, the paid plan comes last, with no price, and buyers contact us
   await expect(cards.last()).toHaveClass(/is-key/);
-  await expect(cards.last().getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "mailto:support@takewon.com");
+  await expect(cards.last().getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "mailto:support@takewon.com");
   expect(await page.locator("main").innerText()).not.toMatch(/\$\s?\d/);
-  await expect(page.locator(".pt-ed").first().getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
+  await expect(page.locator(".pt-ed").first().getByRole("link", { name: "Get the Code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
   await expect(page.getByRole("table", { name: "What each edition includes" })).toBeVisible();
   const text = await page.locator("main").innerText();
   expect(text).not.toMatch(/Also free, or coming|app\.takewon\.com|toolkit/i);

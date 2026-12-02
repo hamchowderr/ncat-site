@@ -59,7 +59,7 @@ describe("a feature recording", () => {
   it("has a Watch full screen button under it", () => {
     render(<FeatureVideo name="brand" label="Screen recording: brand" />);
     const fig = document.querySelector("figure.shot")!;
-    const btn = screen.getByRole("button", { name: "Watch full screen" });
+    const btn = screen.getByRole("button", { name: "Watch Full Screen" });
     expect(fig.contains(btn)).toBe(true);
     expect(fig.querySelector("video")!.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

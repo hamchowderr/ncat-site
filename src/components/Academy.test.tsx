@@ -16,12 +16,12 @@ describe("Academy page", () => {
   it("points to the product news sign-up when there is one, and always to the beta", () => {
     vi.stubEnv("NEXT_PUBLIC_NEWS_SIGNUP_URL", "https://app.example.com/api/news");
     const { unmount } = render(<AcademySoon />);
-    expect(screen.getByRole("link", { name: "Get news when it opens" })).toHaveAttribute("href", "#news-title");
-    expect(screen.getByRole("link", { name: "Join the beta" })).toHaveAttribute("href", "#early");
+    expect(screen.getByRole("link", { name: "Get News When It Opens" })).toHaveAttribute("href", "#news-title");
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toHaveAttribute("href", "#early");
     unmount();
     vi.stubEnv("NEXT_PUBLIC_NEWS_SIGNUP_URL", "");
     render(<AcademySoon />);
-    expect(screen.queryByRole("link", { name: "Get news when it opens" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Join the beta" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Get News When It Opens" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toBeInTheDocument();
   });
 });

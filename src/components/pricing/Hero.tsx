@@ -9,7 +9,7 @@ function Ctas() {
   return (
     <div className="pr-ctas">
       <a className="btn primary" href="#early">
-        Join the beta
+        Join the Beta
       </a>
       <a className="btn ghost" href="#get">
         See what you get

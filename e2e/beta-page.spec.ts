@@ -16,7 +16,7 @@ test("the beta page renders without errors or sideways scroll", async ({ page })
 
 test("Apply for the beta brings the form into view, with no pop-up", async ({ page }) => {
   await page.goto("/beta");
-  await page.getByRole("link", { name: "Apply for the beta" }).click();
+  await page.getByRole("link", { name: "Apply for the Beta" }).click();
   await expect(page.locator("#early")).toBeInViewport();
   await expect(page.locator("dialog[open]")).toHaveCount(0);
   await expect(page.getByLabel(/name/i).first()).toBeVisible();

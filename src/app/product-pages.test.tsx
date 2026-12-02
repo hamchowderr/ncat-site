@@ -32,9 +32,9 @@ describe("the Product pages", () => {
 
   it.each([
     ["features", "Build it once. Every recording runs by itself.", "Features"],
-    ["how-it-works", "From a recording to clips for every feed", "How it works"],
-    ["ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
-    ["install", "Runs on your own computer, or on a server you own", "Install on your computer"],
+    ["how-it-works", "From a recording to clips for every feed", "How It Works"],
+    ["ai-apps", "Run takewon from inside your AI app", "Use from AI Apps"],
+    ["install", "Runs on your own computer, or on a server you own", "Install on Your Computer"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
     const { container } = render(<Page />);
@@ -101,7 +101,7 @@ describe("the Product pages", () => {
   it("/ai-apps has the old way, the apps, the connect steps, the flow, every tool group and its own questions", async () => {
     const { default: Page } = await LOAD["ai-apps"]!();
     const { container } = render(<Page />);
-    expect(screen.getByRole("link", { name: "View the setup guide" })).toHaveAttribute("href", "/docs/ai-apps");
+    expect(screen.getByRole("link", { name: "View the Setup Guide" })).toHaveAttribute("href", "/docs/ai-apps");
     expect(screen.getByRole("list", { name: "Works with" }).textContent).toContain("ChatGPT");
     expect(container.querySelectorAll("#before-title ~ .fp-cards li, section[aria-labelledby='before-title'] .fp-cards > li")).toHaveLength(3);
     expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
