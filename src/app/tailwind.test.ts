@@ -25,6 +25,18 @@ describe("tailwind setup", () => {
     expect(css).not.toMatch(/@layer base\s*\{/);
   });
 
+  it("keeps element defaults in the base layer, so utilities on block markup win over them", () => {
+    const globals = readFileSync(path.join(__dirname, "globals.css"), "utf8");
+    const base = globals.slice(globals.indexOf("@layer base {"));
+    const end = base.indexOf("\n}\n");
+    expect(end).toBeGreaterThan(0);
+    for (const rule of ["h1,", "p {", "a {", "ul,", "button,", ":focus-visible {"]) {
+      expect(base.slice(0, end)).toContain(rule);
+    }
+    // No element default may sit outside the layer, where it would beat every utility.
+    expect(globals.slice(0, globals.indexOf("@layer base {"))).not.toMatch(/^(h1|p|a|ul|button)[ ,{]/m);
+  });
+
   it("lets a later class win in cn()", () => {
     expect(cn("px-2 text-sm", false && "hidden", "px-4")).toBe("text-sm px-4");
   });
