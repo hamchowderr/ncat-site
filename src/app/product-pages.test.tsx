@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
-import { MCP_TOOLS } from "@/lib/mcp-tools";
+import { MCP_CONNECT, MCP_TOOLS } from "@/lib/mcp-tools";
 import sitemap from "./sitemap";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
@@ -33,7 +33,7 @@ describe("the Product pages", () => {
   it.each([
     ["features", "Build it once. Every recording runs by itself.", "Features"],
     ["how-it-works", "From a recording to clips for every feed", "How it works"],
-    ["ai-apps", "Run takewon from the AI chat app you use", "Use from AI apps"],
+    ["ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
     ["install", "Runs on your own computer, or on a server you own", "Install on your computer"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
@@ -76,6 +76,41 @@ describe("the Product pages", () => {
     expect(steps).toHaveLength(5);
     steps.forEach((s) => expect(s.querySelector("video")).not.toBeNull());
     expect(container.querySelector("#how-it-works")).not.toBeNull();
+  });
+
+  // laid out like n8n's MCP page: the old way, now, rows, connect steps, flow, questions
+  it("/ai-apps has the old way, the apps, the connect steps, the flow, every tool group and its own questions", async () => {
+    const { default: Page } = await LOAD["ai-apps"]!();
+    const { container } = render(<Page />);
+    expect(screen.getByRole("link", { name: "View the setup guide" })).toHaveAttribute("href", "/docs/ai-apps");
+    expect(screen.getByRole("list", { name: "Works with" }).textContent).toContain("ChatGPT");
+    expect(container.querySelectorAll("#before-title ~ .fp-cards li, section[aria-labelledby='before-title'] .fp-cards > li")).toHaveLength(3);
+    expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
+    for (const t of MCP_TOOLS) expect(screen.getByRole("heading", { name: t.group, level: 3 })).toBeInTheDocument();
+    expect(screen.getByText("Do I need an API key?")).toBeInTheDocument();
+  });
+
+  it("/ai-apps shows one app's connect steps at a time, from the same list the docs use", async () => {
+    const { default: Page } = await LOAD["ai-apps"]!();
+    render(<Page />);
+    const tabs = screen.getByRole("tablist", { name: "Connect an app" });
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(MCP_CONNECT.map((c) => c.app));
+    expect(screen.getByRole("tabpanel")).toHaveTextContent(MCP_CONNECT[0]!.steps[0]!);
+    fireEvent.click(within(tabs).getByRole("tab", { name: "n8n" }));
+    expect(within(tabs).getByRole("tab", { name: "n8n" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("MCP Client Tool");
+    fireEvent.keyDown(within(tabs).getByRole("tab", { name: "n8n" }), { key: "ArrowRight" });
+    expect(within(tabs).getByRole("tab", { name: "Claude" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("/install links the three install guides, shows where it runs and what the desktop app does, and never says no server is needed", async () => {
+    const { default: Page } = await LOAD.install!();
+    const { container } = render(<Page />);
+    for (const href of ["/docs/install", "/docs/install-server", "/docs/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    expect(container.querySelectorAll(".pp-where li")).toHaveLength(2);
+    expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
+    expect(container.textContent).not.toMatch(/no server (required|needed)/i);
+    expect(container.textContent).toContain("must be on for automations to run");
   });
 
   it("keep their phone-only rules out of the desktop styles", () => {

@@ -52,3 +52,36 @@ export const MCP_TOOLS: { group: string; items: [string, string][] }[] = [
     ],
   },
 ];
+
+/** How to connect each app, word for word as the docs give it. "the address" is the takewon MCP address. */
+export const MCP_CONNECT: { app: string; steps: string[]; code?: (url: string) => string }[] = [
+  {
+    app: "Claude",
+    steps: [
+      "On the web or in the desktop app, open Settings, then Connectors, and choose Add custom connector.",
+      "Name it takewon and paste the address.",
+      "Choose Connect. takewon opens to sign in; pick the team and choose Allow.",
+    ],
+  },
+  {
+    app: "ChatGPT",
+    steps: [
+      "Open Settings, then Apps & Connectors, then Advanced settings, and switch on Developer mode.",
+      "Choose Create, name it takewon, paste the address and pick OAuth.",
+      "Sign in to takewon, pick the team and choose Allow. Turn it on in a chat.",
+    ],
+  },
+  {
+    app: "Cursor, VS Code, Claude Code and others",
+    steps: ["Add a remote MCP server with the address above.", "The app opens takewon to sign in."],
+    code: (url) => `claude mcp add --transport http takewon ${url}`,
+  },
+  {
+    app: "n8n",
+    steps: [
+      "In an AI Agent node, add the MCP Client Tool. Set Endpoint to the address above and Server Transport to HTTP Streamable.",
+      "Set Authentication to MCP OAuth2 and make a new MCP OAuth2 API credential. Leave Register Client Automatically on and paste the address above into Server URL.",
+      "Choose Connect my account, sign in to takewon, pick the team and choose Allow.",
+    ],
+  },
+];

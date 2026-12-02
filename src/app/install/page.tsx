@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Bot, Monitor, Server } from "lucide-react";
 import { ProductHero, ProductMore, productMetadata } from "@/components/ProductPage";
-import { Reveal } from "@/components/Reveal";
 import { EarlyAccess } from "@/components/sections/EarlyAccess";
 import { FAQ, Faq } from "@/components/sections/Faq";
 import { MACHINE } from "@/lib/docs";
@@ -13,7 +12,7 @@ const LEDE =
 const QUESTIONS = ["Where does takewon run?", "Can I read and change the code?", "What do I pay for?"];
 
 /** The three install guides in the docs. */
-export const INSTALL_WAYS = [
+const INSTALL_WAYS = [
   {
     href: "/docs/install",
     name: "With the desktop app",
@@ -34,18 +33,25 @@ export const INSTALL_WAYS = [
   },
 ];
 
+/** The two places it runs, from the requirements doc. */
+const WHERE = [
+  ["On your own computer", "The default. Everything runs there in Docker. Automations run while the computer is on and awake, even when nobody is signed in, so a computer that stays on, such as a Mac Mini, suits it best."],
+  ["On a server you own", "Any Linux server you rent, so automations keep running while your own computer is off."],
+];
+
+/** What the desktop app does, in the order the install guide gives it. */
+const APP_STEPS = ["Checks your computer", "Takes your storage and model key in its own screens", "Starts takewon", "Opens the dashboard", "Keeps the computer awake"];
+
 export const metadata: Metadata = productMetadata("Install on your computer", LEDE, PATH);
 
 export default function InstallProductPage() {
   return (
     <>
-      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} />
+      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} second={{ label: "Read the install guide", href: "/docs/install" }} />
 
       <section data-clip="Ways" className="uc-out" aria-labelledby="pp-ways-title">
         <div className="wrap">
-          <Reveal className="sec-head">
-            <h2 id="pp-ways-title">Three ways to install</h2>
-          </Reveal>
+          <h2 id="pp-ways-title" className="pp-h2">Three ways to install</h2>
           <ul className="mm-grid uc-more-grid">
             {INSTALL_WAYS.map((w) => (
               <li key={w.href}>
@@ -62,9 +68,34 @@ export default function InstallProductPage() {
         </div>
       </section>
 
+      <section data-clip="Where" className="fp-own" aria-labelledby="where-title">
+        <div className="wrap">
+          <h2 id="where-title" className="pp-h2">Your computer or a server</h2>
+          <ul className="fp-cards pp-where">
+            {WHERE.map(([t, b]) => (
+              <li key={t}>
+                <h3>{t}</h3>
+                <p>{b}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section data-clip="Flow" className="fp-own" aria-labelledby="flow-title">
+        <div className="wrap">
+          <h2 id="flow-title" className="pp-h2">What the desktop app does for you</h2>
+          <ol className="pp-flow">
+            {APP_STEPS.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section data-clip="Needs" className="uc-out" aria-labelledby="pp-needs-title">
         <div className="wrap pp-needs">
-          <h2 id="pp-needs-title">What it needs</h2>
+          <h2 id="pp-needs-title" className="pp-h2">What it needs</h2>
           <table className="doc-table" aria-label="The computer it needs">
             <thead>
               <tr>

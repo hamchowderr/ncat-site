@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const PAGES: [string, string, string][] = [
   ["/features", "Build it once. Every recording runs by itself.", "Features"],
   ["/how-it-works", "From a recording to clips for every feed", "How it works"],
-  ["/ai-apps", "Run takewon from the AI chat app you use", "Use from AI apps"],
+  ["/ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
   ["/install", "Runs on your own computer, or on a server you own", "Install on your computer"],
 ];
 
@@ -41,4 +41,12 @@ test("on /features, picking an item shows its recording beside the list on a com
   await expect(video).toBeVisible();
   await expect(video).toHaveAttribute("src", "/media/features/brand.mp4");
   await expect(build.locator(isMobile ? ".fp-stage" : ".fp-phone-stage").first()).toBeHidden();
+});
+
+test("on /ai-apps, the connect steps switch from one app to another", async ({ page }) => {
+  await page.goto("/ai-apps");
+  const tabs = page.getByRole("tablist", { name: "Connect an app" });
+  await tabs.scrollIntoViewIfNeeded();
+  await tabs.getByRole("tab", { name: "ChatGPT" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Developer mode");
 });
