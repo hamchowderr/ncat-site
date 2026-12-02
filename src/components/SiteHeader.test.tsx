@@ -6,6 +6,7 @@ import { SiteHeader } from "./SiteHeader";
 import { MENU } from "./menu";
 import { CASES } from "./sections/UseCases";
 import { DISCORD_URL, TALKS } from "@/lib/contact";
+import { TALKS_LIST } from "@/lib/talks";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -62,7 +63,15 @@ describe("Site header menu", () => {
       const path = item.href.split("#")[0]!.replace(/^\//, "");
       const uc = /^use-cases\/(.+)$/.exec(path);
       if (uc) expect(CASES.map((c) => c.id), item.href).toContain(uc[1]);
-      const page = uc ? "src/app/use-cases/[id]/page.tsx" : path ? join("src/app", path, "page.tsx") : "src/app/page.tsx";
+      const talk = /^talks\/(.+)$/.exec(path);
+      if (talk) expect(TALKS_LIST.map((t) => t.id), item.href).toContain(talk[1]);
+      const page = uc
+        ? "src/app/use-cases/[id]/page.tsx"
+        : talk
+          ? "src/app/talks/[talk]/page.tsx"
+          : path
+            ? join("src/app", path, "page.tsx")
+            : "src/app/page.tsx";
       expect(existsSync(page), item.href).toBe(true);
     }
   });
