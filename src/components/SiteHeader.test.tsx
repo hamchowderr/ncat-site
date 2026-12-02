@@ -15,22 +15,22 @@ describe("Site header menu", () => {
   it("has Product, Use cases and Resources groups, then Pricing as a plain link", () => {
     render(<SiteHeader />);
     const main = screen.getByRole("navigation", { name: "Main" });
-    expect(within(main).getAllByRole("button").map((b) => b.textContent)).toEqual(["Product", "Use cases", "Resources"]);
+    expect(within(main).getAllByRole("button").map((b) => b.textContent)).toEqual(["Product", "Use Cases", "Resources"]);
     expect(within(main).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
   });
 
   it("opens a group's cards on click, and Escape closes it and returns focus", () => {
     render(<SiteHeader />);
     const main = screen.getByRole("navigation", { name: "Main" });
-    const uses = within(main).getByRole("button", { name: "Use cases" });
+    const uses = within(main).getByRole("button", { name: "Use Cases" });
     fireEvent.click(uses);
     expect(uses).toHaveAttribute("aria-expanded", "true");
-    const list = screen.getByRole("list", { name: "Use cases" });
+    const list = screen.getByRole("list", { name: "Use Cases" });
     expect(within(list).getAllByRole("link").map((a) => a.querySelector(".mm-name")?.textContent)).toEqual(CASES.map((c) => c.tab));
     for (const a of within(list).getAllByRole("link")) expect(a.querySelector(".mm-line")?.textContent).not.toBe("");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(uses).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("list", { name: "Use cases" })).toBeNull();
+    expect(screen.queryByRole("list", { name: "Use Cases" })).toBeNull();
     expect(document.activeElement).toBe(uses);
   });
 
@@ -50,7 +50,7 @@ describe("Site header menu", () => {
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     const phone = screen.getByRole("navigation", { name: "Menu" });
     const groups = within(phone).getAllByRole("button");
-    expect(groups.map((b) => b.textContent)).toEqual(["Product", "Use cases", "Resources"]);
+    expect(groups.map((b) => b.textContent)).toEqual(["Product", "Use Cases", "Resources"]);
     expect(within(phone).queryByRole("link", { name: /Features/ })).toBeNull();
     fireEvent.click(groups[0]!);
     expect(within(phone).getByRole("link", { name: /Features/ })).toHaveAttribute("href", "/features");

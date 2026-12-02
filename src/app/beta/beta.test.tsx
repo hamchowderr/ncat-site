@@ -18,7 +18,7 @@ describe("the beta page", () => {
     const { container } = render(<BetaPage />);
     const ids = [...container.querySelectorAll("section[id]")].map((s) => s.id);
     expect(ids).toEqual(["now", "deal", "after", "roadmap", "beta-faq", "early"]);
-    for (const h of ["What you get", "What I ask", "From application to your first run", "Your content, social media ready.", "Beta questions", "Apply for the beta"]) {
+    for (const h of ["What you get", "What I ask", "From application to your first run", "Your content, social media ready.", "Beta questions", "Apply for the Beta"]) {
       expect(screen.getAllByRole("heading", { name: h }).length).toBeGreaterThan(0);
     }
   });

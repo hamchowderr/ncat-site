@@ -3,9 +3,9 @@ import { expect, test } from "@playwright/test";
 // Chowderr 2026-12-02: every item under Product has its own page
 const PAGES: [string, string, string][] = [
   ["/features", "Build it once. Every recording runs by itself.", "Features"],
-  ["/how-it-works", "From a recording to clips for every feed", "How it works"],
-  ["/ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
-  ["/install", "Runs on your own computer, or on a server you own", "Install on your computer"],
+  ["/how-it-works", "From a recording to clips for every feed", "How It Works"],
+  ["/ai-apps", "Run takewon from inside your AI app", "Use from AI Apps"],
+  ["/install", "Runs on your own computer, or on a server you own", "Install on Your Computer"],
 ];
 
 for (const [path, h1] of PAGES) {
@@ -37,7 +37,8 @@ test("on /features, picking an item shows its recording beside the list on a com
   await page.goto("/features");
   const build = page.locator("#build");
   await build.getByRole("button", { name: "Your brand, set once" }).click();
-  const video = isMobile ? build.locator(".fp-phone-stage video") : build.locator(".fp-stage video");
+  // on a phone the item that just closed keeps its recording for its 200ms close animation
+  const video = isMobile ? build.locator("[data-state=open] > [data-slot=accordion-content] .fp-phone-stage video") : build.locator(".fp-stage video");
   await expect(video).toBeVisible();
   await expect(video).toHaveAttribute("src", "/media/features/brand.mp4");
   await expect(build.locator(isMobile ? ".fp-stage" : ".fp-phone-stage").first()).toBeHidden();

@@ -139,7 +139,7 @@ export const ALSO: { title: string; body: string; scene: AlsoSceneName; logos?: 
   {
     title: "The agent in your team chat",
     scene: "chat",
-    body: "Tag it in Slack, Discord, Microsoft Teams or Telegram and it answers there. Reviews, client notes and mentions post to your team's channel or straight to you, with Approve and Send back on each alert and replies brought back. Send it a video in chat and it gives you a link to upload the whole file.",
+    body: "Tag it in Slack, Discord, Teams or Telegram and it answers there. Approve or send back clips right from the alert.",
     logos: [
       { name: "Slack", mark: <SlackMark /> },
       { name: "Discord", mark: <DiscordMark /> },

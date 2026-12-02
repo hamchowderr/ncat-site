@@ -11,7 +11,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Product",
     links: [
       { label: "Features", href: "/features" },
-      { label: "How it works", href: "/how-it-works" },
+      { label: "How It Works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "Beta", href: "/beta" },
     ],
@@ -20,7 +20,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Resources",
     links: [
       { label: "Docs", href: "/docs" },
-      { label: "Use from AI apps", href: "/docs/ai-apps" },
+      { label: "Use from AI Apps", href: "/docs/ai-apps" },
       { label: "Questions", href: "/#faq" },
       { label: "Claude Code Creators Summit Talk", href: TALKS.summit },
       { label: "The KINN Talk", href: TALKS.kinn },

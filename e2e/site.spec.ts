@@ -57,7 +57,7 @@ test("pricing offers the free Community edition with the code on GitHub", async 
   const card = page.locator(".pt-ed").first();
   await expect(card.getByRole("heading", { level: 2 })).toHaveText("Community");
   await expect(card).toBeVisible();
-  await expect(card.getByRole("link", { name: "Get the code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
+  await expect(card.getByRole("link", { name: "Get the Code on GitHub" })).toHaveAttribute("href", "https://github.com/hamchowderr/takewon");
 });
 
 test("every internal link points at a real page or section", async ({ page, request }) => {
@@ -127,7 +127,7 @@ async function answerFirstSteps(form: import("@playwright/test").Locator) {
 
 test("early-access form checks each step, then sends", async ({ page }) => {
   await page.goto("/pricing");
-  await page.locator(".early-cta").getByRole("link", { name: "Join the beta" }).click();
+  await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
   const form = page.locator("dialog[open] form");
   await form.getByRole("button", { name: "Next" }).click();
   await expect(form.getByText("Add your name.")).toBeVisible();
@@ -144,7 +144,7 @@ test("early-access form checks each step, then sends", async ({ page }) => {
   // Chowderr 2026-11-27: nor where it would run or which editor they finish in
   await expect(form.getByText(/Where would it run|Where do you finish videos/)).toHaveCount(0);
   await form.getByLabel("The KINN", { exact: true }).check();
-  await form.getByRole("button", { name: "Join the beta" }).click();
+  await form.getByRole("button", { name: "Join the Beta" }).click();
   await expect(page.getByRole("status")).toContainText("You’re on the beta list");
   expect(sent).toMatchObject({ role: "agency", teamSize: "2-5", content: ["podcasts"], source: "kinn" });
   expect(sent.hosting).toBe("");
@@ -161,7 +161,7 @@ test("tapping an answer in the closing steps opens the form with it picked", asy
     await r.fulfill({ json: { ok: true } });
   });
   await answerFirstSteps(form);
-  await form.getByRole("button", { name: "Join the beta" }).click();
+  await form.getByRole("button", { name: "Join the Beta" }).click();
   await expect(page.getByRole("status")).toContainText("You’re on the beta list");
   expect(sent.content).toEqual(expect.arrayContaining(["streams", "podcasts"]));
 });
@@ -206,7 +206,7 @@ test("the hero plays real dashboard recordings", async ({ page, request, isMobil
   const video = page.locator(".stage video");
   await expect(video).toHaveAttribute("src", "/media/live-run.mp4");
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(1);
-  await pickTab(page, isMobile, "Or build your own");
+  await pickTab(page, isMobile, "Or Build Your Own");
   await expect(video).toHaveAttribute("src", "/media/agent-builds.mp4");
   for (const f of ["agent-builds", "live-run", "review", "outputs"]) {
     expect((await request.get(`/media/${f}.mp4`)).status(), f).toBe(200);
@@ -676,7 +676,7 @@ test("the ask comes straight after the scene, and How it works leads to the scen
   await expect(ask.getByRole("heading", { level: 2 })).toHaveText("Use AI once. Every recording after that runs by itself.");
   expect(await page.evaluate(() => document.querySelector(".split")!.nextElementSibling!.className)).toBe("mid-cta");
   await ask.scrollIntoViewIfNeeded();
-  const btn = (await ask.getByRole("link", { name: "Join the beta" }).boundingBox())!;
+  const btn = (await ask.getByRole("link", { name: "Join the Beta" }).boundingBox())!;
   expect(btn.height).toBeGreaterThanOrEqual(44);
   if (isMobile) expect(btn.width).toBeGreaterThan(page.viewportSize()!.width * 0.7);
   await expect(page.getByText("Use AI once. Not on every video.")).toHaveCount(0);
@@ -767,8 +767,8 @@ test("every page writes takewon lowercase, in its text, labels, title and share 
 test("the footer's resources are the docs, the questions and the two talks", async ({ page }) => {
   await page.goto("/");
   const links = page.getByRole("navigation", { name: "Resources" }).getByRole("link");
-  await expect(links).toHaveText(["Docs", "Use from AI apps", "Questions", "Claude Code Creators Summit Talk", "The KINN Talk"]);
-  await expect(page.getByRole("navigation", { name: "Product" }).getByRole("link")).toHaveText(["Features", "How it works", "Pricing", "Beta"]);
+  await expect(links).toHaveText(["Docs", "Use from AI Apps", "Questions", "Claude Code Creators Summit Talk", "The KINN Talk"]);
+  await expect(page.getByRole("navigation", { name: "Product" }).getByRole("link")).toHaveText(["Features", "How It Works", "Pricing", "Beta"]);
   for (const path of ["/", "/pricing", "/about"]) {
     await page.goto(path);
     expect(await page.locator('a[href*="Y8og6PdvJ3D4y9VjdHRMX1"], a[href*="luma"]').count(), path).toBe(0);
@@ -906,7 +906,7 @@ test("the form's progress bar and the closing steps end at the last step, with n
   // each row's cards plus the gaps between them reach across the whole grid
   for (const gap of rows) expect(gap).toBeLessThan(40);
 
-  await page.locator(".early-cta").getByRole("link", { name: "Join the beta" }).click();
+  await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
   const bar = page.locator("dialog[open] .ea-progress");
   await expect(bar.locator("li")).toHaveCount(3);
   const { right, end } = await bar.evaluate((b) => ({
@@ -990,7 +990,7 @@ test.describe("footer timeline", () => {
     const bar = page.getByTestId("timeline");
     expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(48);
     await expect(bar.locator(".tl-clip span").first()).toBeHidden();
-    await expect(bar.getByRole("link", { name: "Join the beta" })).toBeVisible();
+    await expect(bar.getByRole("link", { name: "Join the Beta" })).toBeVisible();
   });
 });
 

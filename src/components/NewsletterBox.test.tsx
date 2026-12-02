@@ -22,7 +22,7 @@ describe("NewsletterBox", () => {
   it("shows the exact words the app records, tied to the address field", () => {
     render(<NewsletterBox url={URL} />);
     expect(screen.getByRole("heading", { name: "Product news" })).toBeInTheDocument();
-    const field = screen.getByRole("textbox", { name: "Email address" });
+    const field = screen.getByRole("textbox", { name: "Email Address" });
     expect(field).toHaveAccessibleDescription(NEWS_WORDING);
     expect(NEWS_WORDING).toBe("Get takewon product news by email. We'll ask you to confirm first, and you can stop any time.");
     // nothing is ticked or sent for anyone who doesn't type an address and press the button
@@ -33,7 +33,7 @@ describe("NewsletterBox", () => {
     const fetchMock = vi.fn().mockResolvedValue(answer("ok"));
     vi.stubGlobal("fetch", fetchMock);
     render(<NewsletterBox url={URL} />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Email address" }), { target: { value: " rosa@example.com " } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Email Address" }), { target: { value: " rosa@example.com " } });
     fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
     expect(await screen.findByRole("status")).toHaveTextContent(/Check your inbox\. Click the button in our email to confirm/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -49,10 +49,10 @@ describe("NewsletterBox", () => {
     ] as const) {
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply));
       const { unmount } = render(<NewsletterBox url={URL} />);
-      fireEvent.change(screen.getByRole("textbox", { name: "Email address" }), { target: { value: "x@example.com" } });
+      fireEvent.change(screen.getByRole("textbox", { name: "Email Address" }), { target: { value: "x@example.com" } });
       fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
       expect(await screen.findByRole("alert")).toHaveTextContent(text);
-      expect(screen.getByRole("textbox", { name: "Email address" })).toHaveAttribute("aria-invalid", "true");
+      expect(screen.getByRole("textbox", { name: "Email Address" })).toHaveAttribute("aria-invalid", "true");
       unmount();
     }
   });

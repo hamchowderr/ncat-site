@@ -18,14 +18,14 @@ export const MENU: MenuGroup[] = [
     label: "Product",
     items: [
       { label: "Features", line: "Every editing step in one place", href: "/features", icon: <LayoutGrid size={20} /> },
-      { label: "How it works", line: "From a recording to clips for every feed", href: "/how-it-works", icon: <Route size={20} /> },
-      { label: "Use from AI apps", line: "Run takewon from the AI chat app you use", href: "/ai-apps", icon: <MessagesSquare size={20} /> },
-      { label: "Install on your computer", line: "Run it on your own computer, or a server you own", href: "/install", icon: <Monitor size={20} /> },
+      { label: "How It Works", line: "From a recording to clips for every feed", href: "/how-it-works", icon: <Route size={20} /> },
+      { label: "Use from AI Apps", line: "Run takewon from the AI chat app you use", href: "/ai-apps", icon: <MessagesSquare size={20} /> },
+      { label: "Install on Your Computer", line: "Run it on your own computer, or a server you own", href: "/install", icon: <Monitor size={20} /> },
       { label: "Beta", line: "What’s in the beta and how to join", href: "/beta", icon: <Ticket size={20} /> },
     ],
   },
   {
-    label: "Use cases",
+    label: "Use Cases",
     items: CASES.map((c) => ({
       label: c.tab,
       line: CASE_LINES[c.id] ?? "",

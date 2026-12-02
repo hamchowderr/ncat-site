@@ -196,7 +196,7 @@ describe("try it on your own video", () => {
   });
   it("asks for their own first video and says the real toolkit runs it after sign-up, with every step waiting", () => {
     const { container } = render(<TryIt />);
-    expect(screen.getByLabelText("Choose a video")).toHaveAttribute("accept", "video/*");
+    expect(screen.getByLabelText("Choose a Video")).toHaveAttribute("accept", "video/*");
     expect(screen.queryByRole("button", { name: /sample/i })).toBeNull();
     expect(screen.getByRole("heading", { name: "Drop in your first video, get into the beta sooner" })).toBeInTheDocument();
     expect(screen.getByText(/Sign up and takewon cuts your video/)).toBeInTheDocument();

@@ -32,6 +32,9 @@ const files = {
   finalcut: { src: "/logos/final-cut-pro.png", alt: "Final Cut Pro" },
   capcut: { src: "/logos/capcut.svg", alt: "CapCut" },
   n8n: { src: "/logos/n8n.png", alt: "n8n" },
+  aws: { src: "/logos/aws.svg", alt: "AWS" },
+  windows: { src: "/logos/windows.svg", alt: "Windows" },
+  chatgpt: { src: "/logos/chatgpt.svg", alt: "ChatGPT" },
 } as const;
 
 export function FileLogo({ name, size = 24 }: { name: keyof typeof files; size?: number }) {

@@ -72,7 +72,7 @@ export const MCP_CONNECT: { app: string; steps: string[]; code?: (url: string) =
     ],
   },
   {
-    app: "Cursor, VS Code, Claude Code and others",
+    app: "Cursor, VS Code, Claude Code and Others",
     steps: ["Add a remote MCP server with the address above.", "The app opens takewon to sign in."],
     code: (url) => `claude mcp add --transport http takewon ${url}`,
   },

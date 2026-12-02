@@ -67,7 +67,7 @@ export function FeatureVideo({ name, label, small, dir = "features" }: Props) {
       />
       <button type="button" className="shot-full" onClick={full}>
         <Maximize2 size={14} strokeWidth={2.2} aria-hidden="true" />
-        Watch full screen
+        Watch Full Screen
       </button>
     </figure>
   );

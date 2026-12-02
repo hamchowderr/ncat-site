@@ -319,7 +319,7 @@ async function signUp(page: import("@playwright/test").Page) {
   await next();
   await form.getByLabel("1 to 5 hours", { exact: true }).check();
   await next();
-  await form.getByRole("button", { name: "Join the beta" }).click();
+  await form.getByRole("button", { name: "Join the Beta" }).click();
   await expect(page.locator("dialog[open]").getByRole("status")).toContainText("You’re on the beta list");
   await page.locator("dialog[open]").getByRole("button", { name: "Close" }).click();
 }
@@ -401,7 +401,7 @@ test("when the toolkit can't finish, it says why plainly and lets them start ove
   await expect(alert).toContainText("That video couldn’t be read.", { timeout: 15_000 });
   await expect(alert).toContainText("You’re still on the list.");
   await alert.getByRole("button", { name: "Start over" }).click();
-  await expect(page.locator(".try-drop .btn.primary")).toHaveText("Choose a video");
+  await expect(page.locator(".try-drop .btn.primary")).toHaveText("Choose a Video");
   await expect(page.locator(".try-step.wait")).toHaveCount(5);
 });
 
@@ -410,12 +410,12 @@ test("every Join the beta button opens the pop-up, and Escape closes it", async 
   // jumps to the form, so wait for the script to load first
   await page.goto("/", { waitUntil: "networkidle" });
   if (!isMobile) {
-    await page.locator(".nav-r").getByRole("link", { name: "Join the beta" }).click();
+    await page.locator(".nav-r").getByRole("link", { name: "Join the Beta" }).click();
     await expect(page.locator("dialog[open]")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   }
-  await page.locator(".hero-cta").getByRole("link", { name: "Join the beta" }).click();
+  await page.locator(".hero-cta").getByRole("link", { name: "Join the Beta" }).click();
   await expect(page.locator("dialog[open] form")).toBeVisible();
   const box = (await page.locator("dialog[open]").boundingBox())!;
   const vp = page.viewportSize()!;

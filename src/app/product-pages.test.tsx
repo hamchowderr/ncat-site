@@ -32,9 +32,9 @@ describe("the Product pages", () => {
 
   it.each([
     ["features", "Build it once. Every recording runs by itself.", "Features"],
-    ["how-it-works", "From a recording to clips for every feed", "How it works"],
-    ["ai-apps", "Run takewon from inside your AI app", "Use from AI apps"],
-    ["install", "Runs on your own computer, or on a server you own", "Install on your computer"],
+    ["how-it-works", "From a recording to clips for every feed", "How It Works"],
+    ["ai-apps", "Run takewon from inside your AI app", "Use from AI Apps"],
+    ["install", "Runs on your own computer, or on a server you own", "Install on Your Computer"],
   ])("/%s has its headline, its place in the menu, the beta form and the other product pages", async (dir, h1, label) => {
     const { default: Page } = await LOAD[dir]!();
     const { container } = render(<Page />);
@@ -55,6 +55,25 @@ describe("the Product pages", () => {
       expect(part.querySelectorAll(".fp-list button").length, part.id).toBeGreaterThanOrEqual(4);
       expect(part.querySelector(".fp-stage video"), part.id).not.toBeNull();
     }
+  });
+
+  it("/features lists Own on its own band and Also as open items, and names every chat app and storage logo", async () => {
+    const { default: Page } = await LOAD.features!();
+    render(<Page />);
+    const own = screen.getByRole("heading", { name: "Yours to run and keep", level: 2 }).closest("section")!;
+    expect(within(own).getAllByRole("heading", { level: 3 })).toHaveLength(6);
+    expect(own.querySelectorAll("[data-slot=item-icon] svg")).toHaveLength(6);
+    expect(own.style.background).not.toBe("");
+    for (const store of ["Mac", "Windows", "Hostinger", "Hetzner", "Cloudflare R2", "AWS S3", "DigitalOcean Spaces", "Backblaze B2", "MinIO", "GitHub", "Anthropic", "ChatGPT", "Google", "OpenRouter"]) expect(within(own).getByRole("img", { name: store })).toBeInTheDocument();
+    expect(within(own).queryByText("Client review")).toBeNull();
+    expect(within(own).queryByText("Started from anywhere")).toBeNull();
+    expect(within(own).getByText(/OpenRouter/)).toBeInTheDocument();
+    expect(within(own).getByText(/ChatGPT plan/)).toBeInTheDocument();
+    expect(within(own).queryByText(/runs on your Anthropic key/)).toBeNull();
+    for (const chip of ["Approve", "Send Back", "Time Limit"]) expect(within(own).getByText(chip)).toBeInTheDocument();
+    const also = screen.getByRole("heading", { name: "Also in takewon", level: 2 }).closest("section")!;
+    expect(within(also).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    for (const app of ["Slack", "Discord", "Microsoft Teams", "Telegram"]) expect(within(also).getByRole("img", { name: app })).toBeInTheDocument();
   });
 
   it("picking an item in a part shows its words and its recording", async () => {
@@ -82,7 +101,7 @@ describe("the Product pages", () => {
   it("/ai-apps has the old way, the apps, the connect steps, the flow, every tool group and its own questions", async () => {
     const { default: Page } = await LOAD["ai-apps"]!();
     const { container } = render(<Page />);
-    expect(screen.getByRole("link", { name: "View the setup guide" })).toHaveAttribute("href", "/docs/ai-apps");
+    expect(screen.getByRole("link", { name: "View the Setup Guide" })).toHaveAttribute("href", "/docs/ai-apps");
     expect(screen.getByRole("list", { name: "Works with" }).textContent).toContain("ChatGPT");
     expect(container.querySelectorAll("#before-title ~ .fp-cards li, section[aria-labelledby='before-title'] .fp-cards > li")).toHaveLength(3);
     expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);

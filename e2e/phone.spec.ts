@@ -163,7 +163,7 @@ test.describe("home page on a phone", () => {
     await page.goto("/");
     const row = page.locator("#templates");
     await row.scrollIntoViewIfNeeded();
-    const btn = row.getByRole("button", { name: "Watch full screen" });
+    const btn = row.getByRole("button", { name: "Watch Full Screen" });
     await expect(btn).toBeVisible();
     const v = (await row.locator(".shot video").boundingBox())!;
     const b = (await btn.boundingBox())!;
@@ -252,14 +252,14 @@ test.describe("home page on a phone", () => {
     await expect(page.locator(".stage-tabs")).toBeHidden();
     const hero = page.locator(".stage .stepper");
     await hero.scrollIntoViewIfNeeded();
-    await expect(hero.locator(".stepper-now")).toHaveText("It runs by itself");
+    await expect(hero.locator(".stepper-now")).toHaveText("It Runs by Itself");
     await expect(hero.locator(".stepper-dot")).toHaveCount(4);
     await hero.getByRole("button", { name: /^Next/ }).click();
     await expect(hero.locator(".stepper-now")).toHaveText("Review");
     await expect(page.locator(".stage video")).toHaveAttribute("src", "/media/review.mp4");
     await hero.getByRole("button", { name: /^Previous/ }).click();
     await hero.getByRole("button", { name: /^Previous/ }).click();
-    await expect(hero.locator(".stepper-now")).toHaveText("Or build your own");
+    await expect(hero.locator(".stepper-now")).toHaveText("Or Build Your Own");
     for (const b of await hero.locator("button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   });
@@ -298,7 +298,7 @@ test("a wide screen keeps the scroll scene, the tiles in full and no fold rows o
   await page.goto("/");
   await expect(page.locator(".split.is-live")).toHaveCount(1);
   await expect(page.locator(".fold-head").first()).toBeHidden();
-  await expect(page.getByRole("button", { name: "Watch full screen" }).first()).toBeHidden();
+  await expect(page.getByRole("button", { name: "Watch Full Screen" }).first()).toBeHidden();
   const tiles = page.locator("#around .tiles");
   await tiles.scrollIntoViewIfNeeded();
   expect(await tiles.evaluate((el) => getComputedStyle(el).display)).toBe("grid");

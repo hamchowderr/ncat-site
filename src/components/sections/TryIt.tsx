@@ -198,7 +198,7 @@ export function TryIt({ enabled = true, emails = false }: { enabled?: boolean; e
                 {!busy && (
                   <div className="try-drop-actions">
                     <button type="button" className="btn primary" onClick={() => input.current?.click()}>
-                      Choose a video
+                      Choose a Video
                     </button>
                   </div>
                 )}
@@ -214,7 +214,7 @@ export function TryIt({ enabled = true, emails = false }: { enabled?: boolean; e
               className="sr"
               type="file"
               accept="video/*"
-              aria-label="Choose a video"
+              aria-label="Choose a Video"
               tabIndex={-1}
               onChange={(e) => {
                 take(e.target.files?.[0]);
