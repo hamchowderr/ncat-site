@@ -216,6 +216,11 @@ html {
   margin-left: 6px;
   text-decoration: underline;
 }
+@media (max-width: 860px) {
+  .announce-more {
+    display: none;
+  }
+}
 .nav {
   position: sticky;
   top: 0;
