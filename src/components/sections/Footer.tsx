@@ -1,6 +1,6 @@
-import { CODE_URL, CONTACT_HREF, TALKS } from "@/lib/contact";
+import { CODE_URL, CONTACT_HREF, DISCORD_URL, TALKS } from "@/lib/contact";
 import Link from "next/link";
-import { siInstagram, siX } from "simple-icons";
+import { siDiscord, siInstagram, siX } from "simple-icons";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { BrandIcon, FileLogo } from "@/components/brand/Logo";
 import { NewsletterBox } from "@/components/NewsletterBox";
@@ -31,6 +31,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Support", href: "/support" },
+      { label: "Discord community", href: DISCORD_URL },
       { label: "Contact", href: CONTACT_HREF },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
@@ -41,6 +42,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 ];
 
 const SOCIAL = [
+  { label: "Join the takewon Discord", href: DISCORD_URL, mark: <BrandIcon icon={siDiscord} /> },
   { label: "Instagram", href: "https://www.instagram.com/hamchowderr", mark: <BrandIcon icon={siInstagram} /> },
   { label: "X", href: "https://x.com/hamchowderr", mark: <BrandIcon icon={siX} /> },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tylanmiller", mark: <FileLogo name="linkedin" size={18} /> },

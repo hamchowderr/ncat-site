@@ -982,3 +982,22 @@ test.describe("footer timeline", () => {
     await expect(bar.getByRole("link", { name: "Join the beta" })).toBeVisible();
   });
 });
+
+test("the takewon Discord is in the footer and on the support page, with Discord's logo", async ({ page }) => {
+  const invite = "https://discord.gg/DxSJu4Ypgn";
+  await page.goto("/");
+  const foot = page.locator("footer.foot");
+  const icon = foot.getByRole("link", { name: "Join the takewon Discord" });
+  await expect(icon).toHaveAttribute("href", invite);
+  await expect(icon.locator("svg")).toBeVisible();
+  await expect(foot.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", invite);
+
+  await page.goto("/support");
+  const join = page.locator("main").getByRole("link", { name: "Join the takewon Discord" });
+  await expect(join).toBeVisible();
+  await expect(join).toHaveAttribute("href", invite);
+  await expect(join.locator("svg")).toHaveAttribute("fill", "#5865F2");
+  await expect(page.getByText(/account or billing go to support@takewon\.com/)).toBeVisible();
+  // no sideways scroll on a phone or desktop
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
