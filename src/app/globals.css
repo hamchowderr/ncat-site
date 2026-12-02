@@ -6618,9 +6618,6 @@ body {
   }
 }
 
-.pp-where {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 .pp-rows {
   margin-top: clamp(28px, 5vw, 56px);
 }
@@ -6714,8 +6711,7 @@ body {
 }
 @media (max-width: 860px) {
   .pp-connect,
-  .pp-flow,
-  .pp-where {
+  .pp-flow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -6801,18 +6797,6 @@ body {
   }
 }
 
-.pp-h2 {
-  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-  letter-spacing: -0.03em;
-}
-.pp-needs ul {
-  margin-top: 16px;
-  padding-left: 20px;
-  color: var(--soft);
-}
-.pp-needs p {
-  margin-top: 12px;
-}
 /* ---------- Phones: a layout made for the phone, not the desktop rows stacked ----------
    Desktop is untouched. The feature tiles become one soft grouped list: each row is an icon and a title
    that opens to its recording and words (the first starts open). Recordings keep the whole window and
