@@ -70,7 +70,9 @@ test("every internal link points at a real page or section", async ({ page, requ
       if (p) expect((await request.get(p)).status(), href).toBe(200);
       if (hash) {
         await page.goto(p || path);
-        expect(await page.locator(`#${hash}`).count(), href).toBeGreaterThan(0);
+        // A talk is shown in a frame; its sections live in the talk's own page.
+        const scope = (p ?? "").startsWith("/talks/") ? page.frameLocator("iframe.talk-frame") : page;
+        expect(await scope.locator(`#${hash}`).count(), href).toBeGreaterThan(0);
       }
     }
   }
