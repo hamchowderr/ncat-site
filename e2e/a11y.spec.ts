@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 // The site is held to WCAG 2.2 AA (Chowderr, 2026-12-02: "The site needs to be fully accessible").
 // axe checks every page on desktop and phone, after scrolling so revealed sections are checked too.
-const PAGES = ["/", "/features", "/how-it-works", "/ai-apps", "/pricing", "/about", "/use-cases", "/use-cases/creators", "/use-cases/agencies", "/use-cases/podcasts", "/use-cases/music", "/use-cases/coaches", "/use-cases/webinars", "/use-cases/local-ai", "/academy", "/talks/summit", "/talks/kinn", "/beta", "/support", "/licence", "/privacy", "/terms", "/docs", "/docs/install", "/docs/install-server", "/docs/install-with-ai", "/docs/requirements", "/docs/webhooks", "/docs/ai-apps", "/docs/updating", "/docs/uninstall", "/docs/help", "/docs/editions"];
+const PAGES = ["/", "/features", "/how-it-works", "/ai-apps", "/install", "/pricing", "/about", "/use-cases", "/use-cases/creators", "/use-cases/agencies", "/use-cases/podcasts", "/use-cases/music", "/use-cases/coaches", "/use-cases/webinars", "/use-cases/local-ai", "/academy", "/talks/summit", "/talks/kinn", "/beta", "/support", "/licence", "/privacy", "/terms", "/docs", "/docs/install", "/docs/install-server", "/docs/install-with-ai", "/docs/requirements", "/docs/webhooks", "/docs/ai-apps", "/docs/updating", "/docs/uninstall", "/docs/help", "/docs/editions"];
 
 for (const path of PAGES) {
   test(`${path} has no WCAG 2.2 AA issues`, async ({ page }) => {
