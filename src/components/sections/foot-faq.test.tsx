@@ -6,13 +6,18 @@ import { EarlyAccess } from "./EarlyAccess";
 import { CODE_URL, CONTACT_EMAIL, DISCORD_URL, TALKS } from "@/lib/contact";
 
 describe("Footer", () => {
-  it("is the mark, one line and short link columns, with no small print underneath", () => {
+  it("is the mark and motto, four link columns, then the copyright and socials on one bottom line", () => {
     const { container } = render(<Footer />);
-    expect(screen.getAllByRole("navigation").map((n) => n.getAttribute("aria-label"))).toEqual(["Product", "Resources", "Company"]);
-    expect(container.querySelector(".legal")).toBeNull();
+    expect(screen.getAllByRole("navigation").map((n) => n.getAttribute("aria-label"))).toEqual(["Product", "Resources", "Company", "Legal"]);
     expect(container).not.toHaveTextContent("demo data");
-    expect(container).not.toHaveTextContent("©");
+    const bottom = container.querySelector(".foot-bottom")!;
+    expect(bottom.querySelector(".foot-copy")).toHaveTextContent(`© ${new Date().getFullYear()} takewon`);
+    expect(bottom.querySelector("ul[aria-label=Follow]")).not.toBeNull();
+    const legal = Array.from(screen.getByRole("navigation", { name: "Legal" }).querySelectorAll("a")).map((a) => a.textContent);
+    expect(legal).toEqual(["Privacy", "Terms", "Licence", "Report a vulnerability"]);
   });
+
+
 
   it("links to Chowderr's socials with their real marks", () => {
     render(<Footer />);
@@ -29,7 +34,7 @@ describe("Footer", () => {
     expect(icon.querySelector("svg")).toHaveAttribute("fill", "#5865F2");
     const company = screen.getByRole("navigation", { name: "Company" });
     const labels = Array.from(company.querySelectorAll("a")).map((a) => a.textContent);
-    expect(labels.slice(1, 3)).toEqual(["Support", "Discord community"]);
+    expect(labels).toEqual(["About", "Support", "Discord community", "Contact"]);
     expect(screen.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", DISCORD_URL);
   });
 

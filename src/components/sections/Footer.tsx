@@ -33,6 +33,11 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Support", href: "/support" },
       { label: "Discord community", href: DISCORD_URL },
       { label: "Contact", href: CONTACT_HREF },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Licence", href: "/licence" },
@@ -48,16 +53,39 @@ const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tylanmiller", mark: <FileLogo name="linkedin" size={18} /> },
 ];
 
-/** A light footer in the manner of Linear's: the mark and a line on the left, short link columns on the right, nothing underneath. */
+/**
+ * The mark and motto on the left with product news on the right, four link columns under them,
+ * and a bottom line with the copyright and the socials. On a phone the news box comes right after the mark.
+ */
 export function Footer() {
   return (
     <footer className="foot">
-      <div className="wrap foot-row">
-        <div className="foot-about">
-          <Link className="brand" href="/">
-            <BrandMark /> takewon
-          </Link>
-          <p>Your content, social media ready.</p>
+      <div className="wrap">
+        <div className="foot-top">
+          <div className="foot-about">
+            <Link className="brand" href="/">
+              <BrandMark /> takewon
+            </Link>
+            <p>Your content, social media ready.</p>
+          </div>
+          <NewsletterBox />
+        </div>
+        <div className="foot-cols">
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2>{c.title}</h2>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.label}>{l.href.startsWith("/") ? <Link href={l.href}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}</li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="foot-bottom">
+          <p className="foot-copy">
+            © {new Date().getFullYear()} takewon
+          </p>
           <ul className="foot-social" aria-label="Follow">
             {SOCIAL.map((s) => (
               <li key={s.label}>
@@ -67,18 +95,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <NewsletterBox />
         </div>
-        {COLUMNS.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
-            <h2>{c.title}</h2>
-            <ul>
-              {c.links.map((l) => (
-                <li key={l.label}>{l.href.startsWith("/") ? <Link href={l.href}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}</li>
-              ))}
-            </ul>
-          </nav>
-        ))}
       </div>
     </footer>
   );

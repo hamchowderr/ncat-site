@@ -412,7 +412,7 @@ test("the FAQ opens and closes", async ({ page }) => {
   await expect(q).not.toHaveAttribute("open", "");
 });
 
-test("the FAQ is one centred column with no boxes, and the footer has nothing under it", async ({ page }) => {
+test("the FAQ is one centred column with no boxes, and the footer fits the page", async ({ page }) => {
   await page.goto("/");
   const list = page.locator(".faq-list");
   await list.scrollIntoViewIfNeeded();

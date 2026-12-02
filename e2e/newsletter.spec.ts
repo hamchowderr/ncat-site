@@ -39,3 +39,21 @@ test("a wrong address is answered next to the box", async ({ page }) => {
   await box.getByRole("button", { name: "Subscribe" }).click();
   await expect(box.getByRole("alert")).toHaveText("That address doesn't look right.");
 });
+
+test("the box sits on the right of the mark on a wide screen, and straight under it on a phone", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const box = page.getByRole("region", { name: "Product news" });
+  await box.scrollIntoViewIfNeeded();
+  const brand = (await page.locator(".foot-about").boundingBox())!;
+  const news = (await box.boundingBox())!;
+  const cols = (await page.locator(".foot-cols").boundingBox())!;
+  const wrap = (await page.locator(".foot .wrap").boundingBox())!;
+  if (isMobile) {
+    expect(news.y).toBeGreaterThan(brand.y + brand.height - 1);
+    expect(news.y + news.height).toBeLessThanOrEqual(cols.y);
+  } else {
+    expect(Math.abs(news.y - brand.y)).toBeLessThan(24);
+    // right edge of the box lines up with the right edge of the footer
+    expect(Math.abs(news.x + news.width - (wrap.x + wrap.width))).toBeLessThan(40);
+  }
+});
