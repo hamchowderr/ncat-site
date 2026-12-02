@@ -1,8 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { CODE_URL, CONTACT_HREF } from "@/lib/contact";
 import { HERO_TITLE } from "@/lib/pricing";
 import { EDITIONS, EDITION_TABLE, PAID_NAME, PricingTop, TOP_LEDE } from "./Top";
+import { viewCells } from "./EditionTable";
+
+afterEach(() => window.history.replaceState(null, "", "/pricing"));
 
 describe("pricing top", () => {
   it("states the three editions from the licence facts", () => {
@@ -27,7 +30,8 @@ describe("pricing top", () => {
     // Chowderr 2026-12-01: the desktop app opens a hosted takewon too
     expect(rows["The desktop app for Mac, Windows and Linux"]).toEqual([true, true, true]);
     expect(rows["Every editing step"]).toEqual([true, true, true]);
-    expect(rows["Webhooks and the MCP server"]).toEqual([true, true, true]);
+    expect(rows["Webhooks in and out"]).toEqual([true, true, true]);
+    expect(rows["Use it from AI apps through the MCP server"]).toEqual([true, true, true]);
   });
 
   it("shows the headline, every edition and the table, and never the old wording", () => {
@@ -36,11 +40,54 @@ describe("pricing top", () => {
     expect(container).toHaveTextContent(TOP_LEDE);
     for (const e of EDITIONS) expect(screen.getByRole("heading", { level: 2, name: new RegExp(`^${e.name}`) })).toBeInTheDocument();
     const table = screen.getByRole("table", { name: "What each edition includes" });
-    expect(Array.from(table.querySelectorAll("thead th")).map((c) => c.textContent)).toEqual(["Feature", "Community", "Hosted", PAID_NAME]);
+    // Cloud first, like n8n's switch
+    expect(Array.from(table.querySelectorAll("thead th")).map((c) => c.textContent)).toEqual(["Feature", "Hosted"]);
     expect(screen.getByRole("link", { name: /Get the code on GitHub/ })).toHaveAttribute("href", CODE_URL);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/toolkit|open source|pay once|own it|no server|app\.takewon\.com|Also free/i);
     expect(text).not.toMatch(/\bTakewon\b/);
     expect(text).not.toMatch(/\$\s?\d/);
+  });
+
+  it("marks exactly the features the app's licence package sells as paid, and its registered ones as a free key", () => {
+    // takewon packages/license: PAID_FEATURES sharing, team_projects, approvals, client_review;
+    // REGISTERED_FEATURES automation_folders, run_history_search
+    const rows = EDITION_TABLE.flatMap((g) => g.rows);
+    const paid = rows.filter((r) => r[1] === false && r[2] === true && r[3] === true).map((r) => r[0]);
+    expect(paid).toEqual(["More than one team", "Approvals", "Client review"]);
+    const members = rows.find((r) => r[0] === "Members in a team")!;
+    expect(members.slice(1)).toEqual(["Just you", "Any number", "Any number"]);
+    const registered = rows.filter((r) => r[1] === "Free key, coming").map((r) => r[0]);
+    expect(registered).toEqual(["Folders for automations", "Search run history"]);
+  });
+
+  it("says Cloud only or Self-hosted only when a row is off in the whole view but on in the other", () => {
+    expect(viewCells([false, true, false], "self-hosted")).toEqual({ only: "Cloud only" });
+    expect(viewCells([true, false, true], "cloud")).toEqual({ only: "Self-hosted only" });
+    expect(viewCells([false, true, true], "self-hosted")).toEqual({ cells: [false, true] });
+    expect(viewCells([false, false, true], "cloud")).toEqual({ only: "Self-hosted only" });
+    expect(viewCells(["Unlimited", "Credits", "Unlimited"], "cloud")).toEqual({ cells: ["Credits"] });
+  });
+
+  it("switches between Cloud and Self-hosted with a click or the arrow keys, and keeps the view in the address", () => {
+    render(<PricingTop />);
+    const list = screen.getByRole("tablist", { name: "Where it runs" });
+    const [cloud, self] = within(list).getAllByRole("tab");
+    expect(cloud).toHaveAttribute("aria-selected", "true");
+    const table = () => screen.getByRole("table", { name: "What each edition includes" });
+    expect(within(table()).getByRole("row", { name: /Read and change the code/ })).toHaveTextContent("Self-hosted only");
+
+    fireEvent.click(self!);
+    expect(self).toHaveAttribute("aria-selected", "true");
+    expect(window.location.search).toBe("?view=self-hosted");
+    expect(Array.from(table().querySelectorAll("thead th")).map((c) => c.textContent)).toEqual(["Feature", "Community", PAID_NAME]);
+    expect(within(table()).getByRole("row", { name: /We run it for you/ })).toHaveTextContent("Cloud only");
+    expect(within(table()).getByRole("row", { name: /^Approvals/ })).toHaveTextContent(/Not included.*Included/);
+
+    fireEvent.keyDown(self!, { key: "ArrowRight" });
+    expect(cloud).toHaveAttribute("aria-selected", "true");
+    expect(cloud).toHaveFocus();
+    expect(window.location.search).toBe("");
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", "pt-tab-cloud");
   });
 });

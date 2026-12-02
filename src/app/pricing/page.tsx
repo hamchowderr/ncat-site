@@ -19,7 +19,7 @@ export default function PricingPage() {
   return (
     <>
       <PricingTop />
-      <PricingSections skip={["hero", "plans", "calc"]} />
+      <PricingSections skip={["hero", "plans", "clips", "agent", "calc", "get", "roadmap"]} />
     </>
   );
 }
