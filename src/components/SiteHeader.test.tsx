@@ -1,0 +1,67 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { SiteHeader } from "./SiteHeader";
+import { MENU } from "./menu";
+import { CASES } from "./sections/UseCases";
+import { DISCORD_URL, TALKS } from "@/lib/contact";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+
+// Chowderr 2026-12-02: the menu works like n8n's: groups in the menu, pages under them
+describe("Site header menu", () => {
+  it("has Product, Use cases and Resources groups, then Pricing as a plain link", () => {
+    render(<SiteHeader />);
+    const main = screen.getByRole("navigation", { name: "Main" });
+    expect(within(main).getAllByRole("button").map((b) => b.textContent)).toEqual(["Product", "Use cases", "Resources"]);
+    expect(within(main).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+  });
+
+  it("opens a group's cards on click, and Escape closes it and returns focus", () => {
+    render(<SiteHeader />);
+    const main = screen.getByRole("navigation", { name: "Main" });
+    const uses = within(main).getByRole("button", { name: "Use cases" });
+    fireEvent.click(uses);
+    expect(uses).toHaveAttribute("aria-expanded", "true");
+    const list = screen.getByRole("list", { name: "Use cases" });
+    expect(within(list).getAllByRole("link").map((a) => a.querySelector(".mm-name")?.textContent)).toEqual(CASES.map((c) => c.tab));
+    for (const a of within(list).getAllByRole("link")) expect(a.querySelector(".mm-line")?.textContent).not.toBe("");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(uses).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("list", { name: "Use cases" })).toBeNull();
+    expect(document.activeElement).toBe(uses);
+  });
+
+  it("opens one group at a time", () => {
+    render(<SiteHeader />);
+    const main = screen.getByRole("navigation", { name: "Main" });
+    fireEvent.click(within(main).getByRole("button", { name: "Product" }));
+    fireEvent.click(within(main).getByRole("button", { name: "Resources" }));
+    expect(within(main).getByRole("button", { name: "Product" })).toHaveAttribute("aria-expanded", "false");
+    const res = screen.getByRole("list", { name: "Resources" });
+    const hrefs = within(res).getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["/docs", DISCORD_URL, "/support", TALKS.summit, TALKS.kinn, "/about"]));
+  });
+
+  it("on a phone, the menu shows each group as a section that opens in place", () => {
+    render(<SiteHeader />);
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const phone = screen.getByRole("navigation", { name: "Menu" });
+    const groups = within(phone).getAllByRole("button");
+    expect(groups.map((b) => b.textContent)).toEqual(["Product", "Use cases", "Resources"]);
+    expect(within(phone).queryByRole("link", { name: /Features/ })).toBeNull();
+    fireEvent.click(groups[0]!);
+    expect(within(phone).getByRole("link", { name: /Features/ })).toHaveAttribute("href", "/#features");
+    expect(within(phone).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+  });
+
+  it("every page the menu names exists", () => {
+    for (const item of MENU.flatMap((g) => g.items)) {
+      if (!item.href.startsWith("/")) continue;
+      const path = item.href.split("#")[0]!.replace(/^\//, "");
+      const page = path ? join("src/app", path, "page.tsx") : "src/app/page.tsx";
+      expect(existsSync(page), item.href).toBe(true);
+    }
+  });
+});

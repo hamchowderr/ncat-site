@@ -651,8 +651,15 @@ test("the FAQ answers what you pay for when the editing engine is free", async (
 
 test("the About page is in the menu and tells the five chapters", async ({ page, isMobile }) => {
   await page.goto("/");
-  if (isMobile) await page.getByRole("button", { name: /menu/i }).click();
-  await page.getByRole("navigation", { name: isMobile ? "Menu" : "Main" }).getByRole("link", { name: "About" }).click();
+  if (isMobile) {
+    await page.getByRole("button", { name: "Menu" }).click();
+    const phone = page.locator("#mnav");
+    await phone.getByRole("button", { name: "Resources" }).click();
+    await phone.getByRole("link", { name: /^About/ }).click();
+  } else {
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Resources" }).click();
+    await page.getByRole("list", { name: "Resources" }).getByRole("link", { name: /^About/ }).click();
+  }
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator(".chapter")).toHaveCount(5);
   await page.locator(".chapter-shell").scrollIntoViewIfNeeded();
