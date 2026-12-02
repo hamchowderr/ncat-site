@@ -70,7 +70,7 @@ export function UseCasePage({ id }: { id: string }) {
             <ul className="uc-outs" aria-label="What comes out">
               {c.outputs.map((o) => (
                 <li key={o.label}>
-                  <span className={`case-shape ${o.shape}`} aria-hidden="true">
+                  <span className={`case-shape shape-${o.shape}`} aria-hidden="true">
                     <ShapeArt shape={o.shape} />
                   </span>
                   <span className="uc-out-label">{o.label}</span>

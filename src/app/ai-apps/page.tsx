@@ -38,18 +38,19 @@ const ROWS = [
   {
     title: "Ask in plain words",
     body: "Run an automation on your latest upload, ask how a run went, or see what is waiting for your review. The finished files come back as links, and play in the chat where the app supports it.",
-    asks: ["Run my captions automation on my latest upload.", "How did that run go?", "Is anything waiting for my review?"],
   },
   {
     title: "Build automations from the chat",
     body: "Describe an automation and the app saves it as a draft. Nothing runs until it is published, and it then runs on every new upload with plain editing steps, no AI on each video.",
-    asks: ["Build an automation that adds captions and a vertical crop to every new upload."],
   },
   {
     title: "It asks before it changes anything",
     body: "Before anything that changes, switches, starts, sends or decides something, the app asks you to confirm. It acts as you, in the one team you picked, and can't reach anything your account can't.",
   },
 ];
+
+/** Asks from the docs, shown together under the three rows. */
+const ASKS = ["Run my captions automation on my latest upload.", "How did that run go?", "Is anything waiting for my review?", "Build an automation that adds captions and a vertical crop to every new upload."];
 
 /** From one ask to finished files, as the docs describe a run. */
 const FLOW = ["You ask in your AI app", "It shows what it will do and asks you to confirm", "takewon runs the automation on your upload", "Clips wait in Review if the automation has an approval step", "The finished files come back as links"];
@@ -121,14 +122,12 @@ export default function AiAppsProductPage() {
               <li key={r.title}>
                 <h3>{r.title}</h3>
                 <p>{r.body}</p>
-                {r.asks && (
-                  <ul className="pp-asks">
-                    {r.asks.map((q) => (
-                      <li key={q}>&ldquo;{q}&rdquo;</li>
-                    ))}
-                  </ul>
-                )}
               </li>
+            ))}
+          </ul>
+          <ul className="pp-asks pp-asks-row" aria-label="Things to ask">
+            {ASKS.map((q) => (
+              <li key={q}>&ldquo;{q}&rdquo;</li>
             ))}
           </ul>
         </div>

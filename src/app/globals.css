@@ -2181,29 +2181,29 @@ fieldset[aria-invalid="true"] .pill span {
   color: #fff;
   background: linear-gradient(140deg, #5b3df5, #c026d3 60%, #f97316);
 }
-.case-shape.tall {
+.case-shape.shape-tall {
   width: 32px;
   height: 56px;
 }
-.case-shape.wide {
+.case-shape.shape-wide {
   width: 64px;
   height: 36px;
 }
-.case-shape.square {
+.case-shape.shape-square {
   width: 46px;
   height: 46px;
 }
-.case-shape.audio,
-.case-shape.doc,
-.case-shape.approve,
-.case-shape.edit {
+.case-shape.shape-audio,
+.case-shape.shape-doc,
+.case-shape.shape-approve,
+.case-shape.shape-edit {
   width: 46px;
   height: 46px;
   border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
 }
-.case-shape.approve {
+.case-shape.shape-approve {
   background: #e7f8ee;
   color: #15803d;
 }
@@ -6560,21 +6560,22 @@ body {
 .fp-own {
   padding: clamp(40px, 6vw, 80px) 0;
 }
+/* Open items, not boxes: text of different lengths leaves no empty box below or beside it. */
 .fp-cards {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 36px 32px;
+  align-items: start;
 }
 .fp-cards-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .fp-cards li {
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--panel);
+  padding-top: 18px;
+  border-top: 2px solid var(--accent-soft);
 }
 .fp-cards h3 {
   font-size: 1.05rem;
@@ -6624,8 +6625,12 @@ body {
 .pp-rows {
   margin-top: clamp(28px, 5vw, 56px);
 }
-.pp-rows .pp-asks li {
-  background: var(--bg, #fff);
+.pp-asks-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.pp-asks-row li {
   font-size: 15px;
 }
 .pp-connect {
@@ -6691,14 +6696,13 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  gap: 28px;
+  align-items: start;
 }
 .pp-flow li {
   counter-increment: flow;
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--panel);
   font-weight: 600;
+  line-height: 1.35;
 }
 .pp-flow li::before {
   content: counter(flow);
@@ -6761,43 +6765,44 @@ body {
   background: var(--panel);
   font-weight: 500;
 }
+/* One row per group: the name on the left, its tools as chips that wrap to fill the row. */
 .pp-tools {
   list-style: none;
-  margin: 0;
+  margin: 28px 0 0;
   padding: 0;
+}
+.pp-tools > li {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
 }
-.pp-tools > li {
-  grid-column: span 2;
-}
-.pp-tools > li:nth-child(n + 4) {
-  grid-column: span 3;
-}
-.pp-tools > li {
-  padding: 20px;
-  border-radius: 20px;
-  background: var(--panel);
+.pp-tools > li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 .pp-tools h3 {
   font-size: 1.1rem;
 }
 .pp-tools ul {
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: var(--soft);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.pp-tools ul li + li {
-  margin-top: 4px;
+.pp-tools ul li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 15px;
 }
 @media (max-width: 860px) {
-  .pp-tools {
+  .pp-tools > li {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .pp-tools > li,
-  .pp-tools > li:nth-child(n + 4) {
-    grid-column: auto;
+    gap: 12px;
   }
 }
 
@@ -7220,20 +7225,20 @@ body {
     line-height: 1.25;
   }
   .case-card-outs .case-shape,
-  .case-card-outs .case-shape.square,
-  .case-card-outs .case-shape.audio,
-  .case-card-outs .case-shape.doc,
-  .case-card-outs .case-shape.approve,
-  .case-card-outs .case-shape.edit {
+  .case-card-outs .case-shape.shape-square,
+  .case-card-outs .case-shape.shape-audio,
+  .case-card-outs .case-shape.shape-doc,
+  .case-card-outs .case-shape.shape-approve,
+  .case-card-outs .case-shape.shape-edit {
     width: 28px;
     height: 28px;
     border-radius: 7px;
   }
-  .case-card-outs .case-shape.tall {
+  .case-card-outs .case-shape.shape-tall {
     width: 20px;
     height: 34px;
   }
-  .case-card-outs .case-shape.wide {
+  .case-card-outs .case-shape.shape-wide {
     width: 36px;
     height: 22px;
   }
