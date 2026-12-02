@@ -14,7 +14,7 @@ describe("Footer", () => {
     expect(bottom.querySelector(".foot-copy")).toHaveTextContent(`© ${new Date().getFullYear()} takewon`);
     expect(bottom.querySelector("ul[aria-label=Community]")).not.toBeNull();
     const legal = Array.from(screen.getByRole("navigation", { name: "Legal" }).querySelectorAll("a")).map((a) => a.textContent);
-    expect(legal).toEqual(["Privacy", "Terms", "Licence", "Report a vulnerability"]);
+    expect(legal).toEqual(["Privacy", "Terms", "Licence"]);
   });
 
 
@@ -47,8 +47,8 @@ describe("Footer", () => {
     expect(icon.querySelector("svg")).toHaveAttribute("fill", "#5865F2");
     const company = screen.getByRole("navigation", { name: "Company" });
     const labels = Array.from(company.querySelectorAll("a")).map((a) => a.textContent);
-    expect(labels).toEqual(["About", "Support", "Discord community", "Contact"]);
-    expect(screen.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", DISCORD_URL);
+    expect(labels).toEqual(["About", "Support", "Discord", "Contact"]);
+    expect(screen.getByRole("link", { name: /^Discord$/ })).toHaveAttribute("href", DISCORD_URL);
   });
 
   it("has a Contact link that emails the takewon address", () => {
@@ -155,11 +155,13 @@ describe("Early access close", () => {
 });
 
 describe("Footer licence links", () => {
-  it("links to the code on GitHub and to the licence page", () => {
+  // Chowderr 2026-12-02: the GitHub icon is the code link; no "Code on GitHub" text link, no vulnerability link
+  it("reaches the code through the GitHub icon only, and links to the licence page", () => {
     render(<Footer />);
-    expect(screen.getByRole("link", { name: "Code on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(screen.getByRole("link", { name: "takewon on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(screen.queryByRole("link", { name: "Code on GitHub" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /vulnerability/i })).toBeNull();
     expect(screen.getByRole("link", { name: "Licence" })).toHaveAttribute("href", "/licence");
-    expect(screen.getByRole("link", { name: "Report a vulnerability" })).toHaveAttribute("href", `${CODE_URL}/security/advisories/new`);
   });
 });
 

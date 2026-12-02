@@ -990,7 +990,7 @@ test("the takewon Discord is in the footer and on the support page, with Discord
   const icon = foot.getByRole("link", { name: "Join the takewon Discord" });
   await expect(icon).toHaveAttribute("href", invite);
   await expect(icon.locator("svg")).toBeVisible();
-  await expect(foot.getByRole("link", { name: "Discord community" })).toHaveAttribute("href", invite);
+  await expect(foot.getByRole("link", { name: "Discord", exact: true })).toHaveAttribute("href", invite);
 
   await page.goto("/support");
   const join = page.locator("main").getByRole("link", { name: "Join the takewon Discord" });

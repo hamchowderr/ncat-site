@@ -17,7 +17,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Questions", href: "/#faq" },
       { label: "Docs", href: "/docs" },
       { label: "Use from AI apps", href: "/docs/ai-apps" },
-      { label: "Code on GitHub", href: CODE_URL },
     ],
   },
   {
@@ -32,7 +31,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Support", href: "/support" },
-      { label: "Discord community", href: DISCORD_URL },
+      { label: "Discord", href: DISCORD_URL },
       { label: "Contact", href: CONTACT_HREF },
     ],
   },
@@ -42,7 +41,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Licence", href: "/licence" },
-      { label: "Report a vulnerability", href: `${CODE_URL}/security/advisories/new` },
     ],
   },
 ];
