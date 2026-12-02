@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Briefcase, Code, Compass, Files, HardDrive, KeyRound, MessagesSquare, Server, Timer, Users } from "lucide-react";
+import { Briefcase, Check, Clock, Code, Compass, Files, HardDrive, KeyRound, MessagesSquare, Plus, Server, Timer, Undo2, UserRound, Users } from "lucide-react";
 import { ProductHero, ProductMore, productMetadata } from "@/components/ProductPage";
 import { FeaturePart, type PartItem } from "@/components/product/FeaturePart";
 import { AROUND_TILES, ALSO } from "@/components/sections/AroundTheClip";
@@ -7,7 +7,7 @@ import { EarlyAccess } from "@/components/sections/EarlyAccess";
 import { FeatureItems, type FeatureItem } from "@/components/sections/FeatureItems";
 import { FEATURE_ROWS } from "@/components/sections/Features";
 import { BrandIcon, FileLogo } from "@/components/brand/Logo";
-import { siBackblaze, siCloudflare, siDigitalocean, siMinio } from "simple-icons";
+import { siAnthropic, siApple, siBackblaze, siCloudflare, siDigitalocean, siGithub, siGoogle, siHetzner, siHostinger, siMinio, siOpenrouter } from "simple-icons";
 
 const PATH = "/features";
 const LEDE =
@@ -46,28 +46,72 @@ const PARTS = [
 
 const icon = "size-5 stroke-[1.5]";
 
-/** Yours to keep: the facts n8n puts under Govern, said for takewon. */
-/** The storage services named under "Your own storage", each in its own published logo. */
-function StorageLogos() {
-  const mark = "flex size-6 items-center justify-center [&_svg]:size-6 [&_img]:h-6 [&_img]:w-auto";
+/** A row of named logos under an item, each in the company's own published mark. */
+function LogoRow({ marks }: { marks: { name: string; mark: React.ReactNode }[] }) {
   return (
     <span className="mt-2 flex flex-wrap items-center gap-4">
-      <span role="img" aria-label="Cloudflare R2" title="Cloudflare R2" className={mark}><BrandIcon icon={siCloudflare} /></span>
-      <span role="img" aria-label="AWS S3" title="AWS S3" className={mark}><FileLogo name="aws" /></span>
-      <span role="img" aria-label="DigitalOcean Spaces" title="DigitalOcean Spaces" className={mark}><BrandIcon icon={siDigitalocean} /></span>
-      <span role="img" aria-label="Backblaze B2" title="Backblaze B2" className={mark}><BrandIcon icon={siBackblaze} /></span>
-      <span role="img" aria-label="MinIO" title="MinIO" className={mark}><BrandIcon icon={siMinio} /></span>
+      {marks.map((m) => (
+        <span key={m.name} role="img" aria-label={m.name} title={m.name} className="flex size-6 items-center justify-center [&_svg]:size-6 [&_img]:h-6 [&_img]:w-auto">
+          {m.mark}
+        </span>
+      ))}
     </span>
   );
 }
 
+/** Small chips showing what a reviewer sees: approve, send back, and the time limit. */
+function ApprovalChips() {
+  const chip = "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[var(--ink)]";
+  return (
+    <span className="mt-2 flex flex-wrap items-center gap-2">
+      <span className={chip}><Check className="size-4 text-[var(--accent)]" aria-hidden="true" />Approve</span>
+      <span className={chip}><Undo2 className="size-4 text-[var(--accent)]" aria-hidden="true" />Send Back</span>
+      <span className={chip}><Clock className="size-4 text-[var(--accent)]" aria-hidden="true" />Time Limit</span>
+    </span>
+  );
+}
+
+/** A small group of people: as many members, in as many teams, as you like. */
+function TeamFaces() {
+  return (
+    <span className="mt-2 flex items-center" aria-hidden="true">
+      {["#efecff", "#e5f5ee", "#fdeee6", "#ffffff"].map((bg, i) => (
+        <span key={bg} className="-ml-2 flex size-8 items-center justify-center rounded-full ring-2 ring-[#edf2fb] first:ml-0" style={{ background: bg }}>
+          {i < 3 ? <UserRound className="size-4 text-[var(--accent-ink)]" /> : <Plus className="size-4 text-[var(--accent-ink)]" />}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Yours to keep: the facts n8n puts under Govern, said for takewon. */
 const OWN: FeatureItem[] = [
-  { icon: <Server className={icon} />, title: "Runs where you choose", body: "On your own computer, or on a server you own. The machine running it must be on for automations to run." },
-  { icon: <HardDrive className={icon} />, title: "Your own storage", body: "Every upload and every finished file is filed in your bucket: Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2 or MinIO.", extra: <StorageLogos /> },
-  { icon: <Code className={icon} />, title: "Source-available", body: "Anyone can read the code, and an owned copy can be changed and run for your own business." },
-  { icon: <KeyRound className={icon} />, title: "Your own model key", body: "The agent runs on your Anthropic key, and plain editing steps use no AI at all." },
-  { icon: <Users className={icon} />, title: "Team members and teams", body: "With the licence key, invite as many people as you like and run more than one team." },
-  { icon: <Timer className={icon} />, title: "Approvals with a time limit", body: "Ask named teammates to approve a step, and decide what happens if nobody answers in time." },
+  {
+    icon: <Server className={icon} />,
+    title: "Runs where you choose",
+    body: "On your own computer, or on a server you own. The machine running it must be on for automations to run.",
+    extra: <LogoRow marks={[{ name: "Mac", mark: <BrandIcon icon={siApple} mono /> }, { name: "Windows", mark: <FileLogo name="windows" /> }, { name: "Hostinger", mark: <BrandIcon icon={siHostinger} /> }, { name: "Hetzner", mark: <BrandIcon icon={siHetzner} /> }]} />,
+  },
+  {
+    icon: <HardDrive className={icon} />,
+    title: "Your own storage",
+    body: "Every upload and every finished file is filed in your bucket: Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2 or MinIO.",
+    extra: <LogoRow marks={[{ name: "Cloudflare R2", mark: <BrandIcon icon={siCloudflare} /> }, { name: "AWS S3", mark: <FileLogo name="aws" /> }, { name: "DigitalOcean Spaces", mark: <BrandIcon icon={siDigitalocean} /> }, { name: "Backblaze B2", mark: <BrandIcon icon={siBackblaze} /> }, { name: "MinIO", mark: <BrandIcon icon={siMinio} /> }]} />,
+  },
+  {
+    icon: <Code className={icon} />,
+    title: "Source-available",
+    body: "Anyone can read the code, and an owned copy can be changed and run for your own business.",
+    extra: <LogoRow marks={[{ name: "GitHub", mark: <BrandIcon icon={siGithub} mono /> }]} />,
+  },
+  {
+    icon: <KeyRound className={icon} />,
+    title: "Your own AI model",
+    body: "Use a key from Anthropic, OpenAI or Google, or one gateway key such as OpenRouter. On a copy you run yourself, you can sign in with your ChatGPT plan instead. Plain editing steps use no AI at all.",
+    extra: <LogoRow marks={[{ name: "Anthropic", mark: <BrandIcon icon={siAnthropic} /> }, { name: "ChatGPT", mark: <FileLogo name="chatgpt" /> }, { name: "Google", mark: <BrandIcon icon={siGoogle} /> }, { name: "OpenRouter", mark: <BrandIcon icon={siOpenrouter} /> }]} />,
+  },
+  { icon: <Users className={icon} />, title: "Team members and teams", body: "With the licence key, invite as many people as you like and run more than one team.", extra: <TeamFaces /> },
+  { icon: <Timer className={icon} />, title: "Approvals with a time limit", body: "Ask named teammates to approve a step, and decide what happens if nobody answers in time.", extra: <ApprovalChips /> },
 ];
 
 const ALSO_ICONS: Record<string, React.ReactNode> = {
