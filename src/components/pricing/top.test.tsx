@@ -30,6 +30,9 @@ describe("pricing top", () => {
     // Chowderr 2026-12-01: the desktop app opens a hosted takewon too
     expect(rows["The desktop app for Mac, Windows and Linux"]).toEqual([true, true, true]);
     expect(rows["Every editing step"]).toEqual([true, true, true]);
+    // only what a user can see in the app today (checked 2026-12-02): no two-factor setup, no run search
+    expect(Object.keys(rows)).not.toContain("Two-factor sign-in");
+    expect(Object.keys(rows)).not.toContain("Search run history");
     expect(rows["Webhooks in and out"]).toEqual([true, true, true]);
     expect(rows["Use it from AI apps through the MCP server"]).toEqual([true, true, true]);
   });
@@ -51,14 +54,14 @@ describe("pricing top", () => {
 
   it("marks exactly the features the app's licence package sells as paid, and its registered ones as a free key", () => {
     // takewon packages/license: PAID_FEATURES sharing, team_projects, approvals, client_review;
-    // REGISTERED_FEATURES automation_folders, run_history_search
+    // REGISTERED_FEATURES automation_folders, run_history_search (no search screen in the app yet, so not listed)
     const rows = EDITION_TABLE.flatMap((g) => g.rows);
     const paid = rows.filter((r) => r[1] === false && r[2] === true && r[3] === true).map((r) => r[0]);
     expect(paid).toEqual(["More than one team", "Approvals", "Client review"]);
     const members = rows.find((r) => r[0] === "Members in a team")!;
     expect(members.slice(1)).toEqual(["Just you", "Any number", "Any number"]);
     const registered = rows.filter((r) => r[1] === "Free key, coming").map((r) => r[0]);
-    expect(registered).toEqual(["Folders for automations", "Search run history"]);
+    expect(registered).toEqual(["Folders for automations"]);
   });
 
   it("says Cloud only or Self-hosted only when a row is off in the whole view but on in the other", () => {

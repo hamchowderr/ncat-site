@@ -135,8 +135,8 @@ export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] 
   {
     group: "Security",
     rows: [
-      ["Two-factor sign-in", true, true, true],
-      ["AI spend limits", true, true, true],
+      ["An AI spend limit for each run", true, true, true],
+      ["Your own AI key, kept for your team", true, true, true],
     ],
   },
   {
@@ -145,7 +145,6 @@ export const EDITION_TABLE: { group: string; rows: [string, Cell, Cell, Cell][] 
       ["A step log for every run", true, true, true],
       ["Alerts when a run fails", true, true, true],
       ["Test a step on its own", true, true, true],
-      ["Search run history", "Free key, coming", true, true],
     ],
   },
   {
