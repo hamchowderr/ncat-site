@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const blob = vi.hoisted(() => ({ put: vi.fn(), head: vi.fn() }));
-vi.mock("@vercel/blob", () => ({ put: blob.put, head: blob.head }));
+vi.mock("@vercel/blob", () => ({ put: blob.put, head: blob.head, get: vi.fn(), list: vi.fn() }));
 const bot = vi.hoisted(() => ({ checkBotId: vi.fn(async () => ({ isBot: false })) }));
 vi.mock("botid/server", () => bot);
 import { forgetSignUps } from "@/lib/guard";
@@ -70,6 +70,27 @@ describe("POST /api/early-access", () => {
     const res = await post(valid);
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
+  });
+
+  it("keeps a sign-up the app missed marked for sending again", async () => {
+    vi.stubEnv("TOSEND_API_KEY", "");
+    vi.stubEnv("BLOB_READ_WRITE_TOKEN", "token");
+    vi.stubEnv("TAKEWON_BETA_URL", "https://gone.example/beta/apply");
+    vi.stubEnv("BETA_SIGNUP_SECRET", "shared-secret-for-tests");
+    fetchMock.mockImplementation(async () => { throw new TypeError("fetch failed"); });
+    const res = await post(valid);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(JSON.parse(blob.put.mock.calls[0][1])).toMatchObject({ email: "ava@studio.co", inApp: false });
+  });
+
+  it("marks a sign-up the app took", async () => {
+    vi.stubEnv("TOSEND_API_KEY", "");
+    vi.stubEnv("BLOB_READ_WRITE_TOKEN", "token");
+    vi.stubEnv("TAKEWON_BETA_URL", "https://app.example/beta/apply");
+    vi.stubEnv("BETA_SIGNUP_SECRET", "shared-secret-for-tests");
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ outcome: "ok" }), { status: 200 }));
+    await post(valid);
+    expect(JSON.parse(blob.put.mock.calls[0][1])).toMatchObject({ inApp: true });
   });
 
   it("leaves the news box off unless it was ticked", async () => {
