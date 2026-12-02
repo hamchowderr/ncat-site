@@ -16,13 +16,13 @@ const LIVE = [
   "Beta",
   "One-time purchase",
   "takewon and the cohort come together as one purchase.",
-  "Join the beta",
+  "Join the Beta",
   ...SELF,
   "Hosted",
   "Credits",
   "Details coming",
   "Don’t want to run it yourself? We run it for you.",
-  "Tell me you’re interested",
+  "Tell Me You’re Interested",
   ...HOSTED,
   "social-clips",
   "Free",
@@ -45,7 +45,7 @@ describe("pricing page", () => {
     for (const line of LIVE) expect(text, line).toContain(norm(line));
     // the beta form and the email route are still there
     expect(container.querySelector("#early")).not.toBeNull();
-    expect(screen.getAllByRole("link", { name: "Join the beta" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Join the Beta" }).length).toBeGreaterThan(0);
   });
 
   it("after the founding offer ended, shows only the list price and no ended date, never struck through", () => {
@@ -121,7 +121,7 @@ describe("pricing page", () => {
   it("offers the free Community edition first, with a link to the code", () => {
     const { container } = render(<PricingSections />);
     expect(RUNGS[0]!.name).toBe("Community edition");
-    expect(container.querySelector(`a.pr-rung-link[href="${CODE_URL}"]`)).toHaveTextContent("Get the code on GitHub");
+    expect(container.querySelector(`a.pr-rung-link[href="${CODE_URL}"]`)).toHaveTextContent("Get the Code on GitHub");
   });
 
   it("answers where beta testers run it in the owner's words, with no bare No", () => {

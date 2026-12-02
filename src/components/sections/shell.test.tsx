@@ -62,7 +62,7 @@ describe("Engine and shell", () => {
   });
 });
 
-describe("Use cases", () => {
+describe("Use Cases", () => {
   it("has a tab for people editing with AI on their own computer", () => {
     render(<UseCases />);
     fireEvent.click(screen.getByRole("tab", { name: "Editing With AI" }));

@@ -47,7 +47,7 @@ export const metadata: Metadata = productMetadata("Install on your computer", LE
 export default function InstallProductPage() {
   return (
     <>
-      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} second={{ label: "Read the install guide", href: "/docs/install" }} />
+      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} second={{ label: "Read the Install Guide", href: "/docs/install" }} />
 
       <section data-clip="Ways" className="uc-out" aria-labelledby="pp-ways-title">
         <div className="wrap">
@@ -134,7 +134,7 @@ export default function InstallProductPage() {
           </p>
           <div className="uc-ctas">
             <Link className="btn" href="/docs/editions">
-              Compare editions
+              Compare Editions
             </Link>
           </div>
         </div>

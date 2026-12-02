@@ -14,7 +14,7 @@ const EDITIONS: [string, string, string][] = [
   ["Price", "Free", "One-time purchase"],
   ["Licence key", "None", "The paid licence key"],
   ["Every editing step, automations, webhooks and the agent", "Yes", "Yes"],
-  ["Use from AI apps", "Yes", "Yes"],
+  ["Use from AI Apps", "Yes", "Yes"],
   ["An approval step before a run goes on", "Yes", "Yes"],
   ["People per team", "One", "As many as you like"],
   ["More than one team", "No", "Yes"],

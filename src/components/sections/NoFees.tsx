@@ -48,7 +48,7 @@ export function NoFees() {
               <li>One price whatever the size of your team</li>
             </ul>
             <Link className="btn ghost" href="/pricing">
-              See pricing
+              See Pricing
             </Link>
           </Reveal>
           <div className="compare" aria-label="How the usual stack is billed compared with takewon">

@@ -37,7 +37,7 @@ export function NewsletterBox({ url = newsSignupUrl() }: { url?: string | null }
         <form onSubmit={send} noValidate>
           <div className="news-row">
             <label htmlFor="news-email" className="news-label">
-              Email address
+              Email Address
             </label>
             <input
               id="news-email"

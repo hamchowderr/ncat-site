@@ -38,15 +38,15 @@ describe("Hero", () => {
     expect(document.querySelector(".hero-sub")).toHaveTextContent(/Pick a ready-made automation and switch it on/);
     expect(screen.queryByText(/ready to switch on/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Caption every new upload" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Join the beta" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toBeInTheDocument();
   });
 });
 
 describe("HeroStage", () => {
   it("opens on an automation running by itself, with building your own last", () => {
     render(<HeroStage />);
-    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["It runs by itself", "Review", "Outputs", "Or build your own"]);
-    expect(screen.getByRole("tab", { name: "It runs by itself" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["It Runs by Itself", "Review", "Outputs", "Or Build Your Own"]);
+    expect(screen.getByRole("tab", { name: "It Runs by Itself" })).toHaveAttribute("aria-selected", "true");
   });
 
   it("plays a real recording for each tab and moves with the arrow keys", () => {
@@ -251,7 +251,7 @@ describe("the ask straight after the scene", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Use AI once. Every recording after that runs by itself.");
     expect(container.querySelector("p")).toHaveTextContent("Build your content factory once");
     expect(container.querySelector("p")).toHaveTextContent("runs on your own computer or a server you own");
-    expect(screen.getByRole("link", { name: "Join the beta" })).toHaveAttribute("href", "#early");
+    expect(screen.getByRole("link", { name: "Join the Beta" })).toHaveAttribute("href", "#early");
     expect(container.textContent).not.toMatch(/Set it up once|no server required/i);
   });
 
@@ -269,10 +269,10 @@ describe("use cases from the newer features", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Coaches" }));
     let panel = screen.getByRole("tabpanel");
     expect(panel).toHaveTextContent("Zoom, Google Meet or Microsoft Teams");
-    expect(panel).toHaveTextContent("Best moments as vertical clips");
+    expect(panel).toHaveTextContent("Best Moments as Vertical Clips");
     fireEvent.click(screen.getByRole("tab", { name: "Webinars" }));
     panel = screen.getByRole("tabpanel");
-    expect(panel).toHaveTextContent("Clips that follow the speaker");
-    expect(panel).toHaveTextContent("Posts planned on the calendar");
+    expect(panel).toHaveTextContent("Clips That Follow the Speaker");
+    expect(panel).toHaveTextContent("Posts Planned on the Calendar");
   });
 });

@@ -33,7 +33,7 @@ const STEPS: { step: string; video: string }[] = [
 
 const TONES = ["#efecff", "#e5f5ee", "#e6f0fc", "#fdeee6", "#efecff"];
 
-export const metadata: Metadata = productMetadata("How it works", LEDE, PATH);
+export const metadata: Metadata = productMetadata("How It Works", LEDE, PATH);
 
 export default function HowItWorksPage() {
   return (

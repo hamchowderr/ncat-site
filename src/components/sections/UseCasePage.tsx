@@ -40,7 +40,7 @@ export function UseCasePage({ id }: { id: string }) {
             <span className="uc-eyebrow-icon" aria-hidden="true" inert>
               <Icon size={18} />
             </span>
-            <Link href="/use-cases">Use cases</Link>
+            <Link href="/use-cases">Use Cases</Link>
             <span aria-hidden="true">/</span>
             {c.tab}
           </p>
@@ -48,10 +48,10 @@ export function UseCasePage({ id }: { id: string }) {
           <p className="uc-lede">{c.body}</p>
           <div className="uc-ctas">
             <Link className="btn dark" href="#early">
-              Join the beta
+              Join the Beta
             </Link>
             <Link className="btn" href="/pricing">
-              See pricing
+              See Pricing
             </Link>
           </div>
         </div>

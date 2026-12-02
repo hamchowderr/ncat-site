@@ -46,14 +46,14 @@ export function Hero() {
                 {TRIAL_LABEL}
               </a>
               <a className="btn ghost" href="#early">
-                Join the beta
+                Join the Beta
               </a>
               <span className="hero-note">{TRIAL_NOTE}</span>
             </>
           ) : (
             <>
               <a className="btn primary" href="#early">
-                Join the beta
+                Join the Beta
               </a>
             </>
           )}

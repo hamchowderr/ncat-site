@@ -13,11 +13,11 @@ export function AcademySoon() {
         <div className="uc-ctas">
           {news && (
             <Link className="btn dark" href="#news-title">
-              Get news when it opens
+              Get News When It Opens
             </Link>
           )}
           <Link className={news ? "btn" : "btn dark"} href="#early">
-            Join the beta
+            Join the Beta
           </Link>
         </div>
       </div>

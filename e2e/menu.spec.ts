@@ -7,12 +7,12 @@ test("the Use cases menu opens its cards and a card opens that group's page", as
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
     const phone = page.locator("#mnav");
-    await phone.getByRole("button", { name: "Use cases" }).click();
+    await phone.getByRole("button", { name: "Use Cases" }).click();
     await phone.getByRole("link", { name: /Podcast Teams/ }).click();
   } else {
-    const uses = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Use cases" });
+    const uses = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Use Cases" });
     await uses.hover();
-    const cards = page.getByRole("list", { name: "Use cases" });
+    const cards = page.getByRole("list", { name: "Use Cases" });
     await expect(cards).toBeVisible();
     await expect(cards.getByRole("link")).toHaveCount(7);
     await cards.getByRole("link", { name: /Podcast Teams/ }).click();
@@ -47,7 +47,7 @@ test("the phone menu never scrolls sideways and each section opens in place", as
   await page.goto("/");
   await page.getByRole("button", { name: "Menu" }).click();
   const phone = page.locator("#mnav");
-  for (const g of ["Product", "Use cases", "Resources"]) {
+  for (const g of ["Product", "Use Cases", "Resources"]) {
     const b = phone.getByRole("button", { name: g });
     await b.click();
     await expect(b).toHaveAttribute("aria-expanded", "true");

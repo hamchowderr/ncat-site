@@ -174,7 +174,7 @@ export function TimelineBar() {
           </a>
         ) : (
           <Link className="tl-cta" href={betaHref}>
-            Join the beta
+            Join the Beta
           </Link>
         )}
       </div>

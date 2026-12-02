@@ -86,7 +86,7 @@ export function MidCta() {
             fee for each video.
           </p>
           <a className="btn primary" href="#early">
-            Join the beta
+            Join the Beta
           </a>
         </div>
       </div>

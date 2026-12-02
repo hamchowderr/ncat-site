@@ -62,7 +62,7 @@ for (const phone of PHONES) {
       await ANSWERS[i](form);
       if (i < ANSWERS.length - 1) await form.getByRole("button", { name: "Next" }).click();
     }
-    await expect(form.getByRole("button", { name: "Join the beta" })).toBeVisible();
+    await expect(form.getByRole("button", { name: "Join the Beta" })).toBeVisible();
     await context.close();
   });
 }
