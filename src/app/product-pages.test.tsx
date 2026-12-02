@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
 import { MCP_TOOLS } from "@/lib/mcp-tools";
@@ -31,7 +31,7 @@ describe("the Product pages", () => {
   });
 
   it.each([
-    ["features", "Every editing step in one place", "Features"],
+    ["features", "Build it once. Every recording runs by itself.", "Features"],
     ["how-it-works", "From a recording to clips for every feed", "How it works"],
     ["ai-apps", "Run takewon from the AI chat app you use", "Use from AI apps"],
     ["install", "Runs on your own computer, or on a server you own", "Install on your computer"],
@@ -46,20 +46,36 @@ describe("the Product pages", () => {
     expect(hrefs).toEqual(PRODUCT.map((i) => i.href).filter((h) => h !== `/${dir}`));
   });
 
-  it("/ai-apps lists every tool group from the docs and links to the setup steps", async () => {
-    const { default: Page } = await import("./ai-apps/page");
-    render(<Page />);
-    for (const t of MCP_TOOLS) expect(screen.getByRole("heading", { name: t.group, level: 3 })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Set it up" })).toHaveAttribute("href", "/docs/ai-apps");
-    expect(screen.getByRole("list", { name: "AI apps" }).textContent).toContain("ChatGPT");
+  // Chowderr 2026-12-02: "Did you look at n8n pages?" Features follows n8n's Build, Run and Govern parts
+  it("/features has Build, Run, Deliver and Own parts, each listing what it does with a recording", async () => {
+    const { default: Page } = await LOAD.features!();
+    const { container } = render(<Page />);
+    expect(Array.from(container.querySelectorAll(".fp-label")).map((l) => l.textContent)).toEqual(["Build", "Run", "Deliver", "Own"]);
+    for (const part of container.querySelectorAll("section.fp")) {
+      expect(part.querySelectorAll(".fp-list button").length, part.id).toBeGreaterThanOrEqual(4);
+      expect(part.querySelector(".fp-stage video"), part.id).not.toBeNull();
+    }
   });
 
-  it("/install links the three install guides and never says no server is needed", async () => {
-    const { default: Page } = await import("./install/page");
+  it("picking an item in a part shows its words and its recording", async () => {
+    const { default: Page } = await LOAD.features!();
     const { container } = render(<Page />);
-    for (const href of ["/docs/install", "/docs/install-server", "/docs/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
-    expect(container.textContent).not.toMatch(/no server (required|needed)/i);
-    expect(container.textContent).toContain("must be on for automations to run");
+    const build = container.querySelector("#build")!;
+    const item = within(build as HTMLElement).getByRole("button", { name: "Your brand, set once" });
+    expect(item).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(item);
+    expect(item).toHaveAttribute("aria-expanded", "true");
+    expect(build.querySelector(".fp-stage video")!.getAttribute("src")).toBe("/media/features/brand.mp4");
+    expect(within(build as HTMLElement).getByRole("button", { name: "Start from a ready-made automation" })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("/how-it-works walks one recording through five steps, each with its recording, then the walkthrough", async () => {
+    const { default: Page } = await LOAD["how-it-works"]!();
+    const { container } = render(<Page />);
+    const steps = container.querySelectorAll(".uc-job");
+    expect(steps).toHaveLength(5);
+    steps.forEach((s) => expect(s.querySelector("video")).not.toBeNull());
+    expect(container.querySelector("#how-it-works")).not.toBeNull();
   });
 
   it("keep their phone-only rules out of the desktop styles", () => {

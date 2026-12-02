@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // Chowderr 2026-12-02: every item under Product has its own page
 const PAGES: [string, string, string][] = [
-  ["/features", "Every editing step in one place", "Features"],
+  ["/features", "Build it once. Every recording runs by itself.", "Features"],
   ["/how-it-works", "From a recording to clips for every feed", "How it works"],
   ["/ai-apps", "Run takewon from the AI chat app you use", "Use from AI apps"],
   ["/install", "Runs on your own computer, or on a server you own", "Install on your computer"],
@@ -32,3 +32,13 @@ for (const [path, , label] of PAGES) {
     await expect(page).toHaveURL(new RegExp(`${path}$`));
   });
 }
+
+test("on /features, picking an item shows its recording beside the list on a computer and under it on a phone", async ({ page, isMobile }) => {
+  await page.goto("/features");
+  const build = page.locator("#build");
+  await build.getByRole("button", { name: "Your brand, set once" }).click();
+  const video = isMobile ? build.locator(".fp-phone-stage video") : build.locator(".fp-stage video");
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("src", "/media/features/brand.mp4");
+  await expect(build.locator(isMobile ? ".fp-stage" : ".fp-phone-stage").first()).toBeHidden();
+});
