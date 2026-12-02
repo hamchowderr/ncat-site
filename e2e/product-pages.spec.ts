@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 const PAGES: [string, string, string][] = [
   ["/features", "Every editing step in one place", "Features"],
   ["/how-it-works", "From a recording to clips for every feed", "How it works"],
+  ["/ai-apps", "Run takewon from the AI chat app you use", "Use from AI apps"],
+  ["/install", "Runs on your own computer, or on a server you own", "Install on your computer"],
 ];
 
 for (const [path, h1] of PAGES) {
