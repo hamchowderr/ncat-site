@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/Reveal";
 import { AudioLines, BadgeCheck, FileText, Play, SquarePen } from "lucide-react";
 import { MovingIcon } from "@/components/MovingIcon";
@@ -137,10 +137,27 @@ function ShapeArt({ shape }: { shape: Shape }) {
 export function UseCases() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const section = useRef<HTMLElement>(null);
+
+  // The header's Use cases menu links to /#use-cases-<id>: open that group's tab and bring the section into view.
+  useEffect(() => {
+    const pick = () => {
+      const m = /^#use-cases-(.+)$/.exec(window.location.hash);
+      const i = m ? CASES.findIndex((x) => x.id === m[1]) : -1;
+      if (i < 0) return;
+      setActive(i);
+      // on a phone the groups are stacked cards: go to that card
+      const card = document.getElementById(`use-cases-${CASES[i]!.id}`);
+      (card?.offsetParent ? card : section.current)?.scrollIntoView({ block: "start" });
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
   const c = CASES[active];
   const CaseIcon = c.icon;
   return (
-    <section data-clip="Who" className="cases" id="use-cases" aria-labelledby="cases-title">
+    <section ref={section} data-clip="Who" className="cases" id="use-cases" aria-labelledby="cases-title">
       <div className="wrap">
         <Reveal className="sec-head">
           <h2 id="cases-title">Built for the people who were in the room</h2>
@@ -219,7 +236,7 @@ export function UseCases() {
           {CASES.map((x, i) => {
             const XIcon = x.icon;
             return (
-              <li key={x.id} className="case-card" style={{ "--i": i } as CSSProperties}>
+              <li key={x.id} id={`use-cases-${x.id}`} className="case-card" style={{ "--i": i } as CSSProperties}>
                 <div className="case-card-tab">
                   <span className="case-card-icon" aria-hidden="true" inert>
                     <XIcon size={16} />
