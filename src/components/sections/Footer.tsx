@@ -1,8 +1,9 @@
 import { CODE_URL, CONTACT_HREF, DISCORD_URL, TALKS } from "@/lib/contact";
 import Link from "next/link";
-import { siDiscord, siInstagram, siX } from "simple-icons";
+import { siDiscord, siGithub } from "simple-icons";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { BrandIcon, FileLogo } from "@/components/brand/Logo";
+import { BrandIcon } from "@/components/brand/Logo";
+import { FooterWordmark } from "@/components/FooterWordmark";
 import { NewsletterBox } from "@/components/NewsletterBox";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
@@ -46,16 +47,15 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   },
 ];
 
+/** Only takewon's own places: its Discord and its code. No personal accounts (Chowderr, 2026-12-02). */
 const SOCIAL = [
   { label: "Join the takewon Discord", href: DISCORD_URL, mark: <BrandIcon icon={siDiscord} /> },
-  { label: "Instagram", href: "https://www.instagram.com/hamchowderr", mark: <BrandIcon icon={siInstagram} /> },
-  { label: "X", href: "https://x.com/hamchowderr", mark: <BrandIcon icon={siX} /> },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/tylanmiller", mark: <FileLogo name="linkedin" size={18} /> },
-];
+  { label: "takewon on GitHub", href: CODE_URL, mark: <BrandIcon icon={siGithub} mono /> },
+]
 
 /**
  * The mark and motto on the left with product news on the right, four link columns under them,
- * and a bottom line with the copyright and the socials. On a phone the news box comes right after the mark.
+ * a bottom line with the copyright and the Discord and GitHub icons, then the name set huge, rising into view. On a phone the news box comes right after the mark.
  */
 export function Footer() {
   return (
@@ -86,7 +86,7 @@ export function Footer() {
           <p className="foot-copy">
             © {new Date().getFullYear()} takewon
           </p>
-          <ul className="foot-social" aria-label="Follow">
+          <ul className="foot-social" aria-label="Community">
             {SOCIAL.map((s) => (
               <li key={s.label}>
                 <a href={s.href} aria-label={s.label}>
@@ -97,6 +97,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <FooterWordmark />
     </footer>
   );
 }

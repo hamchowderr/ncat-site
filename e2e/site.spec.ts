@@ -426,7 +426,7 @@ test("the FAQ is one centred column with no boxes, and the footer fits the page"
   const foot = page.locator("footer.foot");
   await expect(foot.locator(".legal")).toHaveCount(0);
   await expect(foot).not.toContainText("demo data");
-  await expect(foot.getByRole("link", { name: "Instagram" })).toBeVisible();
+  await expect(foot.getByRole("link", { name: "takewon on GitHub" })).toBeVisible();
   expect(await page.evaluate(() => document.scrollingElement!.scrollWidth > innerWidth + 1)).toBe(false);
 });
 

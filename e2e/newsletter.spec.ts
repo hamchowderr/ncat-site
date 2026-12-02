@@ -57,3 +57,29 @@ test("the box sits on the right of the mark on a wide screen, and straight under
     expect(Math.abs(news.x + news.width - (wrap.x + wrap.width))).toBeLessThan(40);
   }
 });
+
+// Chowderr 2026-12-02: an animated footer; the name rises letter by letter and never widens the page
+test("the footer name rises into view and fits the page", async ({ page }) => {
+  await page.goto("/");
+  const word = page.getByTestId("foot-word");
+  await expect(word.locator(".foot-word-base > span").first()).toHaveCSS("opacity", "0");
+  await word.scrollIntoViewIfNeeded();
+  await expect(word).toHaveClass(/is-in/);
+  await expect(word.locator(".foot-word-base > span").last()).toHaveCSS("opacity", "1", { timeout: 4000 });
+  const vw = page.viewportSize()!.width;
+  const box = (await word.locator(".foot-word-base").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(vw);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(vw);
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("the footer name shows at once without moving", async ({ page }) => {
+    await page.goto("/");
+    const word = page.getByTestId("foot-word");
+    await expect(word).toHaveClass(/is-still/);
+    await expect(word.locator(".foot-word-base > span").first()).toHaveCSS("opacity", "1");
+    await expect(word).toHaveCSS("animation-name", "none");
+  });
+});

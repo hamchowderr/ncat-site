@@ -12,18 +12,31 @@ describe("Footer", () => {
     expect(container).not.toHaveTextContent("demo data");
     const bottom = container.querySelector(".foot-bottom")!;
     expect(bottom.querySelector(".foot-copy")).toHaveTextContent(`© ${new Date().getFullYear()} takewon`);
-    expect(bottom.querySelector("ul[aria-label=Follow]")).not.toBeNull();
+    expect(bottom.querySelector("ul[aria-label=Community]")).not.toBeNull();
     const legal = Array.from(screen.getByRole("navigation", { name: "Legal" }).querySelectorAll("a")).map((a) => a.textContent);
     expect(legal).toEqual(["Privacy", "Terms", "Licence", "Report a vulnerability"]);
   });
 
 
 
-  it("links to Chowderr's socials with their real marks", () => {
-    render(<Footer />);
-    const social = screen.getByRole("list", { name: "Follow" });
-    for (const name of ["Instagram", "X", "LinkedIn"]) expect(screen.getByRole("link", { name })).toBeInTheDocument();
-    expect(social.querySelectorAll("svg, img")).toHaveLength(4);
+  // Chowderr 2026-12-02: only the Discord and GitHub icons, no personal accounts
+  it("shows only the Discord and GitHub icons, and no personal accounts", () => {
+    const { container } = render(<Footer />);
+    const icons = screen.getByRole("list", { name: "Community" });
+    expect(Array.from(icons.querySelectorAll("a")).map((a) => a.getAttribute("aria-label"))).toEqual(["Join the takewon Discord", "takewon on GitHub"]);
+    expect(screen.getByRole("link", { name: "takewon on GitHub" })).toHaveAttribute("href", CODE_URL);
+    expect(icons.querySelectorAll("svg")).toHaveLength(2);
+    const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => /instagram\.com|x\.com|twitter\.com|linkedin\.com|hamchowderr(?!\/takewon)/.test(h))).toEqual([]);
+  });
+
+  it("ends with the name set huge, hidden from screen readers, rising when it comes into view", () => {
+    const { container } = render(<Footer />);
+    const word = container.querySelector(".foot-word")!;
+    expect(word).toHaveAttribute("aria-hidden", "true");
+    expect(word.querySelector(".foot-word-base")).toHaveTextContent(/^takewon$/);
+    expect(word.querySelectorAll(".foot-word-base > span")).toHaveLength(7);
+    expect(word.parentElement).toBe(container.querySelector("footer"));
   });
 
   it("links to the takewon Discord with Discord's own mark, beside the socials and under Company", () => {

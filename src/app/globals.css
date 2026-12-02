@@ -1677,6 +1677,84 @@ fieldset[aria-invalid="true"] .pill span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* The name set huge under the footer: letters rise in turn, a light follows the pointer */
+.foot:has(.foot-word) {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.foot-word {
+  --mx: 50%;
+  --my: 120%;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 4vw, 48px);
+  font: 800 clamp(64px, 17vw, 260px) / 0.8 var(--display);
+  font-stretch: 112%;
+  letter-spacing: -0.055em;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.foot-word {
+  position: relative;
+}
+.foot-word-base,
+.foot-word-glow {
+  display: flex;
+}
+.foot-word-base {
+  color: var(--panel-2);
+}
+.foot-word-glow {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  color: var(--accent);
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, 0.5) 12%, transparent 30%);
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, 0.5) 12%, transparent 30%);
+  pointer-events: none;
+}
+.foot-word-base > span,
+.foot-word-glow > span {
+  display: inline-block;
+  transform: translateY(70%);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease;
+}
+.foot-word.is-in span > span {
+  transform: none;
+  opacity: 1;
+}
+@property --mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 120%;
+}
+/* once the letters are up, a light sweeps across them; then it follows the pointer */
+.foot-word.is-in:not(.is-still) {
+  animation: foot-sweep 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.7s;
+}
+@keyframes foot-sweep {
+  from {
+    --mx: -10%;
+    --my: 55%;
+  }
+  to {
+    --mx: 110%;
+    --my: 55%;
+  }
+}
+.foot-word.is-still span > span {
+  transition: none;
+}
 /* Product news box in the footer: one line, an address and a button */
 .news {
   width: min(100%, 400px);
