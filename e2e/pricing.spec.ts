@@ -52,13 +52,14 @@ test("after the founding window closes, only the list price shows", async ({ pag
   await expect(page.locator(".pr-hero [role=timer]")).toHaveCount(0);
 });
 
+// Chowderr 2026-12-02: /pricing is short (editions, table, comparison, questions, beta form); the longer sections stay on the lab page
 /** What-you-get parts: tabs on a wide screen; on a phone each part opens under its own button. */
 function getParts(page: Page, isMobile: boolean) {
   return isMobile ? page.getByRole("list", { name: "What you get" }).getByRole("button") : page.getByRole("tablist", { name: "What you get" }).getByRole("tab");
 }
 
 test("what you get shows every part with its status, and picking one swaps the panel", async ({ page, isMobile }) => {
-  await page.goto("/pricing");
+  await page.goto("/pricing/lab");
   // nothing moves on by itself: the first part is still picked after a wait
   const tabs = getParts(page, isMobile);
   const picked = isMobile ? "aria-expanded" : "aria-selected";
@@ -116,11 +117,15 @@ test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("everything shows at once, nothing loops and recordings stay paused", async ({ page, isMobile }) => {
     await page.goto("/pricing");
-    for (const sel of [".pt h1", ".pr-stack-piece", ".pr-ticks li", ".pr-cmp-table tbody tr"]) {
+    for (const sel of [".pt h1", ".pr-ticks li", ".pt-table tbody tr", ".pr-cmp-table tbody tr"]) {
       const first = page.locator(sel).first();
       await first.scrollIntoViewIfNeeded();
       await expect(first).toHaveCSS("opacity", "1");
     }
+    await page.goto("/pricing/lab");
+    const piece = page.locator(".pr-stack-piece").first();
+    await piece.scrollIntoViewIfNeeded();
+    await expect(piece).toHaveCSS("opacity", "1");
     // the headline words are not blurred and the bill shows its final number
     expect(await page.locator(".pr-te-w").first().evaluate((e) => getComputedStyle(e).filter)).not.toMatch(/blur\([1-9]/);
     const playing = await page.evaluate(() => Array.from(document.querySelectorAll("video")).filter((v) => !v.paused).length);
@@ -146,9 +151,38 @@ test("the lab page switches each section between its variants and keeps the choi
 });
 
 test("what you get says your own copy runs through the desktop app, and lists brand kits", async ({ page }) => {
-  await page.goto("/pricing");
+  await page.goto("/pricing/lab");
   const text = norm(await page.locator("main").innerText());
   expect(text).toContain("through the desktop app");
   expect(text).toContain("Brand kits");
   expect(text).not.toContain("Your brand, set once");
+});
+
+test("/pricing keeps only the editions, the table, the comparison, the questions and the beta form", async ({ page }) => {
+  await page.goto("/pricing");
+  const parts = await page.locator("main [data-clip]").evaluateAll((els) => els.map((e) => e.getAttribute("data-clip")));
+  expect(parts).toEqual(["Pricing", "Compare", "FAQ", "Beta"]);
+  await expect(page.getByRole("tablist", { name: "What you get" })).toHaveCount(0);
+});
+
+// Chowderr 2026-12-02: a Cloud and Self-hosted switch on the table, like n8n's
+test("the table switches between Cloud and Self-hosted and a link keeps the view", async ({ page }) => {
+  await page.goto("/pricing");
+  const table = page.getByRole("table", { name: "What each edition includes" });
+  const switcher = page.getByRole("tablist", { name: "Where it runs" });
+  await expect(switcher.getByRole("tab", { name: "Cloud" })).toHaveAttribute("aria-selected", "true");
+  await expect(table.locator("thead th")).toHaveText(["Feature", "Hosted"]);
+  await expect(table.getByRole("row", { name: /Read and change the code/ })).toContainText("Self-hosted only");
+  await switcher.getByRole("tab", { name: "Self-hosted" }).click();
+  await expect(page).toHaveURL(/\?view=self-hosted$/);
+  await expect(table.locator("thead th")).toHaveText(["Feature", "Community", "Business"]);
+  await expect(table.getByRole("row", { name: /We run it for you/ })).toContainText("Cloud only");
+  await page.reload();
+  await expect(switcher.getByRole("tab", { name: "Self-hosted" })).toHaveAttribute("aria-selected", "true");
+  await expect(table.locator("thead th")).toHaveText(["Feature", "Community", "Business"]);
+  await switcher.getByRole("tab", { name: "Self-hosted" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(switcher.getByRole("tab", { name: "Cloud" })).toBeFocused();
+  await expect(page).toHaveURL(/\/pricing$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
