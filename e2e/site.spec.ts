@@ -754,10 +754,12 @@ test("every page writes takewon lowercase, in its text, labels, title and share 
   }
 });
 
-test("the footer's resources are only the two talks", async ({ page }) => {
+// Chowderr 2026-12-02: Docs belong under Resources, with the two talks
+test("the footer's resources are the docs, the questions and the two talks", async ({ page }) => {
   await page.goto("/");
   const links = page.getByRole("navigation", { name: "Resources" }).getByRole("link");
-  await expect(links).toHaveText(["Claude Code Creators Summit Talk", "The KINN Talk"]);
+  await expect(links).toHaveText(["Docs", "Use from AI apps", "Questions", "Claude Code Creators Summit Talk", "The KINN Talk"]);
+  await expect(page.getByRole("navigation", { name: "Product" }).getByRole("link")).toHaveText(["Features", "How it works", "Pricing", "Beta"]);
   for (const path of ["/", "/pricing", "/about"]) {
     await page.goto(path);
     expect(await page.locator('a[href*="Y8og6PdvJ3D4y9VjdHRMX1"], a[href*="luma"]').count(), path).toBe(0);

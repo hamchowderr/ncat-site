@@ -73,6 +73,23 @@ test("the footer name rises into view and fits the page", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(vw);
 });
 
+// Chowderr 2026-12-02: the light on the name changes through the social platforms' colours
+test("the light on the footer name keeps sweeping and changes through the platform colours", async ({ page }) => {
+  await page.goto("/");
+  const word = page.getByTestId("foot-word");
+  await word.scrollIntoViewIfNeeded();
+  await expect(word).toHaveCSS("animation-iteration-count", "infinite");
+  const glow = word.locator(".foot-word-glow");
+  await expect(glow).toHaveCSS("animation-name", "foot-platforms");
+  const seen = new Set<string>();
+  for (let i = 0; i < 8; i++) {
+    seen.add(await glow.evaluate((e) => getComputedStyle(e).color));
+    await page.waitForTimeout(600);
+  }
+  // TikTok then Instagram within the first few seconds
+  expect([...seen]).toEqual(expect.arrayContaining(["rgb(254, 44, 85)", "rgb(225, 48, 108)"]));
+});
+
 test.describe("with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("the footer name shows at once without moving", async ({ page }) => {
@@ -81,5 +98,6 @@ test.describe("with reduced motion", () => {
     await expect(word).toHaveClass(/is-still/);
     await expect(word.locator(".foot-word-base > span").first()).toHaveCSS("opacity", "1");
     await expect(word).toHaveCSS("animation-name", "none");
+    await expect(word.locator(".foot-word-glow")).toHaveCSS("animation-name", "none");
   });
 });

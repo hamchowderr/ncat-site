@@ -58,10 +58,16 @@ describe("Footer", () => {
 });
 
 describe("Footer resources", () => {
-  it("lists only the two talks: the Claude Code Creators Summit and The KINN", () => {
+  // Chowderr 2026-12-02: Docs belong under Resources; Product is only the product's own pages
+  it("lists the docs, the questions and the two talks, and keeps Product to the product pages", () => {
     render(<Footer />);
+    const product = Array.from(screen.getByRole("navigation", { name: "Product" }).querySelectorAll("a")).map((a) => a.textContent);
+    expect(product).toEqual(["Features", "How it works", "Pricing", "Beta"]);
     const links = Array.from(screen.getByRole("navigation", { name: "Resources" }).querySelectorAll("a"));
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Docs", "/docs"],
+      ["Use from AI apps", "/docs/ai-apps"],
+      ["Questions", "/#faq"],
       ["Claude Code Creators Summit Talk", TALKS.summit],
       ["The KINN Talk", TALKS.kinn],
     ]);

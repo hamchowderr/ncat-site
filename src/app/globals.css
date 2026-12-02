@@ -1677,7 +1677,7 @@ fieldset[aria-invalid="true"] .pill span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* The name set huge under the footer: letters rise in turn, a light follows the pointer */
+/* The name set huge under the footer: letters rise in turn, a light in platform colours crosses them */
 .foot:has(.foot-word) {
   padding-bottom: 0;
   overflow: hidden;
@@ -1711,8 +1711,8 @@ fieldset[aria-invalid="true"] .pill span {
   inset: 0;
   justify-content: center;
   color: var(--accent);
-  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, 0.5) 12%, transparent 30%);
-  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, rgba(0, 0, 0, 0.5) 12%, transparent 30%);
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, #000 8%, rgba(0, 0, 0, 0.55) 18%, transparent 34%);
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0, #000 8%, rgba(0, 0, 0, 0.55) 18%, transparent 34%);
   pointer-events: none;
 }
 .foot-word-base > span,
@@ -1738,9 +1738,13 @@ fieldset[aria-invalid="true"] .pill span {
   inherits: true;
   initial-value: 120%;
 }
-/* once the letters are up, a light sweeps across them; then it follows the pointer */
-.foot-word.is-in:not(.is-still) {
-  animation: foot-sweep 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.7s;
+/* once the letters are up, a light sweeps back and forth across them, taking on the colours of the
+   platforms people post to; while the pointer is over the name, the light follows it instead */
+.foot-word.is-in:not(.is-still):not(:hover) {
+  animation: foot-sweep 3.2s cubic-bezier(0.45, 0, 0.55, 1) 0.7s infinite alternate;
+}
+.foot-word.is-in:not(.is-still) .foot-word-glow {
+  animation: foot-platforms 19.2s linear 0.7s infinite;
 }
 @keyframes foot-sweep {
   from {
@@ -1750,6 +1754,36 @@ fieldset[aria-invalid="true"] .pill span {
   to {
     --mx: 110%;
     --my: 55%;
+  }
+}
+/* TikTok, Instagram, YouTube, Facebook, LinkedIn, X: one platform per pass of the light */
+@keyframes foot-platforms {
+  0%,
+  12% {
+    color: #fe2c55;
+  }
+  16.7%,
+  29% {
+    color: #e1306c;
+  }
+  33.3%,
+  46% {
+    color: #ff0000;
+  }
+  50%,
+  62% {
+    color: #0866ff;
+  }
+  66.7%,
+  79% {
+    color: #0a66c2;
+  }
+  83.3%,
+  96% {
+    color: #0b0b12;
+  }
+  100% {
+    color: #fe2c55;
   }
 }
 .foot-word.is-still span > span {
