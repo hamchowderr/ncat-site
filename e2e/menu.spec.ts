@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Chowderr 2026-12-02: the menu works like n8n's; Use cases is a group in the menu with pages under it
-test("the Use cases menu opens its cards and a card opens that group on the homepage", async ({ page, isMobile }) => {
+test("the Use cases menu opens its cards and a card opens that group's page", async ({ page, isMobile }) => {
   await page.goto("/pricing");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
@@ -17,12 +17,9 @@ test("the Use cases menu opens its cards and a card opens that group on the home
     await expect(cards.getByRole("link")).toHaveCount(7);
     await cards.getByRole("link", { name: /Podcast Teams/ }).click();
   }
-  await expect(page).toHaveURL(/\/#use-cases-podcasts$/);
-  if (isMobile) await expect(page.locator("#use-cases-podcasts h3")).toBeInViewport();
-  else {
-    await expect(page.getByRole("tab", { name: "Podcast Teams" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#use-cases")).toBeInViewport();
-  }
+  await expect(page).toHaveURL(/\/use-cases\/podcasts$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle("takewon for Podcast Teams · takewon");
 });
 
 test("the menu panels work from the keyboard and pass the accessibility check", async ({ page, isMobile }) => {

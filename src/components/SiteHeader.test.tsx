@@ -60,7 +60,9 @@ describe("Site header menu", () => {
     for (const item of MENU.flatMap((g) => g.items)) {
       if (!item.href.startsWith("/")) continue;
       const path = item.href.split("#")[0]!.replace(/^\//, "");
-      const page = path ? join("src/app", path, "page.tsx") : "src/app/page.tsx";
+      const uc = /^use-cases\/(.+)$/.exec(path);
+      if (uc) expect(CASES.map((c) => c.id), item.href).toContain(uc[1]);
+      const page = uc ? "src/app/use-cases/[id]/page.tsx" : path ? join("src/app", path, "page.tsx") : "src/app/page.tsx";
       expect(existsSync(page), item.href).toBe(true);
     }
   });

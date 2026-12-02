@@ -7,7 +7,7 @@ import { FeatureStory, type StoryRow } from "@/components/FeatureStory";
 import { Reveal } from "@/components/Reveal";
 import { BrandIcon, FileLogo, icons } from "@/components/brand/Logo";
 
-const ROWS: StoryRow[] = [
+export const FEATURE_ROWS: StoryRow[] = [
   {
     id: "templates",
     step: "Pick",
@@ -87,7 +87,7 @@ export function Features() {
           </h2>
           <p className="sec-lead">{LEAD_TEXT}</p>
         </Reveal>
-        <FeatureStory rows={ROWS} />
+        <FeatureStory rows={FEATURE_ROWS} />
       </div>
     </section>
   );

@@ -3,22 +3,11 @@ import { BookOpen, Info, LayoutGrid, LifeBuoy, MessagesSquare, Mic, Monitor, Rou
 import { siDiscord } from "simple-icons";
 import { BrandIcon } from "@/components/brand/Logo";
 import { MovingIcon } from "@/components/MovingIcon";
-import { CASES } from "@/components/sections/UseCases";
+import { CASES, CASE_LINES } from "@/components/sections/use-case-data";
 import { DISCORD_URL, TALKS } from "@/lib/contact";
 
 export type MenuItem = { label: string; line: string; href: string; icon: ReactNode };
 export type MenuGroup = { label: string; items: MenuItem[]; all?: { label: string; href: string } };
-
-/** One short line per group, shown under its name in the Use cases menu. */
-const CASE_LINES: Record<string, string> = {
-  creators: "Clips for every feed from each recording",
-  agencies: "Clips in each client’s brand, with their yes first",
-  podcasts: "Audio, clips and a transcript from every episode",
-  music: "Cover art videos, shorts and lyric videos",
-  coaches: "Replays with chapters, notes and clips",
-  webinars: "Chapters, show notes and speaker clips",
-  "local-ai": "Describe an edit once, run it on every recording",
-};
 
 /**
  * The header menu, laid out like n8n's (checked 2026-12-02): groups open a panel of cards, each card
@@ -40,7 +29,7 @@ export const MENU: MenuGroup[] = [
     items: CASES.map((c) => ({
       label: c.tab,
       line: CASE_LINES[c.id] ?? "",
-      href: `/#use-cases-${c.id}`,
+      href: `/use-cases/${c.id}`,
       icon: <MovingIcon icon={c.icon} size={20} trigger=".mm-card" />,
     })),
   },
