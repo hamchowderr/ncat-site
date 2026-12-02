@@ -134,7 +134,7 @@ export function SiteHeader() {
               {g.items.map((it) => (
                 <li key={it.label}>
                   <ItemLink item={it} onPick={close} className="mm-card">
-                    <span className="mm-icon" aria-hidden="true">
+                    <span className="mm-icon" aria-hidden="true" inert>
                       {it.icon}
                     </span>
                     <span className="mm-name">{it.label}</span>
@@ -157,7 +157,7 @@ export function SiteHeader() {
               {m.items.map((it) => (
                 <li key={it.label}>
                   <ItemLink item={it} onPick={close} className="mnav-item">
-                    <span className="mm-icon" aria-hidden="true">
+                    <span className="mm-icon" aria-hidden="true" inert>
                       {it.icon}
                     </span>
                     <span>
