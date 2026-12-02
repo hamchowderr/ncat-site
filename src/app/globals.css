@@ -3696,35 +3696,80 @@ fieldset[aria-invalid="true"] .pill span {
   display: grid;
   gap: 12px;
 }
-.tour-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+.scene-tours {
+  height: auto;
+  min-height: 196px;
+}
+.tour-app {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  padding: 10px;
   border-radius: 10px;
   background: var(--panel);
 }
-.tour-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
+.tour-nav {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tour-nav li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #5c5f6a;
+  box-shadow: 0 0 0 0 rgb(91 61 245 / 0);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.tour-nav li.tour-on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--accent);
+  animation: tour-ping 1.2s ease-out 0.35s;
+}
+.tour-ico {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #c9c9d6;
+}
+.tour-on .tour-ico {
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgb(91 61 245 / 0.4);
-  animation: tour-ping 2s ease-out infinite;
+}
+.tour-main {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.tour-block {
+  height: 46px;
+  border-radius: 6px;
+  background: #e6e6ee;
 }
 @keyframes tour-ping {
+  from {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 2px rgb(91 61 245 / 0.4);
+  }
   to {
-    box-shadow: 0 0 0 10px rgb(91 61 245 / 0);
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 10px rgb(91 61 245 / 0);
   }
 }
 .tour-line {
   height: 8px;
-  flex: 1;
   border-radius: 4px;
   background: #d9d9e3;
 }
 .tour-line.short {
-  flex: 0.5;
+  width: 55%;
 }
 .tour-tip {
   position: relative;
@@ -3733,6 +3778,13 @@ fieldset[aria-invalid="true"] .pill span {
   background: var(--ink);
   color: #fff;
   margin-left: 4px;
+  animation: tour-tip-in 0.35s ease;
+}
+@keyframes tour-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .tour-tip::before {
   content: "";
@@ -3768,8 +3820,10 @@ fieldset[aria-invalid="true"] .pill span {
   .msg,
   .parts i::after,
   .pa-yes,
-  .tour-dot {
+  .tour-nav li,
+  .tour-tip {
     animation: none;
+    transition: none;
   }
   .parts i:nth-child(-n + 5)::after {
     transform: scaleX(1);

@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { act, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { AlsoScene, CHAT_APPS, CHAT_LOOP_MS, PORTAL_CLIPS, VERSION_CLIPS } from "@/components/AlsoScenes";
+import { AlsoScene, CHAT_APPS, CHAT_LOOP_MS, PORTAL_CLIPS, TOUR_STEP_MS, TOUR_STEPS, VERSION_CLIPS } from "@/components/AlsoScenes";
 import { ShapeShifter } from "@/components/ShapeShifter";
 import { AboutHero, AboutQuote, AboutStory, AboutWho, CHAPTERS } from "./AboutStory";
 import { ALSO, AroundTheClip } from "./AroundTheClip";
@@ -95,6 +95,36 @@ describe("Fixes from the 2026-11-19 review", () => {
       expect(v.hasAttribute("playsinline")).toBe(true);
       expect(statSync(`public${v.getAttribute("src")}`).size).toBeGreaterThan(20_000);
     }
+  });
+
+  it("walks the guided tour through each page by itself, moving the highlight and the tip together", () => {
+    vi.useFakeTimers();
+    const { container } = render(<AlsoScene name="tours" />);
+    const lit = () => Array.from(container.querySelectorAll(".tour-nav li.tour-on")).map((li) => li.textContent);
+    const tip = () => container.querySelector(".tour-tip")!.textContent;
+    const seen = new Set<string>();
+    for (let i = 0; i < TOUR_STEPS.length; i++) {
+      expect(lit()).toHaveLength(1);
+      const step = TOUR_STEPS.find((s) => s.page === lit()[0])!;
+      expect(tip()).toContain(step.tip);
+      expect(tip()).toContain(`${TOUR_STEPS.indexOf(step) + 1} of ${TOUR_STEPS.length}`);
+      seen.add(step.page);
+      act(() => vi.advanceTimersByTime(TOUR_STEP_MS));
+    }
+    expect(seen.size).toBe(TOUR_STEPS.length);
+    vi.useRealTimers();
+  });
+
+  it("holds the guided tour still when motion is turned off", () => {
+    vi.useFakeTimers();
+    const mm = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
+    const { container } = render(<AlsoScene name="tours" />);
+    const first = container.querySelector(".tour-nav li.tour-on")!.textContent;
+    act(() => vi.advanceTimersByTime(TOUR_STEP_MS * 3));
+    expect(container.querySelector(".tour-nav li.tour-on")!.textContent).toBe(first);
+    window.matchMedia = mm;
+    vi.useRealTimers();
   });
 
   it("switches between Version 1 and Version 2 by itself, swapping the clip shown", async () => {
