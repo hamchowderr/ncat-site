@@ -12,7 +12,7 @@ type Clip = ClipSpan & { target: HTMLElement };
 
 /**
  * The page's sections as clips, top to bottom. A section names its clip with `data-clip`.
- * Reading pages (privacy, terms, docs) have no sections, so each heading starts a clip,
+ * Reading pages (privacy, terms) have no sections, so each heading starts a clip,
  * named by its own `data-clip` or cut from its text.
  * The footer is the last clip.
  */

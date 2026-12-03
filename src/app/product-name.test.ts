@@ -82,7 +82,7 @@ describe("product name", () => {
   });
 
   it("names takewon, lowercase, in the site title and the share card", () => {
-    const layout = readFileSync(path.join(ROOT, "src/app/layout.tsx"), "utf8");
+    const layout = readFileSync(path.join(ROOT, "src/lib/root.ts"), "utf8");
     expect(layout).toContain('default: "takewon: Your content, social media ready."');
     expect(layout).toContain('template: "%s · takewon"');
     expect(layout).toContain('siteName: "takewon"');

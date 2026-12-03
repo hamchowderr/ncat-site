@@ -15,8 +15,15 @@ describe("Site header menu", () => {
   it("has Product, Use cases and Resources groups, then Pricing as a plain link", () => {
     render(<SiteHeader />);
     const main = screen.getByRole("navigation", { name: "Main" });
-    expect(within(main).getAllByRole("button").map((b) => b.textContent)).toEqual(["Product", "Use Cases", "Resources"]);
-    expect(within(main).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+    expect(
+      within(main)
+        .getAllByRole("button")
+        .map((b) => b.textContent),
+    ).toEqual(["Product", "Use Cases", "Resources"]);
+    expect(within(main).getByRole("link", { name: "Pricing" })).toHaveAttribute(
+      "href",
+      "/pricing",
+    );
   });
 
   it("opens a group's cards on click, and Escape closes it and returns focus", () => {
@@ -26,8 +33,13 @@ describe("Site header menu", () => {
     fireEvent.click(uses);
     expect(uses).toHaveAttribute("aria-expanded", "true");
     const list = screen.getByRole("list", { name: "Use Cases" });
-    expect(within(list).getAllByRole("link").map((a) => a.querySelector(".mm-name")?.textContent)).toEqual(CASES.map((c) => c.tab));
-    for (const a of within(list).getAllByRole("link")) expect(a.querySelector(".mm-line")?.textContent).not.toBe("");
+    expect(
+      within(list)
+        .getAllByRole("link")
+        .map((a) => a.querySelector(".mm-name")?.textContent),
+    ).toEqual(CASES.map((c) => c.tab));
+    for (const a of within(list).getAllByRole("link"))
+      expect(a.querySelector(".mm-line")?.textContent).not.toBe("");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(uses).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("list", { name: "Use Cases" })).toBeNull();
@@ -39,10 +51,23 @@ describe("Site header menu", () => {
     const main = screen.getByRole("navigation", { name: "Main" });
     fireEvent.click(within(main).getByRole("button", { name: "Product" }));
     fireEvent.click(within(main).getByRole("button", { name: "Resources" }));
-    expect(within(main).getByRole("button", { name: "Product" })).toHaveAttribute("aria-expanded", "false");
+    expect(
+      within(main).getByRole("button", { name: "Product" }),
+    ).toHaveAttribute("aria-expanded", "false");
     const res = screen.getByRole("list", { name: "Resources" });
-    const hrefs = within(res).getAllByRole("link").map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(expect.arrayContaining(["/docs", DISCORD_URL, "/support", TALKS.summit, TALKS.kinn, "/about"]));
+    const hrefs = within(res)
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        "/docs",
+        DISCORD_URL,
+        "/support",
+        TALKS.summit,
+        TALKS.kinn,
+        "/about",
+      ]),
+    );
   });
 
   it("on a phone, the menu shows each group as a section that opens in place", () => {
@@ -50,11 +75,19 @@ describe("Site header menu", () => {
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     const phone = screen.getByRole("navigation", { name: "Menu" });
     const groups = within(phone).getAllByRole("button");
-    expect(groups.map((b) => b.textContent)).toEqual(["Product", "Use Cases", "Resources"]);
+    expect(groups.map((b) => b.textContent)).toEqual([
+      "Product",
+      "Use Cases",
+      "Resources",
+    ]);
     expect(within(phone).queryByRole("link", { name: /Features/ })).toBeNull();
     fireEvent.click(groups[0]!);
-    expect(within(phone).getByRole("link", { name: /Features/ })).toHaveAttribute("href", "/features");
-    expect(within(phone).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+    expect(
+      within(phone).getByRole("link", { name: /Features/ }),
+    ).toHaveAttribute("href", "/features");
+    expect(
+      within(phone).getByRole("link", { name: "Pricing" }),
+    ).toHaveAttribute("href", "/pricing");
   });
 
   it("every page the menu names exists", () => {
@@ -62,16 +95,28 @@ describe("Site header menu", () => {
       if (!item.href.startsWith("/")) continue;
       const path = item.href.split("#")[0]!.replace(/^\//, "");
       const uc = /^use-cases\/(.+)$/.exec(path);
-      if (uc) expect(CASES.map((c) => c.id), item.href).toContain(uc[1]);
+      if (uc)
+        expect(
+          CASES.map((c) => c.id),
+          item.href,
+        ).toContain(uc[1]);
       const talk = /^talks\/(.+)$/.exec(path);
-      if (talk) expect(TALKS_LIST.map((t) => t.id), item.href).toContain(talk[1]);
-      const page = uc
-        ? "src/app/use-cases/[id]/page.tsx"
-        : talk
-          ? "src/app/talks/[talk]/page.tsx"
-          : path
-            ? join("src/app", path, "page.tsx")
-            : "src/app/page.tsx";
+      if (talk)
+        expect(
+          TALKS_LIST.map((t) => t.id),
+          item.href,
+        ).toContain(talk[1]);
+      // the docs are MDX files in content/docs, served by Fumadocs
+      const doc = /^docs(?:\/(.+))?$/.exec(path);
+      const page = doc
+        ? join("content/docs", `${doc[1] ?? "index"}.mdx`)
+        : uc
+          ? "src/app/(site)/use-cases/[id]/page.tsx"
+          : talk
+            ? "src/app/(site)/talks/[talk]/page.tsx"
+            : path
+              ? join("src/app/(site)", path, "page.tsx")
+              : "src/app/(site)/page.tsx";
       expect(existsSync(page), item.href).toBe(true);
     }
   });

@@ -1,0 +1,89 @@
+---
+title: Install on a server you own
+description: "takewon runs on your own computer, or on a server you own. A server is optional: a Linux server you rent keeps automations running while your own computer is off. Every program is pulled ready made, so the server needs only Docker."
+metaDescription: "Set up takewon on a server you own with Docker Compose: the settings file, the addresses, the backend and the first sign up."
+updated: "2026-12-01"
+---
+
+## What the server needs
+
+- The same minimum as a computer: 4 cores, 8 GB of memory and 60 GB of free SSD disk. See [What you need](/docs/requirements).
+- Any Linux server, Intel, AMD or ARM, with SSH access and sudo. Nothing else runs there, so takewon can use every core.
+- Docker Engine with the Compose plugin, started at boot, plus git, curl and openssl.
+- HTTPS in front of it: Coolify, Caddy, Traefik or nginx, or a Cloudflare Tunnel with no ports opened.
+- A domain where you can add DNS records, your storage bucket and a key for the agent's model (Anthropic by default, or OpenAI or Google).
+
+## 1. Open only the ports you need
+
+Every service listens on 127.0.0.1 only, so nothing is reachable from the internet until a tunnel or reverse proxy forwards to it. With a Cloudflare Tunnel, open nothing but SSH. With a reverse proxy, open SSH, 80 and 443 only, and allow SSH before you turn the firewall on. Never publish ports 3210, 3211, 4111, 6791 or 8080 directly.
+
+```bash title="Firewall on Ubuntu"
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+```
+
+## 2. Get the code
+
+Clone the repository. The code is source-available, so no sign in is needed.
+
+```bash title="Get the code"
+cd ~ && git clone https://github.com/hamchowderr/takewon.git && cd takewon
+```
+
+## 3. Fill in the settings file
+
+Copy the example settings file, then fill it in: your storage bucket, your model key and the public addresses. To use OpenAI or Google instead of Anthropic, set `CHAT_MODEL` and that provider's key. Make each secret it asks for with `openssl rand -hex 32`. Keep a copy of the file in your password manager, and never commit it.
+
+```bash title="Settings file"
+cp deploy/.env.example deploy/.env
+chmod 600 deploy/.env
+```
+
+## 4. Start the services
+
+<StartServicesCode />
+
+The first start downloads about 9 GB. Every service listens on 127.0.0.1 only. Point your reverse proxy at them:
+
+| Address | Port |
+| --- | --- |
+| Dashboard, such as {"https://app.example.com"} | 3000 |
+| Editing engine, such as {"https://engine.example.com"} | 8080 |
+| Backend API (CONVEX_URL) | 3210 |
+| Backend web address (CONVEX_SITE_URL) | 3211 |
+| Agent server, such as {"https://agent.example.com"} | 4111 |
+| Database admin page (optional, keep it private) | 6791 |
+
+On Coolify, make each part its own resource so one can restart without the others, and set the backend's `CONVEX_CLOUD_ORIGIN` and `CONVEX_SITE_ORIGIN` as literal addresses.
+
+## 5. Make the admin key
+
+<AdminKeyCode />
+
+Put the key in `CONVEX_ADMIN_KEY` in `deploy/.env` and keep a copy in your password manager. It opens the whole database.
+
+## 6. Set up the backend
+
+<SetupBackendCode />
+
+It ends with “The backend is up to date”. It makes the secrets that lock your saved keys once and never replaces them, and sets sign ups to invite only, so only you can sign up until you invite people. Run it again after every update.
+
+## 7. Let browsers reach the bucket
+
+Uploads go straight from the browser to your storage, so add a CORS rule for the dashboard's address in your storage provider (for R2: the bucket, Settings, CORS Policy):
+
+<CorsRuleCode />
+
+`ETag` must be exposed: uploads of 100 MiB or more go up in parts and need it.
+
+## 8. Sign up and test
+
+1. Open the dashboard's address, create your account and name your team.
+2. When asked “Do you have a toolkit?”, choose Yes and enter the editing engine's public address and the `TOOLKIT_API_KEY` from `deploy/.env`.
+3. Under Builder, Steps, open Video Thumbnail, give it a link to a short video and press Run step. Jobs shows it Done within seconds.
+
+Something not working? See the common problems in [Getting help](/docs/help).
+
+<DocHelp />
