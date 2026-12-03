@@ -922,10 +922,10 @@ test("every docs page answers and the index opens each one", async ({ page }) =>
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await page.locator("main a[href*='github.com']").count(), path).toBe(0);
+    expect(await page.locator("#main a[href*='github.com']").count(), path).toBe(0);
   }
   await page.goto("/docs");
-  await page.getByRole("link", { name: "Install with your AI agent" }).click();
+  await page.locator(".doc-list").getByRole("link", { name: "Install with your AI agent" }).click();
   await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
   await expect(page.locator(".doc-code")).toHaveCount(2);
 });
@@ -947,7 +947,7 @@ test.describe("footer timeline", () => {
     "/terms": ["Top", "Account", "Content", "Not allowed", "Payment", "Refunds", "Licence", "Services", "AI", "Availability", "Liability", "Ending", "Law", "Changes", "Contact", "End"],
   };
 
-  for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/licence", "/docs/ai-apps"]) {
+  for (const path of ["/", "/pricing", "/about", "/beta", "/support", "/privacy", "/terms", "/licence"]) {
     test(`${path} has the timeline, its playhead follows the scroll and the page end is never under it`, async ({ page }) => {
       await page.goto(path);
       const bar = page.getByTestId("timeline");

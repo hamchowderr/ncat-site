@@ -1,0 +1,78 @@
+import { expect, test } from "@playwright/test";
+import { DOC_GROUPS, DOC_PATHS } from "../src/lib/docs";
+
+// The docs run on Fumadocs: a sidebar of every guide, search, and an outline of the page.
+
+test("every docs page has its title, a last-updated date and its own canonical address", async ({ page }) => {
+  for (const path of DOC_PATHS) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+    await expect(page.locator(".doc-updated time"), path).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", new RegExp(`${path}$`));
+    // the docs have their own outline, so the site's timeline bar stays off them
+    await expect(page.getByTestId("timeline"), path).toHaveCount(0);
+  }
+});
+
+test("the sidebar lists every guide in the index's order, and opens one", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "the sidebar is a drawer on a phone");
+  await page.goto("/docs");
+  const sidebar = page.locator("#nd-sidebar");
+  const titles = DOC_GROUPS.flatMap((g) => g.docs.map((d) => d.title));
+  const links = await sidebar.locator("a").allInnerTexts();
+  expect(links.map((t) => t.trim()).filter((t) => titles.includes(t))).toEqual(titles);
+  await sidebar.getByRole("link", { name: "Uninstalling" }).click();
+  await expect(page).toHaveURL(/\/docs\/uninstall$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uninstalling");
+});
+
+test("the docs index links every guide", async ({ page }) => {
+  await page.goto("/docs");
+  const listed = await page.locator(".doc-list a").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")]));
+  expect(listed).toEqual(DOC_GROUPS.flatMap((g) => g.docs).map((d) => [d.title, d.path]));
+});
+
+test("search finds a guide", async ({ request }) => {
+  const res = await request.get("/api/search?query=uninstall");
+  expect(res.ok()).toBe(true);
+  const hits = (await res.json()) as { url: string }[];
+  expect(hits.some((h) => h.url.startsWith("/docs/uninstall"))).toBe(true);
+});
+
+test("the AI apps doc gives the one address and lists every tool", async ({ page }) => {
+  await page.goto("/docs/ai-apps");
+  await expect(page.locator("#main")).toContainText("https://mcp.takewon.com/mcp");
+  await expect(page.locator(".doc-table tbody tr")).toHaveCount(26);
+  for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask takewon support"]) await expect(page.locator("#main")).toContainText(tool);
+  await expect(page.getByRole("link", { name: "Settings, Integrations, AI Apps" })).toHaveAttribute("href", "https://app.takewon.com/settings/integrations?tab=ai-apps");
+});
+
+test("the requirements table gives the computer minimum", async ({ page }) => {
+  await page.goto("/docs/requirements");
+  const rows = await page.getByRole("table", { name: "The computer it needs" }).locator("tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent)));
+  expect(rows).toEqual([
+    ["Processor", "4 cores", "8 cores"],
+    ["Memory", "8 GB", "16 GB or more"],
+    ["Disk", "60 GB SSD free", "100 GB SSD or more"],
+  ]);
+});
+
+test("the AI install page has a copy button for each prompt", async ({ page }) => {
+  await page.goto("/docs/install-with-ai");
+  await expect(page.getByRole("button", { name: "Copy Prompt for your computer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy Prompt for a server" })).toBeVisible();
+});
+
+test("docs pages never scroll sideways", async ({ page }) => {
+  for (const path of DOC_PATHS) {
+    await page.goto(path);
+    const { doc, vw } = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, vw: window.innerWidth }));
+    expect(doc, path).toBeLessThanOrEqual(vw);
+  }
+});
+
+test("a docs page has one main landmark", async ({ page }) => {
+  await page.goto("/docs/install");
+  await expect(page.getByRole("main")).toHaveCount(1);
+});

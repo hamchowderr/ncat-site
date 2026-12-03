@@ -121,6 +121,7 @@ describe("TimelineBar", () => {
       expect(text.match(/<section data-clip="[^"]+"/g)?.length, f).toBe(text.match(/<section\b/g)?.length);
     }
     const css = readFileSync("src/app/globals.css", "utf8");
-    expect(css).toMatch(/body \{\s*padding-bottom: calc\(var\(--tl-h\)/);
+    // padded only while the bar is on the page; the docs have no bar
+    expect(css).toMatch(/body:has\(\.tl\) \{\s*padding-bottom: calc\(var\(--tl-h\)/);
   });
 });

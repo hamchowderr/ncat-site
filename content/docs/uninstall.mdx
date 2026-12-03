@@ -1,0 +1,37 @@
+---
+title: Uninstalling
+description: Removing takewon deletes its database and the agent's memory. Files in your storage bucket stay until you delete them there.
+metaDescription: Stop takewon, delete its data and the downloaded programs, and remove the desktop app from a Mac, Windows or Linux computer.
+updated: "2026-12-01"
+---
+
+## 1. Back up first
+
+If you might want your automations back, make a backup. See [Updating and backups](/docs/updating).
+
+## 2. Stop it and delete its data
+
+On a server, run this in the folder you cloned. For the desktop app, run it in the app's `stack` folder, with `compose.yml` and `.env` in place of the `deploy/` paths. On a Mac that folder is `~/Library/Application Support/io.otakusolutions.desktop/stack/`.
+
+<DocCode label="Stop and delete the data" code="docker compose -f deploy/compose.yml --env-file deploy/.env down -v" />
+
+This removes the containers and deletes the database, the agent's memory and the job queue. Without `-v`, the data stays. To only stop it, use `stop` instead; `up -d` starts it again.
+
+## 3. Remove the downloaded programs
+
+<DocCode label="Remove unused programs" code="docker image prune -a" />
+
+This frees about 9 GB. It removes every Docker image on the computer that no container uses, not only takewon's.
+
+## 4. Remove the app or the code
+
+- **Mac:** drag Takewon from Applications to the Bin.
+- **Windows:** Settings, Apps, Installed apps, then uninstall Takewon.
+- **Linux:** remove it with your package manager, or delete the AppImage.
+- **On a server:** delete the cloned folder.
+
+## 5. Your storage and backups
+
+Your videos stay in your storage bucket, and backups stay in Documents, Takewon Backups. Delete them there when you no longer need them.
+
+<DocHelp />

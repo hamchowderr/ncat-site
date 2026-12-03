@@ -1,0 +1,27 @@
+/* Fumadocs, for the docs under /docs only. Loaded by app/docs/layout.tsx, so its base styles (border
+   colours, body colours) never reach the rest of the site. Coloured with the site tokens; no dark mode. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@source "../../../node_modules/fumadocs-ui/dist";
+@source "../../components/docs";
+@source "./";
+
+@theme {
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #0b0b12;
+  --color-fd-primary: #3d24c4;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-accent: #efecff;
+  --color-fd-accent-foreground: #3d24c4;
+}
+
+/* Fumadocs expects Tailwind's reset: its sidebar, outline and heading links carry no underline.
+   Links in the docs' prose keep theirs from Fumadocs' typography styles. */
+@layer base {
+  .takewon-docs a {
+    text-decoration: none;
+  }
+}

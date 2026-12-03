@@ -140,6 +140,9 @@ export function TimelineBar() {
 
   const total = clips.reduce((s, c) => s + c.height, 0) || 1;
 
+  // The docs have their own sidebar and page outline, and the bar would cover the sidebar's foot.
+  if (pathname.startsWith("/docs")) return null;
+
   return (
     <div className="tl" data-testid="timeline">
       <div className="tl-in">

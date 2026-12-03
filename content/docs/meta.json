@@ -1,0 +1,20 @@
+{
+  "title": "takewon docs",
+  "pages": [
+    "index",
+    "---Before you start---",
+    "editions",
+    "requirements",
+    "---Install---",
+    "install",
+    "install-server",
+    "install-with-ai",
+    "---Run and connect---",
+    "webhooks",
+    "ai-apps",
+    "---Look after it---",
+    "updating",
+    "uninstall",
+    "help"
+  ]
+}
