@@ -66,7 +66,7 @@ describe("Footer resources", () => {
     const links = Array.from(screen.getByRole("navigation", { name: "Resources" }).querySelectorAll("a"));
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["Docs", "/docs"],
-      ["Use from AI Apps", "/docs/ai-apps"],
+      ["Use from AI Apps", "/ai-apps"],
       ["Questions", "/#faq"],
       ["Claude Code Creators Summit Talk", TALKS.summit],
       ["The KINN Talk", TALKS.kinn],
