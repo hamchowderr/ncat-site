@@ -6107,7 +6107,7 @@ html:has(.ea-dialog[open]) {
 :root {
   --tl-h: 52px;
 }
-body {
+body:has(.tl) {
   padding-bottom: calc(var(--tl-h) + env(safe-area-inset-bottom, 0px));
 }
 .tl {

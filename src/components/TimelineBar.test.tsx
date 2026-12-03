@@ -109,7 +109,7 @@ describe("TimelineBar", () => {
   });
 
   it("names a clip on every section of every page, and pads the page so the bar covers nothing", () => {
-    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    const layout = readFileSync("src/components/SiteChrome.tsx", "utf8");
     expect(layout).toMatch(/<Footer \/>\s*<TimelineBar \/>/);
     for (const f of ["Hero", "Proof", "SplitScene", "MidCta", "Features", "AroundTheClip", "TryIt", "PlatformExpert", "UseCases", "NoFees", "Faq", "EarlyAccess", "Engine"]) {
       expect(readFileSync(`src/components/sections/${f}.tsx`, "utf8"), f).toMatch(/<section data-clip="[^"]+"/);
@@ -121,6 +121,7 @@ describe("TimelineBar", () => {
       expect(text.match(/<section data-clip="[^"]+"/g)?.length, f).toBe(text.match(/<section\b/g)?.length);
     }
     const css = readFileSync("src/app/globals.css", "utf8");
-    expect(css).toMatch(/body \{\s*padding-bottom: calc\(var\(--tl-h\)/);
+    // padded only while the bar is on the page; the docs have no bar
+    expect(css).toMatch(/body:has\(\.tl\) \{\s*padding-bottom: calc\(var\(--tl-h\)/);
   });
 });

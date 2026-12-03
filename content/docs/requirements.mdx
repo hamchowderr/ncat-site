@@ -1,0 +1,30 @@
+---
+title: What you need
+description: Have these ready before you install. The desktop app, or your AI agent, asks for each one when it is needed.
+metaDescription: The computer takewon needs (4 cores, 8 GB of memory, 60 GB of free SSD disk), plus a storage bucket, a model key and web addresses.
+updated: "2026-12-01"
+---
+
+## The computer it needs
+
+<MachineTable />
+
+- A Mac with an Apple chip or Intel, a Windows 10 or 11 PC, or Linux. Any computer that runs Docker works.
+- Video work is limited by the processor: more cores mean more jobs at once and faster videos.
+- Finished files go to your storage, so the disk only holds work in progress.
+- A Mac or Windows PC also needs the memory for whatever else it runs.
+
+## Your computer or a server
+
+takewon runs on your own computer, or on a server you own. On your own computer, the default, everything runs there in Docker once the computer meets the minimum above. The machine running it must be on for automations to run: they run while it is on and awake, even when nobody is signed in, so a computer that stays on, such as a Mac Mini, suits it best. The desktop app keeps the computer awake for you.
+
+A server is optional: any Linux server you rent, so automations keep running while your own computer is off. See [Install on a server you own](/docs/install-server).
+
+## Accounts and keys
+
+- **Your licence key.** takewon is source-available, so anyone can get the code. The licence key you get when you buy unlocks the paid features.
+- **A storage bucket and an access key for it.** Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2 or MinIO. For R2, create the bucket, then an R2 API token with Object Read & Write on it. Write down the endpoint, the bucket name, the access key and the secret key.
+- **A key for the agent's model.** Anthropic is the default. An OpenAI or Google key works too. On a copy you run yourself, you can instead sign in with your ChatGPT plan in Settings, Agent, once it is running.
+- **A domain on Cloudflare, or web addresses of your own.** Browsers send uploads straight to your storage, and finished jobs report back over the web, so each part needs an https address. With a Cloudflare token, the desktop app makes these addresses through a free Cloudflare Tunnel, with nothing opened on your router.
+
+<DocHelp />
