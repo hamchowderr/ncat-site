@@ -27,7 +27,7 @@ test("every docs page has its title, Fumadocs' last-updated line and its own can
   }
 });
 
-test("using takewon and self-hosting are separate sidebar tabs, each listing only its own guides", async ({ page }, info) => {
+test("cloud and self-hosting are separate sidebar tabs, each listing only its own guides", async ({ page }, info) => {
   test.skip(info.project.name === "phone", "the sidebar is a drawer on a phone");
   const sidebarTitles = async () => (await page.locator("#nd-sidebar a").allInnerTexts()).map((t) => t.trim());
   await page.goto("/docs");
@@ -35,8 +35,8 @@ test("using takewon and self-hosting are separate sidebar tabs, each listing onl
   expect(links.filter((t) => USING.some((g) => g.title === t))).toEqual(USING.map((g) => g.title));
   expect(links.filter((t) => SELF_HOSTING.some((g) => g.title === t))).toEqual([]);
 
-  await page.locator("#nd-sidebar").getByRole("button", { name: /Using takewon/ }).click();
-  await page.getByRole("link", { name: "Self-hosting Run your own copy on your computer or a server", exact: true }).click();
+  await page.locator("#nd-sidebar").getByRole("button", { name: "Cloud" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Self-hosting" }).click();
   await expect(page).toHaveURL(/\/docs\/self-hosting$/);
   links = await sidebarTitles();
   expect(links.filter((t) => SELF_HOSTING.some((g) => g.title === t))).toEqual(SELF_HOSTING.map((g) => g.title));

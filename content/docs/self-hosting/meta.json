@@ -1,6 +1,17 @@
 {
   "title": "Self-hosting",
-  "description": "Run your own copy on your computer or a server",
   "root": true,
-  "pages": ["index", "---Before you start---", "requirements", "---Install---", "install", "install-server", "install-with-ai", "---Look after it---", "updating", "uninstall", "help"]
+  "pages": [
+    "index",
+    "---Before you start---",
+    "requirements",
+    "---Install---",
+    "install",
+    "install-server",
+    "install-with-ai",
+    "---Look after it---",
+    "updating",
+    "uninstall",
+    "help"
+  ]
 }
