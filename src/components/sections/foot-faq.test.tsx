@@ -100,6 +100,16 @@ describe("FAQ", () => {
     expect(screen.getByRole("button", { name: FAQ[0].q })).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("keeps every closed answer in the page, hidden until its question opens", () => {
+    const { container } = render(<Faq />);
+    const answers = Array.from(container.querySelectorAll('[data-slot="accordion-content"]'));
+    expect(answers).toHaveLength(FAQ.length);
+    expect(answers[1]).toHaveAttribute("data-state", "closed");
+    expect(answers[1]!.textContent).not.toBe("");
+    fireEvent.click(screen.getByRole("button", { name: FAQ[1].q }));
+    expect(answers[1]).toHaveAttribute("data-state", "open");
+  });
+
   it("points anything else to the email address, not social messages", () => {
     const { container } = render(<Faq />);
     expect(screen.getByRole("link", { name: CONTACT_EMAIL })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
