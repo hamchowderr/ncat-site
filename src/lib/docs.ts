@@ -47,7 +47,7 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Use takewon from AI apps",
         what: "Connect Claude, ChatGPT, Cursor, n8n or any app that speaks MCP, then run automations from the chat.",
       },
-      { path: "/docs/zoom", title: "Bring in Zoom recordings", what: "Connect Zoom so cloud recordings come into Uploads by themselves, and how to disconnect." },
+      { path: "/docs/zoom", title: "Bring in Zoom recordings", what: "Connect Zoom so cloud recordings come into the Library by themselves, and how to disconnect." },
     ],
   },
   {

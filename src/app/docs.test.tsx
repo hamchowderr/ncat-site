@@ -61,6 +61,31 @@ describe("the privacy, terms, support and docs pages", () => {
     expect(container).toHaveTextContent("first reply within one business day");
   });
 
+  it("sends Zoom users to the Zoom page under Integrations and says recordings land in the Library", async () => {
+    const { default: Zoom } = await import("./docs/zoom/page");
+    const { container } = render(<Zoom />);
+    const links = screen.getAllByRole("link", { name: "Settings, Integrations, Zoom" });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link.getAttribute("href")).toMatch(/\/settings\/integrations\/zoom$/);
+    expect(container).toHaveTextContent("Past Recordings");
+    expect(container).toHaveTextContent("Library");
+    expect(container).not.toHaveTextContent("Uploads");
+  });
+
+  it("says in the privacy policy what takewon reads from Zoom and when it deletes the sign-in", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Zoom");
+    expect(container).toHaveTextContent("the list of your cloud recordings");
+    expect(container).toHaveTextContent("delete it when you disconnect in Settings or remove takewon from Zoom");
+  });
+
+  it("carries Zoom's domain check on every page", async () => {
+    const { readFileSync } = await import("node:fs");
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    expect(layout).toContain('other: { "zoom-domain-verification": "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783" }');
+  });
+
   it("covers what directories ask a privacy policy to cover", async () => {
     const { default: Privacy } = await import("./privacy/page");
     render(<Privacy />);
