@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { DOC_GROUPS, DOC_PATHS } from "../src/lib/docs";
 
@@ -38,6 +39,18 @@ test("search finds a guide", async ({ request }) => {
   expect(res.ok()).toBe(true);
   const hits = (await res.json()) as { url: string }[];
   expect(hits.some((h) => h.url.startsWith("/docs/uninstall"))).toBe(true);
+});
+
+test("search results hold the docs' words, never the names of their blocks", async ({ request }) => {
+  const blocks = [...new Set([...readFileSync("content/docs/webhooks.mdx", "utf8").matchAll(/<([A-Z]\w+)/g)].map((m) => m[1].toLowerCase()))];
+  expect(blocks.length).toBeGreaterThan(0);
+  for (const query of ["webhook", "callback", "token"]) {
+    const res = await request.get(`/api/search?query=${query}`);
+    expect(res.ok()).toBe(true);
+    const hits = (await res.json()) as { url: string; content: string }[];
+    expect(hits.length, query).toBeGreaterThan(0);
+    for (const hit of hits) for (const name of blocks) expect(hit.content.toLowerCase(), query).not.toContain(name);
+  }
 });
 
 test("the AI apps doc gives the one address and lists every tool", async ({ page }) => {
