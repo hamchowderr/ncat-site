@@ -53,6 +53,14 @@ describe("the privacy, terms, support and docs pages", () => {
     }
   });
 
+  it("says the support hours and how soon the first reply comes", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Support hours");
+    expect(container).toHaveTextContent("Monday to Friday, 9 AM to 5 PM Pacific time");
+    expect(container).toHaveTextContent("first reply within one business day");
+  });
+
   it("covers what directories ask a privacy policy to cover", async () => {
     const { default: Privacy } = await import("./privacy/page");
     render(<Privacy />);

@@ -33,6 +33,12 @@ export default function SupportPage() {
         <li>You can also ask the takewon agent, or an AI app you connected, to send us a question for you.</li>
       </ul>
 
+      <h2 data-clip="Hours">Support hours</h2>
+      <p>
+        Monday to Friday, 9 AM to 5 PM Pacific time, except US public holidays. We send a first reply within one business day; most questions
+        are answered the same day.
+      </p>
+
       <h2 data-clip="Community">The takewon Discord</h2>
       <p>
         Ask other takewon users how they set things up, and share what you made. Questions about your account or billing go to{" "}
@@ -61,6 +67,9 @@ export default function SupportPage() {
         </li>
         <li>
           <strong>Connecting an AI chat app:</strong> see <Link href="/docs/ai-apps">Use takewon from AI apps</Link>.
+        </li>
+        <li>
+          <strong>Zoom recordings:</strong> see <Link href="/docs/zoom">Bring in Zoom recordings</Link>.
         </li>
         <li>
           <strong>Plans and prices:</strong> see <Link href="/pricing">Pricing</Link>.
