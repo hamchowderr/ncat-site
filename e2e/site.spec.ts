@@ -880,7 +880,7 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
 // and the licence note in the terms. (/pricing named it for a while from 2026-11-28; it no longer does.)
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/self-hosting/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -926,14 +926,14 @@ test("every docs page answers and the index opens each one", async ({ page }) =>
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.locator("#nd-page a[href*='github.com']").count(), path).toBe(0);
   }
-  await page.goto("/docs");
+  await page.goto("/docs/self-hosting");
   await page.locator("#nd-page .prose").getByRole("link", { name: /Install with your AI agent/ }).click();
-  await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
+  await expect(page).toHaveURL(/\/docs\/self-hosting\/install-with-ai$/);
   await expect(page.locator("#nd-page figure")).toHaveCount(2);
 });
 
 test("the AI install prompts fit the page, with no box wider than the screen", async ({ page }) => {
-  await page.goto("/docs/install-with-ai");
+  await page.goto("/docs/self-hosting/install-with-ai");
   const width = await page.evaluate(() => document.documentElement.clientWidth);
   for (const box of await page.locator("#nd-page figure").all()) {
     const b = (await box.boundingBox())!;

@@ -2,13 +2,18 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { DOC_PATHS } from "../src/lib/docs";
 
-/** Each guide's title and address in the sidebar's order, from the MDX files themselves. */
-const GUIDES = DOC_PATHS.filter((p) => p !== "/docs").map((path) => {
-  const src = readFileSync(`content/docs/${path.replace("/docs/", "")}.mdx`, "utf8");
-  return { path, title: /^title: (.+)$/m.exec(src)![1] };
-});
+/** A docs address's MDX file: the using pages sit in the (using) folder group, which adds nothing to the address. */
+const file = (path: string) =>
+  path.startsWith("/docs/self-hosting")
+    ? `content/docs/self-hosting/${path.replace(/^\/docs\/self-hosting\/?/, "") || "index"}.mdx`
+    : `content/docs/(using)/${path.replace(/^\/docs\/?/, "") || "index"}.mdx`;
 
-// The docs run on Fumadocs: a sidebar of every guide, search, and an outline of the page.
+/** Each guide's title and address in the sidebar's order, from the MDX files themselves. */
+const guide = (path: string) => ({ path, title: /^title: (.+)$/m.exec(readFileSync(file(path), "utf8"))![1] });
+const USING = DOC_PATHS.filter((p) => p !== "/docs" && !p.startsWith("/docs/self-hosting")).map(guide);
+const SELF_HOSTING = DOC_PATHS.filter((p) => p.startsWith("/docs/self-hosting/")).map(guide);
+
+// The docs run on Fumadocs: two sections with their own sidebar tabs, search, and an outline of the page.
 
 test("every docs page has its title, Fumadocs' last-updated line and its own canonical address", async ({ page }) => {
   for (const path of DOC_PATHS) {
@@ -22,30 +27,48 @@ test("every docs page has its title, Fumadocs' last-updated line and its own can
   }
 });
 
-test("the sidebar lists every guide in the index's order, and opens one", async ({ page }, info) => {
+test("using takewon and self-hosting are separate sidebar tabs, each listing only its own guides", async ({ page }, info) => {
   test.skip(info.project.name === "phone", "the sidebar is a drawer on a phone");
+  const sidebarTitles = async () => (await page.locator("#nd-sidebar a").allInnerTexts()).map((t) => t.trim());
   await page.goto("/docs");
-  const sidebar = page.locator("#nd-sidebar");
-  const titles = GUIDES.map((g) => g.title);
-  const links = await sidebar.locator("a").allInnerTexts();
-  expect(links.map((t) => t.trim()).filter((t) => titles.includes(t))).toEqual(titles);
-  await sidebar.getByRole("link", { name: "Uninstalling" }).click();
-  await expect(page).toHaveURL(/\/docs\/uninstall$/);
+  let links = await sidebarTitles();
+  expect(links.filter((t) => USING.some((g) => g.title === t))).toEqual(USING.map((g) => g.title));
+  expect(links.filter((t) => SELF_HOSTING.some((g) => g.title === t))).toEqual([]);
+
+  await page.locator("#nd-sidebar").getByRole("button", { name: /Using takewon/ }).click();
+  await page.getByRole("link", { name: "Self-hosting Run your own copy on your computer or a server", exact: true }).click();
+  await expect(page).toHaveURL(/\/docs\/self-hosting$/);
+  links = await sidebarTitles();
+  expect(links.filter((t) => SELF_HOSTING.some((g) => g.title === t))).toEqual(SELF_HOSTING.map((g) => g.title));
+  expect(links.filter((t) => USING.some((g) => g.title === t))).toEqual([]);
+
+  await page.locator("#nd-sidebar").getByRole("link", { name: "Uninstalling" }).click();
+  await expect(page).toHaveURL(/\/docs\/self-hosting\/uninstall$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uninstalling");
 });
 
-test("the docs home shows every guide as a Fumadocs card, in the sidebar's order", async ({ page }) => {
+test("each section's home shows its guides as Fumadocs cards, in the sidebar's order", async ({ page }) => {
+  const cards = () =>
+    page.locator('#nd-page .prose a[data-card="true"]').evaluateAll((as) => as.map((a) => [a.querySelector("h3")?.textContent, a.getAttribute("href")]));
   await page.goto("/docs");
-  const cards = page.locator('#nd-page .prose a[data-card="true"]');
-  const listed = await cards.evaluateAll((as) => as.map((a) => [a.querySelector("h3")?.textContent, a.getAttribute("href")]));
-  expect(listed).toEqual(GUIDES.map((g) => [g.title, g.path]));
+  expect(await cards()).toEqual([...USING.map((g) => [g.title, g.path]), ["Self-hosting", "/docs/self-hosting"]]);
+  await page.goto("/docs/self-hosting");
+  expect(await cards()).toEqual(SELF_HOSTING.map((g) => [g.title, g.path]));
+});
+
+test("the old self-hosting addresses redirect to their new place", async ({ request }) => {
+  for (const page of ["install", "help.md"]) {
+    const res = await request.get(`/docs/${page}`, { maxRedirects: 0 });
+    expect(res.status(), page).toBe(308);
+    expect(res.headers().location, page).toBe(`/docs/self-hosting/${page}`);
+  }
 });
 
 test("search finds a guide", async ({ request }) => {
   const res = await request.get("/api/search?query=uninstall");
   expect(res.ok()).toBe(true);
   const hits = (await res.json()) as { url: string }[];
-  expect(hits.some((h) => h.url.startsWith("/docs/uninstall"))).toBe(true);
+  expect(hits.some((h) => h.url.startsWith("/docs/self-hosting/uninstall"))).toBe(true);
 });
 
 test("search results hold the docs' words, never a component's tag", async ({ request }) => {
@@ -67,7 +90,7 @@ test("the AI apps doc gives the one address and lists every tool", async ({ page
 });
 
 test("the requirements table gives the computer minimum", async ({ page }) => {
-  await page.goto("/docs/requirements");
+  await page.goto("/docs/self-hosting/requirements");
   const rows = await page.locator("#nd-page table").first().locator("tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent)));
   expect(rows).toEqual([
     ["Processor", "4 cores", "8 cores"],
@@ -77,7 +100,7 @@ test("the requirements table gives the computer minimum", async ({ page }) => {
 });
 
 test("the AI install page has a copy button for each prompt", async ({ page }) => {
-  await page.goto("/docs/install-with-ai");
+  await page.goto("/docs/self-hosting/install-with-ai");
   for (const title of ["Prompt for your computer", "Prompt for a server"]) {
     await expect(page.locator("figure", { hasText: title }).getByRole("button")).toBeVisible();
   }
@@ -115,7 +138,7 @@ test("an address that matches nothing gets the site's 404, in the docs too", asy
 });
 
 test("a docs page has one main landmark", async ({ page }) => {
-  await page.goto("/docs/install");
+  await page.goto("/docs/self-hosting/install");
   await expect(page.getByRole("main")).toHaveCount(1);
 });
 
@@ -138,11 +161,11 @@ test("the Markdown holds the docs' prompts and tables, never the names of their 
   // no block of our own left as a bare tag (Fumadocs' cards stay as <Card title href> with their text)
   expect(full).not.toMatch(/<[A-Z]\w*[^>]*\/>/);
   expect(full).not.toContain("<include>");
-  const ai = await (await request.get("/docs/install-with-ai.md")).text();
+  const ai = await (await request.get("/docs/self-hosting/install-with-ai.md")).text();
   expect(ai).toContain('```text title="Prompt for your computer"');
   expect(ai).toContain("Install takewon on this computer.");
-  expect(ai).toContain("[Getting help](/docs/help)");
-  const req = await (await request.get("/docs/requirements.md")).text();
+  expect(ai).toContain("[Getting help](/docs/self-hosting/help)");
+  const req = await (await request.get("/docs/self-hosting/requirements.md")).text();
   expect(req).toMatch(/\| Processor +\| 4 cores/);
 });
 
@@ -152,7 +175,7 @@ test("every docs page has Copy Markdown and the AI chat links", async ({ page, c
     await expect(page.getByRole("button", { name: "Copy Markdown" }), path).toBeVisible();
     await expect(page.getByRole("button", { name: "Open", exact: true }), path).toBeVisible();
   }
-  await page.goto("/docs/install-with-ai");
+  await page.goto("/docs/self-hosting/install-with-ai");
   const copy = page.getByRole("button", { name: "Copy Markdown" });
   if (info.project.name !== "phone") {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -164,7 +187,7 @@ test("every docs page has Copy Markdown and the AI chat links", async ({ page, c
   await page.getByRole("button", { name: "Open", exact: true }).click();
   await expect(page.getByRole("link", { name: /Open in ChatGPT/ })).toHaveAttribute("href", /chatgpt\.com/);
   await expect(page.getByRole("link", { name: /Open in Claude/ })).toHaveAttribute("href", /claude\.ai/);
-  await expect(page.getByRole("link", { name: /View as Markdown/ })).toHaveAttribute("href", "/docs/install-with-ai.md");
+  await expect(page.getByRole("link", { name: /View as Markdown/ })).toHaveAttribute("href", "/docs/self-hosting/install-with-ai.md");
 });
 
 test("the Zoom guide sends people to the Zoom page under Integrations and says recordings land in the Library", async ({ page }) => {
