@@ -18,6 +18,7 @@ const PAGES = [
   { path: "/docs/install", load: () => import("./docs/install/page"), title: "Install on your own computer" },
   { path: "/docs/install-server", load: () => import("./docs/install-server/page"), title: "Install on a server you own" },
   { path: "/docs/install-with-ai", load: () => import("./docs/install-with-ai/page"), title: "Install with your AI agent" },
+  { path: "/docs/zoom", load: () => import("./docs/zoom/page"), title: "Bring in Zoom recordings" },
   { path: "/docs/webhooks", load: () => import("./docs/webhooks/page"), title: "Start automations from other apps" },
   { path: "/docs/updating", load: () => import("./docs/updating/page"), title: "Updating and backups" },
   { path: "/docs/uninstall", load: () => import("./docs/uninstall/page"), title: "Uninstalling" },
@@ -50,6 +51,39 @@ describe("the privacy, terms, support and docs pages", () => {
       expect(container).toHaveTextContent("Otaku Solutions");
       unmount();
     }
+  });
+
+  it("says the support hours and how soon the first reply comes", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Support hours");
+    expect(container).toHaveTextContent("Monday to Friday, 9 AM to 5 PM Pacific time");
+    expect(container).toHaveTextContent("first reply within one business day");
+  });
+
+  it("sends Zoom users to the Zoom page under Integrations and says recordings land in the Library", async () => {
+    const { default: Zoom } = await import("./docs/zoom/page");
+    const { container } = render(<Zoom />);
+    const links = screen.getAllByRole("link", { name: "Settings, Integrations, Zoom" });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link.getAttribute("href")).toMatch(/\/settings\/integrations\/zoom$/);
+    expect(container).toHaveTextContent("Past Recordings");
+    expect(container).toHaveTextContent("Library");
+    expect(container).not.toHaveTextContent("Uploads");
+  });
+
+  it("says in the privacy policy what takewon reads from Zoom and when it deletes the sign-in", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Zoom");
+    expect(container).toHaveTextContent("the list of your cloud recordings");
+    expect(container).toHaveTextContent("delete it when you disconnect in Settings or remove takewon from Zoom");
+  });
+
+  it("carries Zoom's domain check on every page", async () => {
+    const { readFileSync } = await import("node:fs");
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    expect(layout).toContain('other: { "zoom-domain-verification": "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783" }');
   });
 
   it("covers what directories ask a privacy policy to cover", async () => {
