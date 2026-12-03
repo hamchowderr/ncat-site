@@ -12,7 +12,7 @@ type Clip = ClipSpan & { target: HTMLElement };
 
 /**
  * The page's sections as clips, top to bottom. A section names its clip with `data-clip`.
- * Reading pages (privacy, terms, docs) have no sections, so each heading starts a clip,
+ * Reading pages (privacy, terms) have no sections, so each heading starts a clip,
  * named by its own `data-clip` or cut from its text.
  * The footer is the last clip.
  */
@@ -139,9 +139,6 @@ export function TimelineBar() {
   const go = (c: Clip) => c.target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
 
   const total = clips.reduce((s, c) => s + c.height, 0) || 1;
-
-  // The docs have their own sidebar and page outline, and the bar would cover the sidebar's foot.
-  if (pathname.startsWith("/docs")) return null;
 
   return (
     <div className="tl" data-testid="timeline">

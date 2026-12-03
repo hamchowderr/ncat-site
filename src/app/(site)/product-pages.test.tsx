@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
 import { MCP_CONNECT, MCP_TOOLS } from "@/lib/mcp-tools";
-import sitemap from "./sitemap";
+import sitemap from "../sitemap";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
 

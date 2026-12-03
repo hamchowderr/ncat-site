@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { qualities: [75, 90] },
+  // The site pages and the docs have their own root layouts, so one 404 page answers for both.
+  experimental: { globalNotFound: true },
 };
 
 // Fumadocs: the docs under /docs are MDX files in content/docs (src/lib/source.ts).

@@ -1,27 +1,21 @@
-/* Fumadocs, for the docs under /docs only. Loaded by app/docs/layout.tsx, so its base styles (border
-   colours, body colours) never reach the rest of the site. Coloured with the site tokens; no dark mode. */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+/* Fumadocs' own setup for the docs under /docs: Tailwind with its reset, then Fumadocs' theme and styles.
+   Only the docs layout loads this file, and the site's stylesheets never load on the docs. */
+@import "tailwindcss" source(none);
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @source "../../../node_modules/fumadocs-ui/dist";
 @source "../../components/docs";
+@source "../../components/DocPrompts.tsx";
+@source "../../components/DocIndex.tsx";
+@source "../../components/mdx.tsx";
 @source "./";
 
 @theme {
-  --color-fd-background: #ffffff;
-  --color-fd-foreground: #0b0b12;
-  --color-fd-primary: #3d24c4;
-  --color-fd-primary-foreground: #ffffff;
-  --color-fd-accent: #efecff;
-  --color-fd-accent-foreground: #3d24c4;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, monospace;
 }
 
-/* Fumadocs expects Tailwind's reset: its sidebar, outline and heading links carry no underline.
-   Links in the docs' prose keep theirs from Fumadocs' typography styles. */
-@layer base {
-  .takewon-docs a {
-    text-decoration: none;
-  }
+/* The brand mark's colour (BrandMark fills with var(--accent), as on the rest of the site). */
+:root {
+  --accent: #5b3df5;
 }

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import BetaPage from "./page";
-import sitemap from "../sitemap";
+import sitemap from "../../sitemap";
 import { EarlyAccess } from "@/components/sections/EarlyAccess";
 import { Footer } from "@/components/sections/Footer";
 import { ROADMAP } from "@/components/sections/Beta";

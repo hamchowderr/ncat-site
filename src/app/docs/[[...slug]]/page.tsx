@@ -2,7 +2,6 @@ import { findNeighbour } from "fumadocs-core/page-tree";
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DocsContainer } from "@/components/docs/DocsContainer";
 import { getMDXComponents } from "@/components/mdx";
 import { docMetadata, formatDate } from "@/components/DocPage";
 import { source } from "@/lib/source";
@@ -19,7 +18,7 @@ export default async function Page({ params }: Props) {
   const { previous, next } = findNeighbour(source.pageTree, page.url);
   const bare = (item?: { name: React.ReactNode; url: string }) => item && { name: item.name, url: item.url, description: item === previous ? "Previous" : "Next" };
   return (
-    <DocsPage toc={page.data.toc} slots={{ container: DocsContainer }} footer={{ items: { previous: bare(previous), next: bare(next) } }}>
+    <DocsPage toc={page.data.toc} footer={{ items: { previous: bare(previous), next: bare(next) } }}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <p className="doc-updated text-sm text-fd-muted-foreground">
         Last updated <time dateTime={page.data.updated}>{formatDate(page.data.updated)}</time>

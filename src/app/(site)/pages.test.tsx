@@ -9,11 +9,11 @@ const phone = css.slice(css.indexOf("/* ---------- Phones: a layout made for the
 
 describe("where the engine section lives", () => {
   it("is not on the home page", () => {
-    expect(readFileSync("src/app/page.tsx", "utf8")).not.toMatch(/Engine/);
+    expect(readFileSync("src/app/(site)/page.tsx", "utf8")).not.toMatch(/Engine/);
   });
 
   it("is on the About page, after the quote and before early access", () => {
-    const about = readFileSync("src/app/about/page.tsx", "utf8");
+    const about = readFileSync("src/app/(site)/about/page.tsx", "utf8");
     const order = ["<AboutQuote />", "<Engine />", "<EarlyAccess />"].map((t) => about.indexOf(t));
     expect(order.every((i) => i > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -103,7 +103,7 @@ describe("names on the site", () => {
 
 describe("the Impeccable review fixes", () => {
   it("asks for sign-ups straight after the scene and tells the set-up-once story only once", () => {
-    const page = readFileSync("src/app/page.tsx", "utf8");
+    const page = readFileSync("src/app/(site)/page.tsx", "utf8");
     expect(page).not.toMatch(/HowItWorks/);
     expect(page.indexOf("<MidCta />")).toBe(page.indexOf("<SplitScene />") + "<SplitScene />\n      ".length);
   });

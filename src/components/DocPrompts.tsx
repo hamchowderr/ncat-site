@@ -15,20 +15,21 @@ export function ServerPrompt() {
 }
 
 export function StartServicesCode() {
-  return <DocCode label="Start the services" code={`${COMPOSE} up -d`} />;
+  return <DocCode lang="bash" label="Start the services" code={`${COMPOSE} up -d`} />;
 }
 
 export function AdminKeyCode() {
-  return <DocCode label="Admin key" code={`${COMPOSE} exec convex ./generate_admin_key.sh`} />;
+  return <DocCode lang="bash" label="Admin key" code={`${COMPOSE} exec convex ./generate_admin_key.sh`} />;
 }
 
 export function SetupBackendCode() {
-  return <DocCode label="Set up the backend" code={`${COMPOSE} run --rm setup`} />;
+  return <DocCode lang="bash" label="Set up the backend" code={`${COMPOSE} run --rm setup`} />;
 }
 
 export function CorsRuleCode() {
   return (
     <DocCode
+      lang="json"
       label="CORS rule"
       code={`[
   {
@@ -43,7 +44,7 @@ export function CorsRuleCode() {
 }
 
 export function UpdateServerCode() {
-  return <DocCode label="Update on a server" code={`git pull\n${COMPOSE} pull\n${COMPOSE} up -d\n${COMPOSE} run --rm setup`} />;
+  return <DocCode lang="bash" label="Update on a server" code={`git pull\n${COMPOSE} pull\n${COMPOSE} up -d\n${COMPOSE} run --rm setup`} />;
 }
 
 const WEBHOOK_CALL = `curl -X POST "https://<your backend web address>/automations/hook?id=<automation id>" \\
@@ -53,7 +54,7 @@ const WEBHOOK_CALL = `curl -X POST "https://<your backend web address>/automatio
   -d '{"file_url": "https://files.example/interview.mp4", "callback_url": "https://n8n.example/webhook/done"}'`;
 
 export function WebhookCallCode() {
-  return <DocCode label="Start a run" code={WEBHOOK_CALL} />;
+  return <DocCode lang="bash" label="Start a run" code={WEBHOOK_CALL} />;
 }
 
 const RUN_STATUS = `{
@@ -68,7 +69,7 @@ const RUN_STATUS = `{
 }`;
 
 export function RunStatusCode() {
-  return <DocCode label="Run status" code={RUN_STATUS} />;
+  return <DocCode lang="json" label="Run status" code={RUN_STATUS} />;
 }
 
 const SEND_ON = `{
@@ -81,5 +82,5 @@ const SEND_ON = `{
 }`;
 
 export function SendOnBodyCode() {
-  return <DocCode label="Send to a URL body" code={SEND_ON} />;
+  return <DocCode lang="json" label="Send to a URL body" code={SEND_ON} />;
 }

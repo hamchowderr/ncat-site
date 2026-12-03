@@ -55,9 +55,9 @@ test("search results hold the docs' words, never the names of their blocks", asy
 
 test("the AI apps doc gives the one address and lists every tool", async ({ page }) => {
   await page.goto("/docs/ai-apps");
-  await expect(page.locator("#main")).toContainText("https://mcp.takewon.com/mcp");
+  await expect(page.locator("#nd-page")).toContainText("https://mcp.takewon.com/mcp");
   await expect(page.locator(".doc-table tbody tr")).toHaveCount(26);
-  for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask takewon support"]) await expect(page.locator("#main")).toContainText(tool);
+  for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask takewon support"]) await expect(page.locator("#nd-page")).toContainText(tool);
   await expect(page.getByRole("link", { name: "Settings, Integrations, AI Apps" })).toHaveAttribute("href", "https://app.takewon.com/settings/integrations?tab=ai-apps");
 });
 
@@ -73,8 +73,9 @@ test("the requirements table gives the computer minimum", async ({ page }) => {
 
 test("the AI install page has a copy button for each prompt", async ({ page }) => {
   await page.goto("/docs/install-with-ai");
-  await expect(page.getByRole("button", { name: "Copy Prompt for your computer" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Copy Prompt for a server" })).toBeVisible();
+  for (const title of ["Prompt for your computer", "Prompt for a server"]) {
+    await expect(page.locator("figure", { hasText: title }).getByRole("button")).toBeVisible();
+  }
 });
 
 test("docs pages never scroll sideways", async ({ page }) => {
@@ -82,6 +83,29 @@ test("docs pages never scroll sideways", async ({ page }) => {
     await page.goto(path);
     const { doc, vw } = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, vw: window.innerWidth }));
     expect(doc, path).toBeLessThanOrEqual(vw);
+  }
+});
+
+test("the docs are Fumadocs' own pages: none of the site's header or styles, and back again", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "Docs", exact: true }).click();
+  await expect(page).toHaveURL(/\/docs$/);
+  await expect(page.locator("#nd-page")).toBeVisible();
+  await expect(page.locator(".nav-in")).toHaveCount(0);
+  // the site's stylesheet is not on the page: its h1 is far larger than Fumadocs' 1.75rem
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector("h1")!).fontSize)).toBe("28px");
+  // the takewon logo in Fumadocs' nav goes home
+  await page.getByRole("link", { name: "takewon", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".nav-in")).toBeVisible();
+  await expect(page.locator("#nd-page")).toHaveCount(0);
+});
+
+test("an address that matches nothing gets the site's 404, in the docs too", async ({ page }) => {
+  for (const path of ["/no-such-page", "/docs/no-such-page"]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("That page isn’t here.");
   }
 });
 

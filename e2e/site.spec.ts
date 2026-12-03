@@ -78,8 +78,10 @@ test("every internal link points at a real page or section", async ({ page, requ
   }
 });
 
-test("share image, icon, sitemap and robots are served", async ({ request }) => {
-  for (const url of ["/opengraph-image", "/icon.svg", "/sitemap.xml", "/robots.txt"]) expect((await request.get(url)).status(), url).toBe(200);
+test("share image, icon, sitemap and robots are served", async ({ page, request }) => {
+  await page.goto("/");
+  const share = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!).pathname;
+  for (const url of [share, "/icon.svg", "/sitemap.xml", "/robots.txt"]) expect((await request.get(url)).status(), url).toBe(200);
   const map = await (await request.get("/sitemap.xml")).text();
   expect(map).toContain("/pricing");
   expect(map).toContain("/about");
@@ -922,18 +924,18 @@ test("every docs page answers and the index opens each one", async ({ page }) =>
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await page.locator("#main a[href*='github.com']").count(), path).toBe(0);
+    expect(await page.locator("#nd-page a[href*='github.com']").count(), path).toBe(0);
   }
   await page.goto("/docs");
   await page.locator(".doc-list").getByRole("link", { name: "Install with your AI agent" }).click();
   await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
-  await expect(page.locator(".doc-code")).toHaveCount(2);
+  await expect(page.locator("#nd-page figure")).toHaveCount(2);
 });
 
 test("the AI install prompts fit the page, with no box wider than the screen", async ({ page }) => {
   await page.goto("/docs/install-with-ai");
   const width = await page.evaluate(() => document.documentElement.clientWidth);
-  for (const box of await page.locator(".doc-code").all()) {
+  for (const box of await page.locator("#nd-page figure").all()) {
     const b = (await box.boundingBox())!;
     expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
   }

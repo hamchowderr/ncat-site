@@ -1,6 +1,5 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
-import { DocCode } from "@/components/DocCode";
 import { DocHelp } from "@/components/DocHelp";
 import { DocIndex } from "@/components/DocIndex";
 import {
@@ -23,7 +22,6 @@ import { AiAppsSettingsLink, ContactEmailLink, McpAddress, McpConnectSteps, McpT
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
-    DocCode,
     DocHelp,
     DocIndex,
     LocalPrompt,

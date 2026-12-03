@@ -11,7 +11,7 @@ export function DocIndex() {
           <ul className="doc-list">
             {group.docs.map((doc) => (
               <li key={doc.path}>
-                <Link href={doc.path}>{doc.title}</Link> <span>{doc.what}</span>
+                <Link href={doc.path}>{doc.title}</Link>: {doc.what}
               </li>
             ))}
           </ul>

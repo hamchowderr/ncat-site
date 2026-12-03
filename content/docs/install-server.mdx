@@ -17,19 +17,29 @@ updated: "2026-12-01"
 
 Every service listens on 127.0.0.1 only, so nothing is reachable from the internet until a tunnel or reverse proxy forwards to it. With a Cloudflare Tunnel, open nothing but SSH. With a reverse proxy, open SSH, 80 and 443 only, and allow SSH before you turn the firewall on. Never publish ports 3210, 3211, 4111, 6791 or 8080 directly.
 
-<DocCode label="Firewall on Ubuntu" code={"sudo ufw allow OpenSSH\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\nsudo ufw enable"} />
+```bash title="Firewall on Ubuntu"
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+```
 
 ## 2. Get the code
 
 Clone the repository. The code is source-available, so no sign in is needed.
 
-<DocCode label="Get the code" code="cd ~ && git clone https://github.com/hamchowderr/takewon.git && cd takewon" />
+```bash title="Get the code"
+cd ~ && git clone https://github.com/hamchowderr/takewon.git && cd takewon
+```
 
 ## 3. Fill in the settings file
 
 Copy the example settings file, then fill it in: your storage bucket, your model key and the public addresses. To use OpenAI or Google instead of Anthropic, set `CHAT_MODEL` and that provider's key. Make each secret it asks for with `openssl rand -hex 32`. Keep a copy of the file in your password manager, and never commit it.
 
-<DocCode label="Settings file" code={"cp deploy/.env.example deploy/.env\nchmod 600 deploy/.env"} />
+```bash title="Settings file"
+cp deploy/.env.example deploy/.env
+chmod 600 deploy/.env
+```
 
 ## 4. Start the services
 

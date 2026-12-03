@@ -111,12 +111,12 @@ describe("Site header menu", () => {
       const page = doc
         ? join("content/docs", `${doc[1] ?? "index"}.mdx`)
         : uc
-          ? "src/app/use-cases/[id]/page.tsx"
+          ? "src/app/(site)/use-cases/[id]/page.tsx"
           : talk
-            ? "src/app/talks/[talk]/page.tsx"
+            ? "src/app/(site)/talks/[talk]/page.tsx"
             : path
-              ? join("src/app", path, "page.tsx")
-              : "src/app/page.tsx";
+              ? join("src/app/(site)", path, "page.tsx")
+              : "src/app/(site)/page.tsx";
       expect(existsSync(page), item.href).toBe(true);
     }
   });

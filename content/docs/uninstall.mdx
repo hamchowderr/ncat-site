@@ -13,13 +13,17 @@ If you might want your automations back, make a backup. See [Updating and backup
 
 On a server, run this in the folder you cloned. For the desktop app, run it in the app's `stack` folder, with `compose.yml` and `.env` in place of the `deploy/` paths. On a Mac that folder is `~/Library/Application Support/io.otakusolutions.desktop/stack/`.
 
-<DocCode label="Stop and delete the data" code="docker compose -f deploy/compose.yml --env-file deploy/.env down -v" />
+```bash title="Stop and delete the data"
+docker compose -f deploy/compose.yml --env-file deploy/.env down -v
+```
 
 This removes the containers and deletes the database, the agent's memory and the job queue. Without `-v`, the data stays. To only stop it, use `stop` instead; `up -d` starts it again.
 
 ## 3. Remove the downloaded programs
 
-<DocCode label="Remove unused programs" code="docker image prune -a" />
+```bash title="Remove unused programs"
+docker image prune -a
+```
 
 This frees about 9 GB. It removes every Docker image on the computer that no container uses, not only takewon's.
 

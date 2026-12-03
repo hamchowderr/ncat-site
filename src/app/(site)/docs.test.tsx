@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Footer } from "@/components/sections/Footer";
 import { CONTACT_EMAIL, CONTACT_HREF, DISCORD_URL } from "@/lib/contact";
 import { DOC_PATHS } from "@/lib/docs";
-import sitemap from "./sitemap";
+import sitemap from "../sitemap";
 
 const PAGES = [
   { path: "/privacy", load: () => import("./privacy/page"), title: "Privacy Policy" },
