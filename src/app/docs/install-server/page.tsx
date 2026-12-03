@@ -41,7 +41,7 @@ export default function InstallServerPage() {
         <li>Any Linux server, Intel, AMD or ARM, with SSH access and sudo. Nothing else runs there, so takewon can use every core.</li>
         <li>Docker Engine with the Compose plugin, started at boot, plus git, curl and openssl.</li>
         <li>HTTPS in front of it: Coolify, Caddy, Traefik or nginx, or a Cloudflare Tunnel with no ports opened.</li>
-        <li>A domain where you can add DNS records, your storage bucket and an Anthropic key.</li>
+        <li>A domain where you can add DNS records, your storage bucket and a key for the agent&apos;s model (Anthropic by default, or OpenAI or Google).</li>
       </ul>
 
       <h2>1. Open only the ports you need</h2>
@@ -60,7 +60,7 @@ export default function InstallServerPage() {
 
       <h2>3. Fill in the settings file</h2>
       <p>
-        Copy the example settings file, then fill it in: your storage bucket, your Anthropic key and the public addresses. Make each secret it asks for
+        Copy the example settings file, then fill it in: your storage bucket, your model key and the public addresses. To use OpenAI or Google instead of Anthropic, set <code>CHAT_MODEL</code> and that provider&apos;s key. Make each secret it asks for
         with <code>openssl rand -hex 32</code>. Keep a copy of the file in your password manager, and never commit it.
       </p>
       <DocCode label="Settings file" code={"cp deploy/.env.example deploy/.env\nchmod 600 deploy/.env"} />

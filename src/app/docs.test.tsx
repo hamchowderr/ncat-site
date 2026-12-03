@@ -205,4 +205,16 @@ describe("the privacy, terms, support and docs pages", () => {
     expect(container).toHaveTextContent("Help is by email. Write to the address in your purchase email");
     expect(screen.getByRole("table", { name: "Common problems" }).querySelectorAll("tbody tr").length).toBeGreaterThan(5);
   });
+
+  it("does not say the agent needs an Anthropic key: Anthropic is the default, OpenAI, Google and a ChatGPT plan work too", async () => {
+    const { default: Req } = await import("./docs/requirements/page");
+    const req = render(<Req />).container;
+    expect(req).toHaveTextContent("Anthropic is the default. An OpenAI or Google key works too.");
+    expect(req).toHaveTextContent(/sign in with your ChatGPT plan/);
+    expect(req).not.toHaveTextContent("An Anthropic API key.");
+    const { default: Server } = await import("./docs/install-server/page");
+    const server = render(<Server />).container;
+    expect(server).not.toHaveTextContent("an Anthropic key");
+    expect(server).toHaveTextContent(/set CHAT_MODEL and that provider.s key/);
+  });
 });

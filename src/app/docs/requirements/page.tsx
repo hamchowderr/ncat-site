@@ -65,7 +65,7 @@ export default function RequirementsPage() {
           key.
         </li>
         <li>
-          <strong>A key for the agent&apos;s model.</strong> An Anthropic API key.
+          <strong>A key for the agent&apos;s model.</strong> Anthropic is the default. An OpenAI or Google key works too. On a copy you run yourself, you can instead sign in with your ChatGPT plan in Settings, Agent, once it is running.
         </li>
         <li>
           <strong>A domain on Cloudflare, or web addresses of your own.</strong> Browsers send uploads straight to your storage, and finished jobs report
