@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light",
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable} ${archivo.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${mono.variable} ${archivo.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Announce />
