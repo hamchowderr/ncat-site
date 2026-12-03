@@ -112,6 +112,21 @@ export default function PrivacyPage() {
         stay in your Library until you delete them. takewon does not join meetings, read chats or change anything in Zoom.
       </p>
 
+      <h2 data-clip="Chat apps">Slack, Discord and Telegram</h2>
+      <p>
+        When your team adds takewon to Slack, Discord or Telegram, takewon receives the messages that mention it, the messages people send it
+        directly, and replies in the threads it is part of. In a Telegram group, Telegram may pass it the group&apos;s other messages too; takewon
+        answers only the ones that mention it or reply to it. To know who wrote, takewon reads the writer&apos;s name and account id in that app, and in
+        Slack their email address, and matches them to a person on your team. Videos someone sends it in Slack are copied into your team&apos;s storage
+        and Library. It also reads the list of channels, so you can pick one for review activity. What you ask the agent there, and its answers, are
+        kept like any other agent chat. Your Slack workspace&apos;s access token is stored encrypted; we delete it, with the Slack people and review
+        threads linked to it, when you disconnect Slack in Settings or your workspace removes the takewon app. Removing a Discord server or Telegram
+        group, or unlinking your own account, in Settings deletes that link.
+      </p>
+      <p>
+        The takewon agent&apos;s answers come from an AI model and can be wrong. Check what it tells you before you rely on it.
+      </p>
+
       <h2 data-clip="Helpers">Who helps us run takewon</h2>
       <p>We share information only with the services that run takewon for us, and only what each one needs:</p>
       <ul>

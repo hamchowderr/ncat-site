@@ -48,6 +48,9 @@ export const DOC_GROUPS: DocGroup[] = [
         what: "Connect Claude, ChatGPT, Cursor, n8n or any app that speaks MCP, then run automations from the chat.",
       },
       { path: "/docs/zoom", title: "Bring in Zoom recordings", what: "Connect Zoom so cloud recordings come into the Library by themselves, and how to disconnect." },
+      { path: "/docs/slack", title: "Use takewon in Slack", what: "Add takewon to Slack, ask the agent, send it videos, and get review activity and alerts there." },
+      { path: "/docs/discord", title: "Use takewon in Discord", what: "Add the agent to your Discord server, ask it, send it files, and get review activity and alerts there." },
+      { path: "/docs/telegram", title: "Use takewon in Telegram", what: "Link your Telegram, ask the agent, send it files, and get alerts with Approve and Send back." },
     ],
   },
   {

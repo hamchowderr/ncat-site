@@ -126,3 +126,21 @@ test("the Zoom guide sends people to the Zoom page under Integrations and says r
   await expect(body).toContainText("Library");
   await expect(body).not.toContainText("Uploads");
 });
+
+for (const app of [
+  { slug: "slack", name: "Slack", title: "Use takewon in Slack", links: 2 },
+  { slug: "discord", name: "Discord", title: "Use takewon in Discord", links: 2 },
+  { slug: "telegram", name: "Telegram", title: "Use takewon in Telegram", links: 2 },
+]) {
+  test(`the ${app.name} guide sends people to its page under Integrations and says the agent can be wrong`, async ({ page }) => {
+    await page.goto(`/docs/${app.slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(app.title);
+    const links = page.locator("#nd-page").getByRole("link", { name: `Settings, Integrations, ${app.name}` });
+    await expect(links).toHaveCount(app.links);
+    for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+      expect(href).toMatch(new RegExp(`/settings/integrations/${app.slug}$`));
+    const body = page.locator("#nd-page");
+    await expect(body).toContainText("can be wrong");
+    await expect(body.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+  });
+}
