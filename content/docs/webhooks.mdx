@@ -1,0 +1,42 @@
+---
+title: Start automations from other apps
+description: An automation whose trigger is Webhook starts a run each time another app, such as n8n, a script or a form, sends a POST to its address. Copy the address from the trigger panel in the automation's editor. The automation has to be switched on.
+metaDescription: Start a takewon automation with a webhook from n8n, a script or a form, follow the run, check the signed callback, and send files on from a run.
+updated: "2026-12-01"
+---
+
+## Sending a call
+
+<WebhookCallCode />
+
+- **The token** goes in an `X-Takewon-Token` header, as `Authorization: Bearer <token>`, or in the address as `&token=`. A header keeps it out of server logs.
+- **`file_url`** (or `url`) is the file the run works on. `files` hands over several links at once, up to 100.
+- Everything else in the body is kept with the run, and its steps can use it.
+- `Idempotency-Key` is optional. Send the same key again within a day and no second run starts: the answer is the first run, with `"repeat": true`.
+- `callback_url` is optional. When the run ends, its report is posted there.
+
+## The answer
+
+A new run answers `202` with a `run_id` and a `status_url`. A call it cannot use answers `422` with what is wrong, a wrong token `403`, and a switched off automation `409`.
+
+## How the run went
+
+A GET to `status_url`, with the token sent the same ways as above, answers:
+
+<RunStatusCode />
+
+`status` is `running`, `waiting`, `done`, `failed` or `cancelled`. `files` holds the finished files once it is done.
+
+## The callback
+
+When the run ends, the same report is posted to `callback_url` as JSON. It carries an `X-Takewon-Signature: sha256=<hex>` header: the HMAC SHA256 of the body, keyed with the automation's token. Check it before you trust the post. If the address does not answer with a 2xx, it is tried again after 30 seconds, 2 minutes and 10 minutes, then left.
+
+## Sending files on from a run
+
+Put a Send to a URL step in an automation, and it posts the files that reach it to an address you give, such as an n8n webhook, then hands the same files to the next step. The body is JSON:
+
+<SendOnBodyCode />
+
+It is signed the same way, in `X-Takewon-Signature`. If the address does not answer with a 2xx, it is tried again after 30 seconds, 2 minutes and 10 minutes; after that the step fails, and an If it fails path after it can pick up from there.
+
+<DocHelp />
