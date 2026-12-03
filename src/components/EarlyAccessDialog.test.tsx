@@ -102,6 +102,6 @@ describe("early access as a pop-up", () => {
     next();
     fireEvent.click(screen.getByLabelText("Just me"));
     next();
-    expect((screen.getByLabelText("Podcasts") as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByLabelText("Podcasts")).toBeChecked();
   });
 });

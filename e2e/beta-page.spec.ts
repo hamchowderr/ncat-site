@@ -32,7 +32,7 @@ test("the form on the beta page takes the first step", async ({ page }) => {
   const form = page.locator("#early form.ea");
   await form.getByRole("button", { name: /next|continue/i }).first().click();
   // an empty first step says what is missing instead of moving on
-  await expect(form.locator(".ea-err").first()).toBeVisible();
+  await expect(form.locator("[data-slot=field-error]").first()).toBeVisible();
 });
 
 test("every link on the beta page points at a real page or section", async ({ page, request }) => {
