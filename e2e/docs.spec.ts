@@ -114,6 +114,52 @@ test("a docs page has one main landmark", async ({ page }) => {
   await expect(page.getByRole("main")).toHaveCount(1);
 });
 
+// Fumadocs' AI page actions: every page as Markdown, an index of them at /llms.txt, all of them at /llms-full.txt
+test("/llms.txt lists every docs page as Markdown, and each one serves", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.ok()).toBe(true);
+  const index = await res.text();
+  for (const path of DOC_PATHS) {
+    const md = `${path}.md`;
+    expect(index, md).toContain(`(${md})`);
+    const page = await request.get(md);
+    expect(page.status(), md).toBe(200);
+    expect(await page.text(), md).toMatch(/^# \S/);
+  }
+});
+
+test("the Markdown holds the docs' prompts and tables, never the names of their blocks", async ({ request }) => {
+  const full = await (await request.get("/llms-full.txt")).text();
+  expect(full).not.toMatch(/<[A-Z]\w+/);
+  const ai = await (await request.get("/docs/install-with-ai.md")).text();
+  expect(ai).toContain('```text title="Prompt for your computer"');
+  expect(ai).toContain("Install takewon on this computer.");
+  expect(ai).toContain("[Getting help](/docs/help)");
+  const req = await (await request.get("/docs/requirements.md")).text();
+  expect(req).toMatch(/\| Processor +\| 4 cores/);
+});
+
+test("every docs page has Copy Markdown and the AI chat links", async ({ page, context }, info) => {
+  for (const path of DOC_PATHS) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Copy Markdown" }), path).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open", exact: true }), path).toBeVisible();
+  }
+  await page.goto("/docs/install-with-ai");
+  const copy = page.getByRole("button", { name: "Copy Markdown" });
+  if (info.project.name !== "phone") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await copy.click();
+    await expect(page.getByRole("button", { name: "Copied Markdown" })).toBeVisible();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain("Install takewon on this computer.");
+  }
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.getByRole("link", { name: /Open in ChatGPT/ })).toHaveAttribute("href", /chatgpt\.com/);
+  await expect(page.getByRole("link", { name: /Open in Claude/ })).toHaveAttribute("href", /claude\.ai/);
+  await expect(page.getByRole("link", { name: /View as Markdown/ })).toHaveAttribute("href", "/docs/install-with-ai.md");
+});
+
 test("the Zoom guide sends people to the Zoom page under Integrations and says recordings land in the Library", async ({ page }) => {
   await page.goto("/docs/zoom");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bring in Zoom recordings");
