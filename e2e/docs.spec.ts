@@ -125,4 +125,6 @@ test("the Zoom guide sends people to the Zoom page under Integrations and says r
   await expect(body).toContainText("Past Recordings");
   await expect(body).toContainText("Library");
   await expect(body).not.toContainText("Uploads");
+  // the whole-account Zoom app is not offered on the hosted app
+  await expect(body).not.toContainText(/whole Zoom account/i);
 });

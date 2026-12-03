@@ -48,6 +48,7 @@ describe("the privacy, terms, support and licence pages", () => {
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Zoom");
     expect(container).toHaveTextContent("the list of your cloud recordings");
     expect(container).toHaveTextContent("delete it when you disconnect in Settings or remove takewon from Zoom");
+    expect(container.textContent).not.toMatch(/whole Zoom account/i);
   });
 
   it("carries Zoom's domain check on every page", async () => {
