@@ -32,10 +32,17 @@
     "review",
     "clients",
     "translations",
-    "---Run and connect---",
+    "---Integrations---",
     "webhooks",
     "ai-apps",
+    "chat-apps",
+    "meeting-recordings",
     "zoom",
+    "dropbox",
+    "---Account---",
+    "account",
+    "notifications",
+    "members",
     "---Help---",
     "get-help"
   ]
