@@ -1,8 +1,10 @@
+import { asMarkdown } from "fumadocs-core/server";
 import { APP_URL, CONTACT_EMAIL, CONTACT_HREF, MCP_URL } from "@/lib/contact";
 import { MCP_CONNECT, MCP_TOOLS } from "@/lib/mcp-tools";
 
 /** The address every AI app connects to. */
 export function McpAddress() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return (
     <p>
       <code>{MCP_URL}</code>
@@ -12,11 +14,13 @@ export function McpAddress() {
 
 /** The dashboard's AI Apps tab, where the address and each app's steps are shown. */
 export function AiAppsSettingsLink() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return <a href={`${APP_URL}/settings/integrations?tab=ai-apps`}>Settings, Integrations, AI Apps</a>;
 }
 
 /** How to connect each app, one heading and numbered list per app. */
 export function McpConnectSteps() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return (
     <>
       {MCP_CONNECT.map((c) => (
@@ -40,6 +44,7 @@ export function McpConnectSteps() {
 
 /** Every tool the MCP server offers, one table per group. */
 export function McpToolTables() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return (
     <>
       {MCP_TOOLS.map((t) => (
@@ -66,5 +71,6 @@ export function McpToolTables() {
 
 /** The support address as a mail link. */
 export function ContactEmailLink() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>;
 }
