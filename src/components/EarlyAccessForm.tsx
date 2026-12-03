@@ -1,7 +1,7 @@
 "use client";
 
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { useEffect, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import {
   CONTENT,
   PLATFORMS,
@@ -42,13 +42,27 @@ const EMPTY: EarlyAccessInput = {
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string } | { kind: "error"; message: string };
 
-export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedUp) => void; tried?: string } = {}) {
-  const [step, setStep] = useState(0);
+/** The answers so far and the screen they're on. */
+export type Draft = {
+  data: EarlyAccessInput;
+  setData: Dispatch<SetStateAction<EarlyAccessInput>>;
+  step: number;
+  setStep: Dispatch<SetStateAction<number>>;
+  reset: () => void;
+};
+
+/**
+ * Holds the answers, and writes in what the page passes before the form shows: text typed
+ * in an ask bar, or an answer picked on a step preview. The pop-up keeps this while it is
+ * closed, so a half-filled form keeps its answers.
+ */
+export function useEarlyAccessDraft(): Draft {
   const [data, setData] = useState<EarlyAccessInput>(EMPTY);
-  const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const heading = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
+  const [step, setStep] = useState(0);
+  const reset = useCallback(() => {
+    setData(EMPTY);
+    setStep(0);
+  }, []);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -67,6 +81,17 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
       window.removeEventListener(PICK_EVENT, onPick);
     };
   }, []);
+
+  return { data, setData, step, setStep, reset };
+}
+
+export function EarlyAccessForm({ onSent, tried = "", draft }: { onSent?: (who: SignedUp) => void; tried?: string; draft?: Draft } = {}) {
+  const own = useEarlyAccessDraft();
+  const { data, setData, step, setStep } = draft ?? own;
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
 
   useEffect(() => {
     if (moved.current) heading.current?.focus();
