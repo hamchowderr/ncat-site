@@ -17,6 +17,7 @@ export const siteMetadata: Metadata = {
   description,
   openGraph: { type: "website", siteName: "takewon", title: "takewon: Your content, social media ready.", description, url: "/" },
   robots: isIndexable() ? undefined : { index: false, follow: false },
+  other: { "zoom-domain-verification": "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783" },
   twitter: { card: "summary_large_image", title: "takewon: Your content, social media ready.", description, creator: "@hamchowderr" },
 };
 
