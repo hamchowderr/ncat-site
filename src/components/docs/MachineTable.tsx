@@ -1,7 +1,9 @@
+import { asMarkdown } from "fumadocs-core/server";
 import { MACHINE } from "@/lib/docs";
 
 /** The computer minimum, smallest and comfortable for a team. */
 export function MachineTable() {
+  asMarkdown(); // render as Markdown for AI too (llms.txt, Copy Markdown)
   return (
     <table className="doc-table" aria-label="The computer it needs">
       <thead>
