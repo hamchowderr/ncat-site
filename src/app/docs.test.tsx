@@ -132,7 +132,7 @@ describe("the privacy, terms, support and docs pages", () => {
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
     expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
     expect(screen.getByRole("link", { name: "Support" })).toHaveAttribute("href", "/support");
-    expect(screen.getByRole("link", { name: "Use from AI Apps" })).toHaveAttribute("href", "/docs/ai-apps");
+    expect(screen.getByRole("link", { name: "Use from AI Apps" })).toHaveAttribute("href", "/ai-apps");
     expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/docs");
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
     for (const page of PAGES) expect(paths).toContain(page.path);

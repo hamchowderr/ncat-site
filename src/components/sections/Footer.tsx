@@ -20,7 +20,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Resources",
     links: [
       { label: "Docs", href: "/docs" },
-      { label: "Use from AI Apps", href: "/docs/ai-apps" },
+      { label: "Use from AI Apps", href: "/ai-apps" },
       { label: "Questions", href: "/#faq" },
       { label: "Claude Code Creators Summit Talk", href: TALKS.summit },
       { label: "The KINN Talk", href: TALKS.kinn },
