@@ -409,11 +409,13 @@ test("each use case shows what goes in and what comes out as styled cards, logos
 test("the FAQ opens and closes", async ({ page }) => {
   await page.goto("/");
   const q = page.getByRole("button", { name: "Do I need n8n?" });
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
   await q.click();
   await expect(page.getByText(/Automations run inside the shell itself/)).toBeVisible();
   await expect(q).toHaveAttribute("aria-expanded", "true");
   await q.click();
   await expect(q).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
 });
 
 test("the FAQ is one centred column with no boxes, and the footer fits the page", async ({ page }) => {

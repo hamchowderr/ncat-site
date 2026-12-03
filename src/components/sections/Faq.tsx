@@ -68,7 +68,8 @@ export function FaqList({ items }: { items: { q: string; a: React.ReactNode }[] 
           <AccordionTrigger className="cursor-pointer items-center gap-6 px-1 py-6 font-display text-[clamp(17px,1.6vw,20px)] font-semibold tracking-[-0.01em] hover:text-primary hover:no-underline [&>svg]:size-5">
             {f.q}
           </AccordionTrigger>
-          <AccordionContent className="px-1 pb-7 text-base leading-[1.65] text-[var(--soft)] sm:pr-16 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-[3px]">
+          {/* forceMount: a closed answer stays in the page, hidden, so search engines read every answer */}
+          <AccordionContent forceMount className="px-1 [[data-state=closed]>&]:hidden pb-7 text-base leading-[1.65] text-[var(--soft)] sm:pr-16 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-[3px]">
             <p>{f.a}</p>
           </AccordionContent>
         </AccordionItem>
