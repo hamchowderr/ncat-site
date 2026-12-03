@@ -33,4 +33,4 @@ export const LEGAL_UPDATED = "2026-11-23";
 export const TERMS_UPDATED = "2026-12-01";
 
 /** The privacy policy changes on its own dates; it says so at the top. */
-export const PRIVACY_UPDATED = "2026-11-30";
+export const PRIVACY_UPDATED = "2026-12-03";
