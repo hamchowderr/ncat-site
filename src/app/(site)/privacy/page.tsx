@@ -112,6 +112,18 @@ export default function PrivacyPage() {
         stay in your Library until you delete them. takewon does not join meetings, read chats or change anything in Zoom.
       </p>
 
+      <h2 data-clip="Microsoft">Microsoft Teams and Microsoft 365</h2>
+      <p>
+        When you link your Microsoft account, takewon reads your name, email address, Microsoft account id and your organization&apos;s id, so it
+        knows who you are on your team. With Microsoft 365 connected, it reads the meeting recordings and files you bring in, to put them in your
+        Library and run your automations on them. In Teams, the takewon agent reads the messages you send it in your own chat with it and the ones
+        that tag it in a channel or group chat. In a channel it was added to, Teams also shows it untagged replies; takewon uses only replies in a
+        review thread it posted, adds them to that review, and ignores the rest without keeping them. It posts its answers and the alerts you set up,
+        and keeps the names of the teams and channels they go to. We keep Microsoft sign-ins encrypted and delete them when you disconnect in
+        Settings. Removing takewon from Teams stops it reading anything there. Messages and recordings already in takewon follow the rules under How
+        long we keep it.
+      </p>
+
       <h2 data-clip="Helpers">Who helps us run takewon</h2>
       <p>We share information only with the services that run takewon for us, and only what each one needs:</p>
       <ul>

@@ -50,6 +50,14 @@ describe("the privacy, terms, support and licence pages", () => {
     expect(container).toHaveTextContent("delete it when you disconnect in Settings or remove takewon from Zoom");
   });
 
+  it("says in the privacy policy what takewon reads from Microsoft Teams, and what it ignores", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Microsoft Teams and Microsoft 365");
+    expect(container).toHaveTextContent("ignores the rest without keeping them");
+    expect(container).toHaveTextContent("We keep Microsoft sign-ins encrypted and delete them when you disconnect in Settings");
+  });
+
   it("carries Zoom's domain check on every page", async () => {
     const { readFileSync } = await import("node:fs");
     // the site's pages and the docs both take their metadata from here

@@ -1022,3 +1022,13 @@ test("the home page carries Zoom's domain check in its head", async ({ page }) =
     "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783",
   );
 });
+
+// The Teams Store asks the privacy policy to say what the Teams app reads and keeps
+test("the privacy policy has a Microsoft Teams section, on desktop and phone", async ({ page }) => {
+  await page.goto("/privacy");
+  const heading = page.getByRole("heading", { level: 2, name: "Microsoft Teams and Microsoft 365" });
+  await expect(heading).toBeVisible();
+  await heading.scrollIntoViewIfNeeded();
+  await expect(page.getByText("ignores the rest without keeping them")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
