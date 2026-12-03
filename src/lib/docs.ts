@@ -5,7 +5,7 @@
  */
 
 /** The date the docs pages last changed. */
-export const DOCS_UPDATED = "2026-12-01";
+export const DOCS_UPDATED = "2026-12-03";
 
 export type DocLink = { path: string; title: string; what: string };
 export type DocGroup = { id: string; title: string; docs: DocLink[] };
@@ -47,6 +47,7 @@ export const DOC_GROUPS: DocGroup[] = [
         title: "Use takewon from AI apps",
         what: "Connect Claude, ChatGPT, Cursor, n8n or any app that speaks MCP, then run automations from the chat.",
       },
+      { path: "/docs/zoom", title: "Bring in Zoom recordings", what: "Connect Zoom so cloud recordings come into Uploads by themselves, and how to disconnect." },
     ],
   },
   {

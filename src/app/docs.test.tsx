@@ -18,6 +18,7 @@ const PAGES = [
   { path: "/docs/install", load: () => import("./docs/install/page"), title: "Install on your own computer" },
   { path: "/docs/install-server", load: () => import("./docs/install-server/page"), title: "Install on a server you own" },
   { path: "/docs/install-with-ai", load: () => import("./docs/install-with-ai/page"), title: "Install with your AI agent" },
+  { path: "/docs/zoom", load: () => import("./docs/zoom/page"), title: "Bring in Zoom recordings" },
   { path: "/docs/webhooks", load: () => import("./docs/webhooks/page"), title: "Start automations from other apps" },
   { path: "/docs/updating", load: () => import("./docs/updating/page"), title: "Updating and backups" },
   { path: "/docs/uninstall", load: () => import("./docs/uninstall/page"), title: "Uninstalling" },
