@@ -1,9 +1,17 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+  MarkdownCopyButton,
+  ViewOptionsPopover,
+} from "fumadocs-ui/layouts/docs/page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
 import { docMetadata, formatDate } from "@/components/DocPage";
+import { markdownUrl } from "@/lib/llms";
 import { source } from "@/lib/source";
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -24,6 +32,11 @@ export default async function Page({ params }: Props) {
         Last updated <time dateTime={page.data.updated}>{formatDate(page.data.updated)}</time>
       </p>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      {/* Copy the page as Markdown, or open it in an AI chat: Fumadocs' page actions */}
+      <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl(page.url)} />
+        <ViewOptionsPopover markdownUrl={markdownUrl(page.url)} />
+      </div>
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>
