@@ -5,5 +5,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "next-env.d.ts", "playwright-report/**", "test-results/**", "src/components/reactbits/**"]),
+  globalIgnores([".next/**", "out/**", "next-env.d.ts", "playwright-report/**", "test-results/**", "src/components/reactbits/**",
+    // Vendored agent skills (third-party; updated with `npx skills update`, never edited here).
+    ".claude/skills/**", ".agents/skills/**", ".impeccable/**"]),
 ]);

@@ -1,0 +1,683 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Creator Summit Talk Resources</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=DM+Mono&display=swap">
+<style>
+/* Layout: the talk as one long page. Sticky numbered index on the left follows the order of the live presentation; each section is one slide's idea told in full. Warm summit palette (peach ground, terracotta accent, warm dark bands) after the Claude Creators Summit, single light theme. */
+:root {
+  --page: #fbece4; --paper: #fffaf6; --lilac: #f7ddcf; --lilac-mist: #fcf0e8; --sand: #f5e4d8;
+  --ink: #1f1a17; --ink-soft: #5a4a41; --muted: #6b5a50; --rule: #ecd2c3;
+  --rust: #a5452a; --navy: #2b201b; --navy-deep: #3b2c25; --midnight: #1f1713; --cream: #fff6ef; --peach: #f2a983;
+  --code-bg: #2b201b; --code-fg: #fff6ef; --code-key: #f2a983; --code-dim: #cdb8ab;
+  --glow: #f3c3a9;
+  --serif: Newsreader, Georgia, serif; --sans: Manrope, system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background-color: var(--page); background-image: linear-gradient(90deg, var(--glow) 0, var(--page) 14%, var(--page) 86%, var(--glow) 100%); background-attachment: fixed; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.shell { max-width: 1200px; margin: 0 auto; padding-block: 32px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 48px); overflow-y: auto; }
+nav.index .eyebrow { margin-bottom: 8px; }
+nav.index a { display: grid; grid-template-columns: 28px 1fr; gap: 6px; padding: 7px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav.index a span { font-family: var(--mono); color: var(--muted); }
+nav.index a:hover { background: var(--lilac-mist); }
+main { display: flex; flex-direction: column; gap: 64px; min-width: 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.05; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; }
+h3 { font-size: 21px; line-height: 1.25; }
+p { margin: 0; max-width: 70ch; }
+.lead { font-size: 19px; color: var(--ink-soft); }
+section { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 24px; }
+.sec-head { display: flex; flex-direction: column; gap: 8px; }
+.hero { background: linear-gradient(180deg, var(--paper) 0, var(--paper) 70%, var(--lilac-mist) 100%); color: var(--ink); border: 1px solid var(--rule); border-radius: 20px; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 18px 40px rgba(165, 69, 42, 0.10); }
+.hero h1 { color: var(--ink); }
+.hero h1 i { color: var(--rust); }
+.hero .eyebrow { color: var(--rust); }
+.hero p { color: var(--ink-soft); font-size: 19px; }
+.hero .kicker { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); }
+.summit-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.summit-facts span { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--rust); background: var(--lilac); border-radius: 999px; padding: 6px 12px; }
+.hero .note { font-size: 13px; color: var(--muted); }
+.byline { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.byline a { color: var(--rust); }
+.grid2, .grid3, .grid4 { display: grid; gap: 16px; }
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card.soft { background: var(--lilac); border-color: transparent; }
+.card p { font-size: 15px; color: var(--ink-soft); }
+.dark { background: var(--midnight); color: var(--cream); border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 20px; }
+.dark h2 { color: var(--cream); }
+.dark .eyebrow { color: var(--peach); }
+.dark p { color: var(--cream); }
+.dark .card { background: var(--navy-deep); border-color: transparent; }
+.dark .card h3 { color: var(--peach); }
+.dark .card p { color: var(--cream); }
+.dependency { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 28px; align-items: center; }
+.dependency img { width: 100%; max-width: 360px; height: auto; background: #ffffff; border-radius: 16px; justify-self: center; }
+.dependency .cap { font-size: 13px; color: var(--code-dim); }
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--rule); vertical-align: top; }
+th { border-top: none; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--lilac-mist); }
+code { font-family: var(--mono); font-size: .88em; background: var(--lilac-mist); color: var(--ink); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre code { background: none; color: inherit; padding: 0; overflow-wrap: normal; }
+.dark code, .contact code { background: rgba(253, 248, 240, 0.14); color: var(--peach); }
+.grid2 > *, .grid3 > *, .grid4 > *, .flow > *, .dependency > * { min-width: 0; }
+.platform { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; }
+.platform .side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.platform .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+.platform h3 { font-size: 26px; }
+.platform p { font-size: 15px; color: var(--ink-soft); }
+.platform .with { background: var(--lilac-mist); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.platform .ep { font-family: var(--mono); font-size: 13px; color: var(--rust); overflow-wrap: anywhere; }
+.platform ul { margin: 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+.platform .use { font-size: 15px; }
+.platform .side p b { color: var(--ink); }
+.with-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+.tech { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.card.rec { border: 2px solid var(--rust); gap: 12px; }
+.rec-tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--peach); color: var(--ink); padding: 4px 10px; border-radius: 999px; }
+.card .cta { align-self: flex-start; margin-top: 4px; }
+.card.rec .cta { margin-top: auto; }
+.card.rec .tech { font-family: var(--sans); font-size: 13px; line-height: 1.45; }
+.cta.ghost { background: transparent; border: 1.5px solid var(--ink); }
+.cta.ghost:hover { background: var(--ink); color: var(--cream); }
+.prompt-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.prompt-tabs button { font: 600 15px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.prompt-tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.prompt-tabs button:focus-visible, button.copy:focus-visible { outline: 3px solid #b64a1d; outline-offset: 2px; }
+.prompt-panel { display: flex; flex-direction: column; gap: 12px; }
+pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow-y: auto; font-size: 13px; }
+.prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+button.copy { border: none; cursor: pointer; font-family: var(--sans); }
+.copy-status { font-size: 14px; color: var(--ok, #1f6b45); font-weight: 600; }
+.waitlist .card h3 + ul { margin-bottom: 8px; }
+.platform .use b { color: var(--rust); }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.flow .card { position: relative; }
+.flow .step, .card .step { font-family: var(--mono); font-size: 13px; color: var(--rust); }
+.block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.block-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+pre .k { color: var(--code-key); }
+pre .c { color: var(--code-dim); }
+ul.plain, ol.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+.callout { background: var(--lilac-mist); border-radius: 14px; padding: 16px 18px; }
+.callout b { color: var(--navy); }
+.contact { background: var(--navy); color: var(--cream); border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; }
+.contact h2 { color: var(--cream); }
+.contact .eyebrow { color: var(--peach); }
+.contact p { color: var(--cream); }
+.contact-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.contact-links a { background: var(--navy-deep); color: var(--cream); text-decoration: none; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.contact-links a span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--peach); }
+.contact-links a b { font-weight: 500; overflow-wrap: anywhere; }
+.contact-links a:hover { background: var(--midnight); }
+.contact-links.repos { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.contact-links a em { font-style: normal; font-size: 14px; color: var(--code-dim); }
+.waitlist { background: var(--lilac); border-radius: 20px; padding: clamp(24px, 4vw, 44px); }
+.waitlist .card { border-color: transparent; }
+.when { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+.when dt { color: var(--muted); }
+.when dd { margin: 0; font-weight: 500; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.cta { display: inline-flex; align-items: center; min-height: 52px; padding: 14px 26px; border-radius: 6px; background: var(--peach); color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; transition: background .15s ease-out, color .15s ease-out, transform .15s ease-out, box-shadow .15s ease-out; }
+.cta:hover { background: #b64a1d; color: var(--cream); transform: translateY(-1px); box-shadow: 0 6px 0 rgba(30,32,51,0.18); }
+.cta-url { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); user-select: all; }
+.hero .cta { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .cta { transition: none; } .cta:hover { transform: none; } }
+a { color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #b64a1d; outline-offset: 2px; }
+/* Tablet and phone: the index becomes one sticky row that scrolls sideways inside itself. */
+@media (max-width: 1024px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 0; }
+  nav.index { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; flex-direction: row; flex-wrap: nowrap; gap: 6px; max-height: none; overflow-x: auto; overflow-y: hidden; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--page); border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+  nav.index::-webkit-scrollbar { display: none; }
+  nav.index .eyebrow { display: none; }
+  nav.index a { display: inline-flex; flex: none; gap: 6px; white-space: nowrap; background: var(--paper); border: 1px solid var(--rule); padding: 8px 12px; min-height: 40px; align-items: center; }
+  section { scroll-margin-top: 72px; }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dependency { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+}
+@media (max-width: 640px) {
+  .grid2, .grid3, .grid4, .flow, .platform, .dependency, .contact-links, .contact-links.repos { grid-template-columns: minmax(0, 1fr); }
+  main { gap: 44px; }
+  .hero, .dark, .contact, .waitlist { border-radius: 16px; }
+  .card, .platform { padding: 18px; }
+  table { font-size: 14px; }
+  th, td { padding: 10px 12px; }
+  .lead, .hero p { font-size: 17px; }
+  .cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Takewon section: the dark band, with the table and ghost buttons tuned for it. */
+.takewon .tw-motto { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); color: var(--peach); }
+.takewon .card .step { color: var(--peach); }
+.takewon .table-wrap { background: var(--navy-deep); border-color: transparent; }
+.takewon th { background: var(--navy); color: var(--peach); }
+.takewon td { color: var(--cream); border-top-color: rgba(255, 246, 239, 0.12); }
+.takewon td:last-child { font-weight: 600; }
+.takewon .tw-ghost { color: var(--cream); border-color: var(--cream); }
+.takewon .tw-ghost:hover { background: var(--cream); color: var(--ink); }
+.hero-new { font-size: 15px; color: var(--ink-soft); }
+.hero-new a { font-weight: 700; }
+</style>
+
+<div class="shell">
+  <nav class="index" aria-label="Sections">
+    <p class="eyebrow">Creator Summit talk</p>
+    <a href="#why"><span>01</span>Why it was created</a>
+    <a href="#problem"><span>02</span>The problem</a>
+    <a href="#what"><span>03</span>What the toolkit is</a>
+    <a href="#ffmpeg"><span>04</span>Built on FFmpeg</a>
+    <a href="#users"><span>05</span>Who runs on FFmpeg</a>
+    <a href="#replaces"><span>06</span>What it replaces</a>
+    <a href="#how"><span>07</span>How it works</a>
+    <a href="#request"><span>08</span>How you ask</a>
+    <a href="#workflows"><span>09</span>Workflows</a>
+    <a href="#templates"><span>10</span>Templates</a>
+    <a href="#hosting"><span>11</span>Recommended setup</a>
+    <a href="#storage"><span>12</span>Storage, explained</a>
+    <a href="#start"><span>13</span>Set it up with AI</a>
+    <a href="#glossary"><span>14</span>Words you’ll hear</a>
+    <a href="#waitlist"><span>15</span>Workshop waitlist</a>
+    <a href="#takewon"><span>16</span>Takewon</a>
+    <a href="#contact"><span>17</span>Find me</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">LA Claude Community Creator Summit · #LATechWeek · Oct 15, 2026</p>
+      <p class="kicker">The slides and resources from my talk</p>
+      <h1>Edit and transform content for <i>less</i></h1>
+      <p>Thank you to the 400+ creators and builders who came out to the Creator Summit at the Verizon Innovation Center. There wasn’t time to share the slides or any resources on the day, so everything is here: the full talk, the setup guides, a copy-paste prompt that walks you through installing it, and the workshop waitlist.</p>
+      <div class="summit-facts" aria-label="About the talk">
+        <span>Speaker: Tylan Miller, Otaku Solutions</span>
+        <span>Topic: the free NCA Toolkit</span>
+        <span>No coding needed to start</span>
+      </div>
+      <div class="byline">
+        <a href="https://otakusolutions.io">otakusolutions.io</a>
+        <a href="https://chowderr.dev">chowderr.dev</a>
+        <a href="https://github.com/hamchowderr">github.com/hamchowderr</a>
+        <a href="https://www.linkedin.com/in/tylanmiller">linkedin.com/in/tylanmiller</a>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="#start">Set it up with Claude →</a>
+        <a class="cta ghost" href="#waitlist">Join the workshop waitlist</a>
+      </div>
+      <p class="hero-new">New since the talk: <a href="#takewon">Takewon</a>, the toolkit with ready-made automations that run by themselves.</p>
+      <p class="note">Speaker resources shared by Tylan Miller. The summit was hosted by LA Claude Community, TechSpace and The Hackathon Company of California, with Design Buddies.</p>
+    </header>
+
+    <section id="why">
+      <div class="sec-head"><p class="eyebrow">01 · Why it was created</p><h2>It started with one video and a community of creators</h2></div>
+      <p class="lead">The toolkit wasn’t planned as a product. It came out of a group of people all trying to make content, and all running into the same walls.</p>
+      <div class="flow">
+        <div class="card"><span class="step">1 · The video</span><h3>A video goes viral</h3><p>My friend Stephen G. Pope posted <i>FACELESS Videos 100% Automated</i>, and it took off: over 237,000 views. People wanted to know how to do what he was doing.</p></div>
+        <div class="card"><span class="step">2 · The community</span><h3>A community forms</h3><p>From that, Stephen started a community of people who wanted to edit content, make faceless videos and more.</p></div>
+        <div class="card"><span class="step">3 · The problem</span><h3>Everyone hits the same walls</h3><p>As we each built our own projects, we shared what we learned. The same problems kept coming up, and cost was a big one. We all had to piece together paid tools to get the result we wanted.</p></div>
+        <div class="card"><span class="step">4 · The fix</span><h3>Stephen brainstorms with Claude</h3><p>Stephen worked through the problem with Claude and came up with the toolkit: one free tool that solves the whole collection of problems at once.</p></div>
+      </div>
+      <div class="cta-row">
+        <a class="cta ghost" href="https://youtu.be/ZHeDsV7diMw">Watch “FACELESS Videos 100% Automated” →</a>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="sec-head"><p class="eyebrow">02 · The problem</p><h2>Every media task is another subscription</h2></div>
+      <p>A creator who repurposes one video touches four or five paid tools, and each one bills a different way.</p>
+      <div class="grid4">
+        <div class="card"><h3>Per minute</h3><p>Transcription is charged for every minute of audio.</p></div>
+        <div class="card"><h3>Per render</h3><p>Video tools spend credits on each video they build.</p></div>
+        <div class="card"><h3>Per file</h3><p>Converters and image makers charge per conversion or image.</p></div>
+        <div class="card"><h3>Per month</h3><p>Most need a plan, even in months you barely use them.</p></div>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="sec-head"><p class="eyebrow">03 · The NCA Toolkit</p><h2>One free tool that does your media editing</h2></div>
+      <p>The No-Code Architects Toolkit is a free program you run on your own server. You send it a video or audio file and tell it what to do, and it sends back the finished file. Under the hood it uses FFmpeg for editing and Whisper for transcripts.</p>
+      <div class="grid3">
+        <div class="card"><h3>Free</h3><p>Open source under GPL-2.0. No fee per call, minute or render. You pay only for the server.</p></div>
+        <div class="card"><h3>Yours</h3><p>Runs on a server you control, like a Hostinger VPS or Google Cloud.</p></div>
+        <div class="card"><h3>All in one</h3><p>Audio, video, images, transcripts and file storage, all unlocked with one secret key.</p></div>
+      </div>
+      <p>It can also move files to and from Google Drive, Amazon S3, Google Cloud Storage and Dropbox. Source: <a href="https://github.com/stephengpope/no-code-architects-toolkit">github.com/stephengpope/no-code-architects-toolkit</a>.</p>
+    </section>
+
+    <section id="ffmpeg" class="dark">
+      <div class="sec-head"><p class="eyebrow">04 · The foundation</p><h2>Built on FFmpeg, the engine under almost every video tool</h2></div>
+      <div class="grid3">
+        <div class="card"><h3>What it is</h3><p>Free, open-source software that reads and writes almost every audio, video and image format.</p></div>
+        <div class="card"><h3>What it can do</h3><p>Cut, crop, resize, convert, overlay, mix audio and burn in captions. If it’s a video change, FFmpeg can do it.</p></div>
+        <div class="card"><h3>What the toolkit adds</h3><p>FFmpeg is a command line with a hard syntax. The toolkit wraps it in simple requests anyone can send.</p></div>
+      </div>
+      <p>Many paid video tools run FFmpeg underneath. Each toolkit feature is a ready-made FFmpeg job, like cutting, captioning or converting, and one open-ended feature lets you ask for any FFmpeg edit at all.</p>
+    </section>
+
+    <section id="users" class="dark">
+      <div class="sec-head"><p class="eyebrow">05 · Who runs on FFmpeg</p><h2>The internet’s video rests on one free project</h2></div>
+      <div class="dependency">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p>YouTube, Netflix, Twitch, TikTok, Instagram, Facebook, X and Pornhub all process video with FFmpeg underneath.</p>
+          <p>Browsers, players and creator tools rely on it too: Chrome and Firefox play video with it, VLC, Plex, Jellyfin and Kodi are built on its libraries, and OBS Studio, HandBrake and Audacity record, convert and export with it.</p>
+          <p style="color:var(--peach)">The NCA Toolkit hands you that same engine.</p>
+        </div>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:8px;align-items:center">
+          <img src="data:image/jpeg;base64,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" alt="Cartoon tower of platform logos, YouTube, Netflix, X, Instagram, Facebook, Twitch, TikTok and Pornhub, all resting on one small block labelled FFmpeg">
+          <figcaption class="cap">A take on xkcd’s “Dependency” (#2347), shared on Threads by @unclejobs.ai</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="replaces">
+      <div class="sec-head"><p class="eyebrow">06 · What it replaces</p><h2>Seven paid platforms, one toolkit</h2></div>
+      <p>The toolkit’s makers name seven paid services it can replace. Here is what each one does, how it charges you, and how the toolkit handles the same job on your own server for free.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Paid platform</th><th>What creators use it for</th><th>How it charges</th><th>Toolkit instead</th></tr>
+          <tr><td>Whisper API</td><td>Turning speech into text</td><td>Every minute of audio</td><td>Transcribes on your server</td></tr>
+          <tr><td>CloudConvert</td><td>Changing file types</td><td>Credits per file</td><td>Converts any file</td></tr>
+          <tr><td>Creatomate</td><td>Branded edits and captions</td><td>Credits per video</td><td>Adds captions, logos and overlays</td></tr>
+          <tr><td>JSON2Video</td><td>Building videos from pictures and clips</td><td>Minutes of video made</td><td>Turns pictures into clips and joins them</td></tr>
+          <tr><td>PDF.co</td><td>Working with PDFs and documents</td><td>Credits per document</td><td>Runs small custom tasks</td></tr>
+          <tr><td>Placid</td><td>Social graphics from a template</td><td>Credits per image</td><td>Turns your design into an image</td></tr>
+          <tr><td>0CodeKit</td><td>Small file and media helpers</td><td>Monthly plan</td><td>Has the same helpers built in</td></tr>
+        </table>
+      </div>
+
+      <article class="platform">
+        <div class="side"><span class="tag">1 of 7 · Transcripts</span><h3>Whisper API</h3><p><b>What it is:</b> OpenAI’s service that listens to audio and types out what was said.</p><p><b>How you pay:</b> by the minute. A weekly one-hour podcast costs you every single week.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Give it any audio or video and get back a full transcript.</li><li>It can also make a caption file, with the time each word was said.</li><li>It can translate the transcript into English too.</li></ul><p class="use"><b>Creator use:</b> turn every episode into show notes, a blog draft and captions.</p><p class="tech">Technical name: transcribe</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">2 of 7 · File conversion</span><h3>CloudConvert</h3><p><b>What it is:</b> a website that changes a file from one type to another, like a video into an MP3.</p><p><b>How you pay:</b> credits for every file you convert.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Give it a file and say what type you want back.</li><li>Pull just the audio out of a video in one step.</li><li>Check a file’s length and size before you work with it.</li></ul><p class="use"><b>Creator use:</b> make an audio-only version of a video podcast, or turn phone recordings into MP4s.</p><p class="tech">Technical name: convert</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">3 of 7 · Video editing</span><h3>Creatomate</h3><p><b>What it is:</b> an online video editor that adds captions, logos and text to videos from a saved design.</p><p><b>How you pay:</b> credits for every video it makes.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Burn captions into any video, in your font, colors and position.</li><li>It writes the captions itself and fixes words it hears wrong, like your brand name.</li><li>Add your logo, put a clip inside another clip, or use a green screen.</li></ul><p class="use"><b>Creator use:</b> captioned short clips with your logo, looking the same every time.</p><p class="tech">Technical name: caption, compose</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">4 of 7 · Faceless videos</span><h3>JSON2Video</h3><p><b>What it is:</b> a service that builds a video from a list of pictures, clips, text and voiceover.</p><p><b>How you pay:</b> a plan based on how many minutes of video you make.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Turn a still picture into a short clip with a slow zoom.</li><li>Join clips together in order, and join audio files the same way.</li><li>Lay a voiceover underneath, then add captions.</li></ul><p class="use"><b>Creator use:</b> faceless videos made from pictures and a voiceover.</p><p class="tech">Technical name: image to video, concatenate</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">5 of 7 · Documents</span><h3>PDF.co</h3><p><b>What it is:</b> a service for working with PDFs: pulling text out, merging files, turning pages into images.</p><p><b>How you pay:</b> credits for every document.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>There is no ready-made PDF button.</li><li>Instead it can run a small custom task you describe, on your own server.</li><li>Good for one-off jobs you would otherwise pay per document for.</li></ul><p class="use"><b>Creator use:</b> pull the text out of a free guide or PDF to reuse in a post.</p><p class="tech">Technical name: run Python code</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">6 of 7 · Graphics</span><h3>Placid</h3><p><b>What it is:</b> a tool that drops your text and photos into a saved design to make social graphics.</p><p><b>How you pay:</b> credits for every image.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Design a graphic once as a simple web page.</li><li>Swap in new text each time and get back a finished image.</li><li>It can also take a picture of any web page, like an article headline.</li></ul><p class="use"><b>Creator use:</b> quote cards and article screenshots for posts and videos.</p><p class="tech">Technical name: screenshot</p></div>
+      </article>
+      <article class="platform">
+        <div class="side"><span class="tag">7 of 7 · Helpers</span><h3>0CodeKit</h3><p><b>What it is:</b> a bundle of small tools for people who automate without coding.</p><p><b>How you pay:</b> a monthly plan with a usage limit.</p></div>
+        <div class="with"><p class="with-title">With the toolkit</p><ul><li>Find out how long a video is and how big the file is.</li><li>Find the silent gaps, so you can cut dead air.</li><li>Grab a still frame to use as a thumbnail.</li><li>Copy a file from a link straight into your storage.</li></ul><p class="use"><b>Creator use:</b> all the small in-between steps, with no extra subscription.</p><p class="tech">Technical name: metadata, silence, thumbnail, upload</p></div>
+      </article>
+    </section>
+
+    <section id="how">
+      <div class="sec-head"><p class="eyebrow">07 · How it works</p><h2>You ask, it edits, you get a link</h2></div>
+      <div class="flow">
+        <div class="card soft"><span class="step">1 · You</span><h3>Send a request</h3><p>A link to your video plus what to do: “caption this”, “cut 0:30 to 1:10”.</p></div>
+        <div class="card" style="background:var(--navy);border-color:transparent"><span class="step" style="color:var(--peach)">2 · NCA Toolkit</span><h3 style="color:var(--cream)">Does the work</h3><p style="color:var(--cream)">Downloads the file and processes it on your server with FFmpeg and Whisper.</p></div>
+        <div class="card soft"><span class="step">3 · Your storage</span><h3>Keeps the result</h3><p>Saves the finished file to your S3, R2 or Google Cloud bucket.</p></div>
+        <div class="card soft"><span class="step">4 · You</span><h3>Get a link</h3><p>A URL to the new file, ready to post or pass to the next step.</p></div>
+      </div>
+      <p>Every feature works the same way, so once you understand one request you understand all of them. Your files go from your storage, through your server, back to your storage.</p>
+    </section>
+
+    <section id="request">
+      <div class="sec-head"><p class="eyebrow">08 · How you ask</p><h2>Every edit is one simple message</h2></div>
+      <div class="grid2">
+        <ol class="plain">
+          <li>Say which video or file to use, by its link.</li>
+          <li>Say what to do with it: caption it, cut it, convert it.</li>
+          <li>Add your secret key so only you can use your toolkit.</li>
+          <li>Get back a link to the finished file.</li>
+          <li>For long videos, the toolkit lets you know when it’s done, so nothing has to sit and wait.</li>
+        </ol>
+        <div class="block">
+          <span class="block-label">What that message looks like behind the scenes</span>
+<pre>Caption this video:
+  video:   https://…/clip.mp4
+  style:   word by word
+  tell me when done: yes</pre>
+          <p class="tech">You never have to type this by hand. n8n or a script on your server sends it for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows">
+      <div class="sec-head"><p class="eyebrow">09 · Can it run workflows?</p><h2>Yes: each request is one step, and you chain them</h2></div>
+      <div class="grid3">
+        <div class="card"><h3>Chain the links</h3><p>Every finished file comes back as a link. That link becomes the starting point for the next step.</p></div>
+        <div class="card"><h3>Stack inside one call</h3><p>One step can do several edits at once: crop, remove a green screen, resize and add an overlay.</p></div>
+        <div class="card"><h3>Wait for long jobs</h3><p>Long videos take a while. The toolkit sends a message when it’s done, or you can check on it any time.</p></div>
+      </div>
+      <p>The toolkit is the engine, not a workflow builder. Something has to send the requests in order: an n8n workflow, or scripts running on your own server.</p>
+    </section>
+
+    <section id="templates">
+      <div class="sec-head"><p class="eyebrow">10 · Templates</p><h2>Design a look once, reuse it on every video</h2></div>
+      <p>Creatomate and Placid charge for templates: a saved design where you swap in a new video, name or quote each time. With the toolkit, a template is simply a saved set of instructions, with blanks where the changing parts go. Fill the blanks and send it. The look stays the same every time, and there is no per-render fee.</p>
+      <div class="grid3">
+        <div class="card soft"><span class="step">Step 1</span><h3>Build it once</h3><p>Get one edit looking right with a real video, logo or photo. Adjust sizes, positions, fonts and colors until you like the result.</p></div>
+        <div class="card soft"><span class="step">Step 2</span><h3>Mark the blanks</h3><p>Swap the parts that change each time for blanks, like “video goes here” or “guest name goes here”. Everything else is your fixed brand look.</p></div>
+        <div class="card soft"><span class="step">Step 3</span><h3>Save and fill</h3><p>Keep it in an n8n workflow or as a script on your server. For each new piece of content, fill in the blanks and send, one video or a whole batch.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="block">
+          <span class="block-label">Template: logo watermark, behind the scenes</span>
+<pre>POST /v1/ffmpeg/compose
+
+{
+  <span class="k">"inputs"</span>: [
+    { "file_url": "<span class="k">{{video_url}}</span>" },
+    { "file_url": "https://…/your-logo.png" }
+  ],
+  <span class="k">"filters"</span>: [{
+    "filter": "[1:v]scale=150:150[logo];
+      [0:v][logo]overlay=x=50:y=main_h-overlay_h-50"
+  }],
+  <span class="k">"outputs"</span>: [{ "options": [
+    { "option": "-c:v", "argument": "libx264" }
+  ]}],
+  <span class="k">"id"</span>: "<span class="k">{{episode_id}}</span>"
+}</pre>
+        </div>
+        <div class="block">
+          <span class="block-label">What stays fixed and what you fill</span>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Part</th><th>Fixed or filled</th></tr>
+              <tr><td>Your logo file</td><td>Fixed: the same logo on every video</td></tr>
+              <tr><td>Logo size</td><td>Fixed: 150 by 150 pixels</td></tr>
+              <tr><td>Logo position</td><td>Fixed: bottom-left corner, 50 pixels in</td></tr>
+              <tr><td>The video</td><td>Filled in: a new video each time</td></tr>
+              <tr><td>A label</td><td>Filled in: so you can find the result later</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3>Templates creators reuse most</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Template</th><th>Toolkit feature</th><th>What you fill in each time</th><th>Replaces</th></tr>
+          <tr><td>Branded captions</td><td>Captions</td><td>The clip. Font, colors, size and position stay saved</td><td>Captioning tools</td></tr>
+          <tr><td>Logo watermark</td><td>Edit</td><td>The video</td><td>Creatomate</td></tr>
+          <tr><td>Vertical crop</td><td>Edit</td><td>The video and where the speaker sits</td><td>Clipping tools</td></tr>
+          <tr><td>Quote or certificate card</td><td>Edit with text</td><td>The name, quote and date, written onto your background image</td><td>Placid</td></tr>
+          <tr><td>Post on video</td><td>Edit</td><td>The background video and the screenshot of the post</td><td>Creatomate</td></tr>
+          <tr><td>Reaction layout</td><td>Edit</td><td>Your reaction and the original clip</td><td>Video editors</td></tr>
+          <tr><td>Designed graphic</td><td>Screenshot</td><td>The text, dropped into your own simple web-page design</td><td>Placid</td></tr>
+        </table>
+      </div>
+      <div class="callout"><p><b>Start from ready-made templates.</b> Stephen Pope’s public request collection for the toolkit has 32 working examples, including logo, crop, clip, thumbnail, post-on-video, reaction, audio mixer and 13 text styles (scrolling, bouncing, outlined, boxed, fade-in and more). Copy them into n8n or your scripts, change the links to your own files, and you have a template library on day one. The link is on the toolkit’s GitHub page.</p></div>
+    </section>
+
+    <section id="hosting">
+      <div class="sec-head"><p class="eyebrow">11 · Our recommended setup</p><h2>A server, a control panel and a storage space</h2></div>
+      <p>The toolkit needs a computer that stays on all the time to do the editing (a server), an easy way to manage what runs on it (a control panel), and an online place to keep the finished files (storage). This is the setup we run ourselves and build on for the content teams and media agencies we work with.</p>
+      <div class="grid3 rec-grid">
+        <div class="card rec">
+          <span class="rec-tag">Recommended · the server</span>
+          <h3>Hostinger VPS, KVM 2 plan</h3>
+          <p>A VPS is a computer you rent in a data center. It stays on day and night, so your edits keep running when your laptop is closed. The KVM 2 plan has enough memory for transcripts and video work; the smaller plan struggles.</p>
+          <p>With Coolify on it, n8n can live on the same server, so your workflows and the toolkit sit side by side.</p>
+          <a class="cta" href="https://www.hostinger.com?REFERRALCODE=QTPADMINQ2G5">Get Hostinger →</a>
+          <p class="tech">Affiliate link: it costs you nothing extra and supports our work. Check the billing term before you pay; the lowest price is for a longer term paid up front.</p>
+        </div>
+        <div class="card rec">
+          <span class="rec-tag">Recommended · the control panel</span>
+          <h3>Coolify</h3>
+          <p>Coolify turns your server into a simple website you click around in, instead of a black screen you type commands into.</p>
+          <p>From there you install the toolkit and n8n, paste in your settings, connect your own web address, and it handles the security certificate, updates and restarts for you. It’s free and open source.</p>
+          <p>When you buy the Hostinger VPS, choose the <b>“Ubuntu 24.04 with Coolify”</b> option and it comes already installed.</p>
+          <a class="cta ghost" href="https://coolify.io">See Coolify →</a>
+        </div>
+        <div class="card rec">
+          <span class="rec-tag">Recommended · the storage</span>
+          <h3>Cloudflare R2</h3>
+          <p>An online storage space where the toolkit drops every finished clip, caption file and thumbnail, each with its own link you can share or post.</p>
+          <p>Its free allowance covers a lot of creator work, and unlike most storage it never charges you when people download or watch your files.</p>
+          <a class="cta ghost" href="https://www.cloudflare.com/developer-platform/products/r2/">See Cloudflare R2 →</a>
+        </div>
+      </div>
+      <h3>Other options</h3>
+      <div class="grid2">
+        <div class="card"><h3>Your laptop</h3><p>Free and great for trying it out. It only works while your laptop is on and awake, so it isn’t for daily use.</p></div>
+        <div class="card"><h3>Google Cloud Run</h3><p>You pay only while it’s actually editing, so it costs almost nothing when you’re not using it. Handles long videos too.</p></div>
+      </div>
+    </section>
+
+    <section id="storage">
+      <div class="sec-head"><p class="eyebrow">12 · Storage, explained</p><h2>What “S3” means, and where your files should live</h2></div>
+      <div class="grid2">
+        <div class="card soft">
+          <h3>S3 in plain words</h3>
+          <p>Think of it as Dropbox built for apps instead of people. You get a folder (called a <b>bucket</b>) and two passwords (called <b>keys</b>) that let the toolkit save files there.</p>
+          <p>“S3” is the name of Amazon’s storage, but it became the standard everyone copies. When the toolkit asks for “S3 storage”, any provider that speaks the same language works.</p>
+        </div>
+        <div class="card soft">
+          <h3>Why the toolkit needs it</h3>
+          <p>The server does the editing, but it doesn’t keep your files. Every finished clip goes into your storage and comes back to you as a link.</p>
+          <p>That link is what you post, share with your team, or hand to the next step of a workflow.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Storage</th><th>Best for</th><th>How it charges</th><th>Our take</th></tr>
+          <tr><td><b>Cloudflare R2</b></td><td>Most creators and teams</td><td>A free monthly allowance, then a small fee for space used. No charge when people download your files</td><td>Recommended. What we use and set up for clients</td></tr>
+          <tr><td><b>On your Hostinger server</b></td><td>Keeping everything in one place</td><td>Free, but uses your server’s own disk space</td><td>Hostinger has no storage of its own to buy, only a one-click app that turns part of your server into storage. Fine for small use; R2 is better once files pile up</td></tr>
+          <tr><td>Amazon S3 or Google Cloud Storage</td><td>Companies already on Amazon or Google</td><td>Pay for space and for every download</td><td>Works, but download fees add up fast with video</td></tr>
+        </table>
+      </div>
+      <p class="tech">Prices change. Check each provider’s pricing page before you sign up.</p>
+    </section>
+
+    <section id="start">
+      <div class="sec-head"><p class="eyebrow">13 · Set it up with your AI</p><h2>Copy this into Claude and it walks you through it</h2></div>
+      <p>You don’t need to know any of this to get started. Copy the prompt that fits, paste it into Claude (or any AI chat you already use), and it will take you through each step and wait for you before moving on.</p>
+      <div class="prompt-tabs" role="tablist" aria-label="Choose where to install">
+        <button type="button" role="tab" id="tab-server" aria-selected="true" aria-controls="panel-server">On a Hostinger server with Coolify (recommended)</button>
+        <button type="button" role="tab" id="tab-laptop" aria-selected="false" aria-controls="panel-laptop">On my laptop (to try it)</button>
+      </div>
+      <div class="prompt-panel" id="panel-server" role="tabpanel" aria-labelledby="tab-server">
+<pre class="prompt" id="prompt-server">I'm a content creator and I'm not technical. Help me install the No-Code Architects Toolkit (NCA Toolkit) on my Hostinger VPS using Coolify. The toolkit is a free, open-source tool for transcribing, captioning, cutting and converting video: https://github.com/stephengpope/no-code-architects-toolkit
+
+My setup:
+- Server: Hostinger VPS, KVM 2 plan, set up with the "Ubuntu 24.04 with Coolify" template
+- Control panel: Coolify (a website for managing what runs on my server)
+- File storage: Cloudflare R2 (help me create it if I don't have it yet)
+
+How to help me:
+- Go one step at a time. After each step, wait for me to tell you it worked.
+- Explain any technical word in plain English the first time you use it.
+- Tell me exactly which buttons to click in Coolify and Cloudflare, and what to type.
+- Never ask me to paste passwords or secret keys into this chat. Tell me where to type them instead.
+
+Steps:
+1. Help me open Coolify in my browser (http://my-server-ip:3000, using the IP address from my Hostinger dashboard) and create my admin account. When it asks where to deploy, choose localhost.
+2. Walk me through creating a Cloudflare R2 bucket and an R2 API token that can read and write to it. Tell me which values to save: the endpoint URL, the access key ID, the secret access key and the bucket name.
+3. In Coolify, create a project and add a new resource from the Docker image stephengpope/no-code-architects-toolkit:latest, using port 8080.
+4. Add these environment variables in Coolify: API_KEY (help me make a long random one), S3_ENDPOINT_URL, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET_NAME, S3_REGION=auto, GUNICORN_TIMEOUT=600, MAX_QUEUE_LENGTH=10.
+5. Give it a web address (my own domain, or the free one Coolify offers) so it gets HTTPS, then deploy it.
+6. Test it by calling /v1/toolkit/test with my API key, and show me what a good answer looks like.
+7. Add n8n from Coolify's one-click services, so I can build workflows on the same server.
+8. Show me how to send my first real job: transcribing a video from a link.
+
+Let's start with step 1.</pre>
+        <div class="prompt-actions"><button type="button" class="cta copy" data-copy="prompt-server">Copy prompt</button><span class="copy-status" aria-live="polite"></span></div>
+      </div>
+      <div class="prompt-panel" id="panel-laptop" role="tabpanel" aria-labelledby="tab-laptop" hidden>
+<pre class="prompt" id="prompt-laptop">I'm a content creator and I'm not technical. Help me install the No-Code Architects Toolkit (NCA Toolkit) on my laptop so I can try it out. It's a free, open-source tool for transcribing, captioning, cutting and converting video: https://github.com/stephengpope/no-code-architects-toolkit
+
+My setup:
+- Computer: [Windows or Mac]
+- File storage: Cloudflare R2 (help me create it if I don't have it yet)
+
+How to help me:
+- Go one step at a time. After each step, wait for me to tell you it worked.
+- Explain any technical word in plain English the first time you use it.
+- Give me exact commands to copy, and tell me exactly where to paste them.
+- Never ask me to paste passwords or secret keys into this chat. Tell me where to type them on my computer instead.
+
+Steps:
+1. Help me install Docker Desktop and check that it's running.
+2. Walk me through creating a Cloudflare R2 bucket and an R2 API token that can read and write to it. Tell me which values to save: the endpoint URL, the access key ID, the secret access key and the bucket name.
+3. Create a folder for the toolkit with a docker-compose.yml that runs the official image stephengpope/no-code-architects-toolkit:latest on port 8080. Put these settings in a .env file next to it: API_KEY (help me make a long random one), S3_ENDPOINT_URL, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET_NAME, S3_REGION=auto, GUNICORN_TIMEOUT=600.
+4. Start it and open http://localhost:8080 to check it's running.
+5. Test it by calling /v1/toolkit/test with my API key, and show me what a good answer looks like.
+6. Show me how to send my first real job: transcribing a video from a link.
+7. Tell me what to do when I'm ready to move it to a real server.
+
+Let's start with step 1.</pre>
+        <div class="prompt-actions"><button type="button" class="cta copy" data-copy="prompt-laptop">Copy prompt</button><span class="copy-status" aria-live="polite"></span></div>
+      </div>
+      <p class="tech">Fill in anything in [brackets] before you send it. Need a server first? <a href="https://www.hostinger.com?REFERRALCODE=QTPADMINQ2G5">Get Hostinger KVM 2</a> (affiliate link) and pick the “Ubuntu 24.04 with Coolify” option during setup.</p>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><p class="eyebrow">14 · Words you’ll hear</p><h2>The platforms and terms, in plain words</h2></div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Word</th><th>What it means</th></tr>
+          <tr><td><b>Server / VPS</b></td><td>A computer you rent that lives in a data center and stays on all the time. VPS means “virtual private server”: your own slice of a big machine.</td></tr>
+          <tr><td><b>Hostinger</b></td><td>A company that rents out servers. Our pick for running the toolkit.</td></tr>
+          <tr><td><b>Coolify</b></td><td>A free control panel for your server. You click to install and manage apps like the toolkit and n8n, instead of typing commands.</td></tr>
+          <tr><td><b>Storage / S3 / bucket</b></td><td>An online folder where the toolkit saves finished files. S3 is the common standard; a bucket is one folder.</td></tr>
+          <tr><td><b>Cloudflare R2</b></td><td>Cloudflare’s storage. Our pick for keeping your files, with no download fees.</td></tr>
+          <tr><td><b>n8n</b></td><td>An automation platform. You connect steps visually, like “when a new video lands, transcribe it, cut clips and caption them”.</td></tr>
+          <tr><td><b>FFmpeg</b></td><td>The free engine that actually edits the video. The toolkit runs it for you.</td></tr>
+          <tr><td><b>Whisper</b></td><td>The free engine that listens to audio and writes the transcript.</td></tr>
+          <tr><td><b>Docker</b></td><td>A way to install software as one ready-made package, so it runs the same on any computer.</td></tr>
+          <tr><td><b>API key</b></td><td>A long secret password that proves a request is really from you.</td></tr>
+          <tr><td><b>Webhook</b></td><td>A message the toolkit sends you automatically when a job is done.</td></tr>
+          <tr><td><b>Open source</b></td><td>Software whose code is public and free to use.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="waitlist" class="waitlist">
+      <div class="sec-head"><p class="eyebrow">15 · Workshop waitlist</p><h2>Learn to run the NCA Toolkit for your own content</h2></div>
+      <p class="lead">A hands-on workshop for content creators and their teams. Bring a long video or podcast, and leave with the toolkit running on a real server and a workflow that turns it into captioned short clips.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>What we set up with you</h3>
+          <ul class="plain">
+            <li><b>The toolkit on a real server</b> with Coolify, so you and your team can log in, manage it and use it, not just watch a demo on our screen</li>
+            <li><b>n8n, an automation platform</b>, with workflows built for you or your team, like long video in, captioned clips out</li>
+            <li><b>Storage for your files</b>, so every finished clip comes back as a link you can post or share</li>
+          </ul>
+          <h3>What we’ll cover</h3>
+          <ul class="plain">
+            <li>What the toolkit is and the paid tools it replaces</li>
+            <li>Turning one long video into vertical clips with word-by-word captions</li>
+            <li>Saving your brand look as templates you reuse on every video</li>
+            <li>Running it all on your own server, so you pay for hosting and not per video</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>When and where</h3>
+          <dl class="when">
+            <dt>Planned for</dt><dd>Friday, October 23 · 11:00 AM – 1:00 PM PT</dd>
+            <dt>Format</dt><dd>Virtual or in person, still being decided</dd>
+            <dt>Cost</dt><dd>Free</dd>
+            <dt>Spots</dt><dd>Approved from the waitlist</dd>
+            <dt>Recording</dt><dd>Yes, sent to everyone who signs up</dd>
+          </dl>
+          <p>Can’t make it live? Sign up anyway: the workshop is recorded, and everyone on the list gets the recording afterward.</p>
+          <p>Join the waitlist and you’ll get an email as soon as the date and format are confirmed.</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="https://luma.com/wjx9nip9">Join the waitlist →</a>
+        <span class="cta-url">luma.com/wjx9nip9</span>
+      </div>
+    </section>
+
+    <section id="takewon" class="dark takewon">
+      <div class="sec-head"><p class="eyebrow">16 · What comes next</p><h2>Takewon: the toolkit from this talk, running by itself</h2></div>
+      <p class="tw-motto">Your content, social media ready.</p>
+      <p class="lead">Everything in this talk runs on the free NCA Toolkit. Takewon is the fine-tuned shell I built around it, so that same engine handles your content on its own. No requests to write, no workflow to wire up, and no AI tokens spent on each video.</p>
+      <div class="grid2">
+        <div class="card"><span class="step">1 · Pick</span><h3>Switch on a ready-made automation</h3><p>Start from one for clips, captions, transcripts or audio and switch it on. From then on, every new recording is filed, transcribed, cut and captioned by itself.</p></div>
+        <div class="card"><span class="step">2 · Runs by itself</span><h3>On your server, unattended</h3><p>It runs on a server you rent or an always-on machine you own, like a Mac Mini. Each run starts on its own when a file is uploaded, lands in a watched folder, a schedule comes round or another tool calls it.</p></div>
+        <div class="card"><span class="step">3 · Review</span><h3>Nothing goes out without your yes</h3><p>Finished clips wait for approval, then land organized in your library, on brand and ready for every feed. Anyone finishing by hand gets the cuts as a timeline for Premiere Pro, DaVinci Resolve or Final Cut Pro, or as a clip pack for CapCut.</p></div>
+        <div class="card"><span class="step">4 · Your own</span><h3>Need something else? Describe it</h3><p>The agent builds and tests a new automation once. After that, plain editing steps run it on every recording. Prefer n8n? It is there too, and it stays optional.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>With the toolkit on its own</th><th>With Takewon</th></tr></thead>
+          <tbody>
+            <tr><td>You send a request for every job</td><td>You switch on a ready-made automation once</td></tr>
+            <tr><td>You wire each n8n step and expression by hand</td><td>Steps connect themselves on a canvas you can read and change</td></tr>
+            <tr><td>Finished files come back as links</td><td>Clips, transcripts and recordings stay organized in one library</td></tr>
+            <tr><td>You check every job yourself</td><td>Watch each step finish, or come back to a list of what happened</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The toolkit stays free and open source. You pay for the shell, never for the processing.</p>
+      <div class="cta-row">
+        <a class="cta" href="https://takewon.com">See Takewon at takewon.com →</a>
+        <a class="cta ghost tw-ghost" href="https://takewon.com/#early">Get early access</a>
+        <a class="cta ghost tw-ghost" href="https://takewon.com/watch">Watch how it works</a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="sec-head"><p class="eyebrow">17 · Find me</p><h2>Tylan Miller · Otaku Solutions</h2></div>
+      <p>Otaku Solutions educates, consults and builds automation and AI systems. Questions about the toolkit, or want help setting it up for your content? Find me here.</p>
+      <div class="contact-links">
+        <a href="https://otakusolutions.io"><span>Business site</span><b>otakusolutions.io</b></a>
+        <a href="https://chowderr.dev"><span>Personal site</span><b>chowderr.dev</b></a>
+        <a href="https://www.linkedin.com/in/tylanmiller"><span>LinkedIn</span><b>linkedin.com/in/tylanmiller</b></a>
+        <a href="https://www.instagram.com/hamchowderr"><span>Instagram</span><b>@hamchowderr</b></a>
+        <a href="https://x.com/hamchowderr"><span>X (Twitter)</span><b>@hamchowderr</b></a>
+        <a href="https://github.com/hamchowderr"><span>GitHub</span><b>github.com/hamchowderr</b></a>
+      </div>
+      <h3 style="color:var(--cream)">Toolkit repos</h3>
+      <div class="contact-links repos">
+        <a href="https://github.com/stephengpope/no-code-architects-toolkit"><span>The toolkit</span><b>stephengpope/no-code-architects-toolkit</b><em>The NCA Toolkit itself: the code, setup guide and feature docs.</em></a>
+        <a href="https://github.com/hamchowderr/nca-toolkit-installer"><span>Installer</span><b>hamchowderr/nca-toolkit-installer</b><em>One-click deploy of the toolkit to Google Cloud Run from Cloud Shell.</em></a>        <a href="https://github.com/hamchowderr/mastra-ncat"><span>AI agents</span><b>hamchowderr/mastra-ncat</b><em>Mastra agent template for the toolkit: 20 tools, 5 domain agents and a supervisor.</em></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.prompt-tabs [role="tab"]')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+  document.querySelectorAll('button.copy').forEach(btn => btn.addEventListener('click', () => {
+    const pre = document.getElementById(btn.dataset.copy);
+    const status = btn.parentElement.querySelector('.copy-status');
+    const selectText = () => {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = 'Selected. Press Ctrl+C (or Cmd+C) to copy.';
+    };
+    try {
+      navigator.clipboard.writeText(pre.textContent)
+        .then(() => { status.textContent = 'Copied. Paste it into your AI.'; })
+        .catch(selectText);
+    } catch (e) { selectText(); }
+  }));
+})();
+</script>
+
+</body></html>

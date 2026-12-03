@@ -43,7 +43,7 @@ describe("EarlyAccessForm", () => {
     // Chowderr 2026-11-27: nor about their setup
     expect(screen.queryByRole("group", { name: "Where would it run?" })).toBeNull();
     expect(screen.queryByRole("group", { name: /Where do you finish videos/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Thanks, Ava. You’re on the beta list.");
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body).toMatchObject({
@@ -95,7 +95,7 @@ describe("EarlyAccessForm", () => {
     const box = screen.getByRole("checkbox", { name: /Send me takewon news now and then/ });
     expect(box).not.toBeChecked();
     fireEvent.click(box);
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     await screen.findByRole("status");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).newsletter).toBe(true);
   });
@@ -132,7 +132,7 @@ describe("EarlyAccessForm", () => {
       window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: "Caption every upload" }));
     });
     fillAll();
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     await screen.findByRole("status");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).details).toBe("Caption every upload");
   });
@@ -162,7 +162,7 @@ describe("EarlyAccessForm", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: false, errors: { email: "Add an email address I can reply to." } }), { status: 422 })));
     render(<EarlyAccessForm />);
     fillAll();
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     expect(await screen.findByText("Add an email address I can reply to.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /About you/ })).toBeInTheDocument();
   });
@@ -171,7 +171,7 @@ describe("EarlyAccessForm", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: false, error: "The list is not open yet." }), { status: 503 })));
     render(<EarlyAccessForm />);
     fillAll();
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("The list is not open yet."));
   });
 
@@ -179,7 +179,7 @@ describe("EarlyAccessForm", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     render(<EarlyAccessForm />);
     fillAll();
-    fireEvent.click(screen.getByRole("button", { name: "Join the beta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join the Beta" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("couldn’t reach the server"));
   });
 });

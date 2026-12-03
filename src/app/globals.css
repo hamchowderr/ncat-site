@@ -29,85 +29,96 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Element defaults sit in the base layer so Tailwind utilities on block markup can override them;
+   every class rule below still wins over them as before. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--text);
-  font-size: 17px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--display);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin: 0;
-  text-wrap: balance;
-}
-p {
-  margin: 0;
-  text-wrap: pretty;
-}
-a {
-  color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-img,
-video,
-svg {
-  display: block;
-  max-width: 100%;
-}
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-button,
-input,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-input,
-textarea {
-  caret-color: var(--accent);
-  accent-color: var(--accent);
-}
-html {
-  scrollbar-color: #c9c9d4 transparent;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  /* As in Tailwind's reset: registry blocks expect a button with no browser box. */
+  button {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input,
+  textarea {
+    caret-color: var(--accent);
+    accent-color: var(--accent);
+  }
+  html {
+    scrollbar-color: #c9c9d4 transparent;
+  }
 }
 .sr {
   position: absolute;
@@ -2186,29 +2197,29 @@ fieldset[aria-invalid="true"] .pill span {
   color: #fff;
   background: linear-gradient(140deg, #5b3df5, #c026d3 60%, #f97316);
 }
-.case-shape.tall {
+.case-shape.shape-tall {
   width: 32px;
   height: 56px;
 }
-.case-shape.wide {
+.case-shape.shape-wide {
   width: 64px;
   height: 36px;
 }
-.case-shape.square {
+.case-shape.shape-square {
   width: 46px;
   height: 46px;
 }
-.case-shape.audio,
-.case-shape.doc,
-.case-shape.approve,
-.case-shape.edit {
+.case-shape.shape-audio,
+.case-shape.shape-doc,
+.case-shape.shape-approve,
+.case-shape.shape-edit {
   width: 46px;
   height: 46px;
   border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
 }
-.case-shape.approve {
+.case-shape.shape-approve {
   background: #e7f8ee;
   color: #15803d;
 }
@@ -2385,6 +2396,11 @@ fieldset[aria-invalid="true"] .pill span {
   .mi svg {
     pointer-events: none;
   }
+}
+
+/* The animated icons carry Tailwind's inline-flex; inside .mi they stay block so no baseline gap adds height. */
+.mi > div {
+  display: block;
 }
 
 /* ---------- One recording in, a clip for every feed out (scroll scene) ---------- */
@@ -6469,6 +6485,289 @@ body {
   font-weight: 600;
 }
 
+/* ---------- Talks: the talk as given, filling the screen under the header ---------- */
+.talk-frame {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 68px - var(--tl-h, 0px) - env(safe-area-inset-bottom, 0px));
+  border: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Product pages ---------- */
+.fp-label {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.fp-own h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.fp-lede {
+  margin-top: 12px;
+  color: var(--soft);
+}
+.fp-own {
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+/* Open items, not boxes: text of different lengths leaves no empty box below or beside it. */
+.fp-cards {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 32px;
+  align-items: start;
+}
+.fp-cards-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fp-cards li {
+  padding-top: 18px;
+  border-top: 2px solid var(--accent-soft);
+}
+.fp-cards h3 {
+  font-size: 1.05rem;
+}
+.fp-cards p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--soft);
+}
+@media (max-width: 860px) {
+  .fp-cards,
+  .fp-cards-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .fp-cards,
+  .fp-cards-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pp-more-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 860px) {
+  .pp-more-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pp-where {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pp-rows {
+  margin-top: clamp(28px, 5vw, 56px);
+}
+.pp-asks-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.pp-asks-row li {
+  font-size: 15px;
+}
+.pp-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.pp-connect h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.pp-connect p {
+  margin-top: 12px;
+}
+.ct {
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--panel);
+}
+.ct-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ct-tabs button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--soft);
+  cursor: pointer;
+}
+.ct-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.ct-panel {
+  margin-top: 16px;
+}
+.ct-panel ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+.ct-panel li + li {
+  margin-top: 8px;
+}
+.ct-panel code {
+  overflow-wrap: anywhere;
+}
+.ct-url {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+.pp-flow {
+  list-style: none;
+  counter-reset: flow;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.pp-flow li {
+  counter-increment: flow;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pp-flow li::before {
+  content: counter(flow);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .pp-connect,
+  .pp-flow,
+  .pp-where {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pp-apps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 880px;
+}
+.pp-apps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.pp-apps .bi,
+.pp-apps .fl {
+  width: 22px;
+  height: 22px;
+}
+.uc-job-text h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.pp-asks {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pp-asks li {
+  padding: 12px 16px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--panel);
+  font-weight: 500;
+}
+/* One row per group: the name on the left, its tools as chips that wrap to fill the row. */
+.pp-tools {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.pp-tools > li {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.pp-tools > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pp-tools h3 {
+  font-size: 1.1rem;
+}
+.pp-tools ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pp-tools ul li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .pp-tools > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.pp-h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.pp-needs ul {
+  margin-top: 16px;
+  padding-left: 20px;
+  color: var(--soft);
+}
+.pp-needs p {
+  margin-top: 12px;
+}
 /* ---------- Phones: a layout made for the phone, not the desktop rows stacked ----------
    Desktop is untouched. The feature tiles become one soft grouped list: each row is an icon and a title
    that opens to its recording and words (the first starts open). Recordings keep the whole window and
@@ -6876,20 +7175,20 @@ body {
     line-height: 1.25;
   }
   .case-card-outs .case-shape,
-  .case-card-outs .case-shape.square,
-  .case-card-outs .case-shape.audio,
-  .case-card-outs .case-shape.doc,
-  .case-card-outs .case-shape.approve,
-  .case-card-outs .case-shape.edit {
+  .case-card-outs .case-shape.shape-square,
+  .case-card-outs .case-shape.shape-audio,
+  .case-card-outs .case-shape.shape-doc,
+  .case-card-outs .case-shape.shape-approve,
+  .case-card-outs .case-shape.shape-edit {
     width: 28px;
     height: 28px;
     border-radius: 7px;
   }
-  .case-card-outs .case-shape.tall {
+  .case-card-outs .case-shape.shape-tall {
     width: 20px;
     height: 34px;
   }
-  .case-card-outs .case-shape.wide {
+  .case-card-outs .case-shape.shape-wide {
     width: 36px;
     height: 22px;
   }

@@ -91,7 +91,7 @@ export function UseCases() {
             <ul className="case-outs" aria-label="What comes out">
               {c.outputs.map((o, i) => (
                 <li key={o.label} style={{ animationDelay: `${0.08 * i + 0.1}s` }}>
-                  <span className={`case-shape ${o.shape}`} aria-hidden="true">
+                  <span className={`case-shape shape-${o.shape}`} aria-hidden="true">
                     <ShapeArt shape={o.shape} />
                   </span>
                   <span className="case-out-text">
@@ -134,7 +134,7 @@ export function UseCases() {
                 <ul className="case-card-outs" aria-label={`${x.tab}: what comes out`}>
                   {x.outputs.map((o) => (
                     <li key={o.label}>
-                      <span className={`case-shape ${o.shape}`} aria-hidden="true">
+                      <span className={`case-shape shape-${o.shape}`} aria-hidden="true">
                         <ShapeArt shape={o.shape} />
                       </span>
                       {o.label}

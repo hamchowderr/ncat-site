@@ -32,18 +32,18 @@ describe("early access as a pop-up", () => {
   it("opens from any Get early access link, without jumping down the page", () => {
     render(
       <>
-        <a href="#early">Join the beta</a>
+        <a href="#early">Join the Beta</a>
         <EarlyAccessDialog />
       </>,
     );
     expect(dialog().open).toBe(false);
     const click = new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 });
     act(() => {
-      screen.getByRole("link", { name: "Join the beta" }).dispatchEvent(click);
+      screen.getByRole("link", { name: "Join the Beta" }).dispatchEvent(click);
     });
     expect(click.defaultPrevented).toBe(true);
     expect(dialog().open).toBe(true);
-    expect(screen.getByRole("heading", { name: "Join the beta" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Join the Beta" })).toBeTruthy();
     expect(dialog().querySelector("form")).not.toBeNull();
   });
 

@@ -282,7 +282,7 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
           </button>
         )}
         <button type="submit" className="btn primary" disabled={status.kind === "sending"}>
-          {last ? (status.kind === "sending" ? "Sending…" : "Join the beta") : "Next"}
+          {last ? (status.kind === "sending" ? "Sending…" : "Join the Beta") : "Next"}
         </button>
         <span className="ea-count" aria-hidden="true">
           {step + 1} of {SCREENS.length}

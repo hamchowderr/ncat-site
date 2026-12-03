@@ -171,7 +171,7 @@ export function BetaHero() {
       <FloatingLogos />
       <div className="wrap">
         <p className="beta-pill">
-          <span className="beta-dot" aria-hidden="true" /> Closed beta · Invites going out now
+          <span className="beta-dot" aria-hidden="true" /> Closed Beta · Invites Going Out Now
         </p>
         <h1 id="beta-title">
           Help build <span className="about-wall">takewon</span>.
@@ -182,10 +182,10 @@ export function BetaHero() {
         </p>
         <div className="beta-hero-cta">
           <a className="btn primary lg" href="#early">
-            Apply for the beta
+            Apply for the Beta
           </a>
           <a className="btn ghost lg" href="#roadmap">
-            See the roadmap
+            See the Roadmap
           </a>
         </div>
         <ul className="beta-facts" aria-label="The beta at a glance">
@@ -333,7 +333,7 @@ export function BetaApply() {
       <div className="wrap beta-apply-in">
         <div className="beta-apply-text">
           <p className="beta-eyebrow">Apply</p>
-          <h2 id="apply-title">Apply for the beta</h2>
+          <h2 id="apply-title">Apply for the Beta</h2>
           <p className="early-lede">Three short steps, about two minutes. I reply to everyone myself.</p>
           <div className="socials">
             <p>Questions first? Send an email.</p>

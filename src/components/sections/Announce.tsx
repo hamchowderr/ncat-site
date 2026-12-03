@@ -9,7 +9,7 @@ export function Announce() {
         Closed beta · Invites going out now
         <span className="announce-more"> · Source-available · Runs on your own computer, or on a server you own</span>{" "}
         <b>
-          <ShinyText text="Join the beta" color="#3d24c4" shineColor="#a493ff" speed={3} />
+          <ShinyText text="Join the Beta" color="#3d24c4" shineColor="#a493ff" speed={3} />
         </b>
       </Link>
     </div>

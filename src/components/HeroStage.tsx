@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 export const STAGE = [
   {
     id: "run",
-    tab: "It runs by itself",
+    tab: "It Runs by Itself",
     video: "/media/live-run.mp4",
     poster: "/media/live-run.jpg",
     caption: "A new upload starts the run. Each step lights up as it finishes, with nobody at the desk.",
@@ -29,7 +29,7 @@ export const STAGE = [
   },
   {
     id: "agent",
-    tab: "Or build your own",
+    tab: "Or Build Your Own",
     video: "/media/agent-builds.mp4",
     poster: "/media/agent-builds.jpg",
     caption: "Need something the ready-made ones don’t cover? Describe it once and the agent builds it from the same plain editing steps.",

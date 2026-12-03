@@ -113,7 +113,7 @@ export function SiteHeader() {
             </a>
           ) : (
             <Link className="btn dark sm" href="#early" onClick={close}>
-              Join the beta
+              Join the Beta
             </Link>
           )}
           <button className="menu-btn" type="button" aria-expanded={open} aria-controls="mnav" aria-label="Menu" onClick={() => setOpen((o) => !o)}>

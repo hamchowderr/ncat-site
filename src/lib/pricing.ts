@@ -41,7 +41,7 @@ export const SELF_PLAN = {
   status: "Beta",
   price: "One-time purchase",
   desc: `takewon and the cohort come together as one purchase. ${SERVER_LINE}`,
-  cta: "Join the beta",
+  cta: "Join the Beta",
 } as const;
 
 export const HOSTED = ["Everything in self-hosted", "No server to set up or maintain", "Starting credits included, for now", "Pay for what you process with credits"] as const;
@@ -52,7 +52,7 @@ export const HOSTED_PLAN = {
   price: "Credits",
   tba: "Details coming",
   desc: "Don’t want to run it yourself? We run it for you. It’s what beta testers use today.",
-  cta: "Tell me you’re interested",
+  cta: "Tell Me You’re Interested",
 } as const;
 
 export const RUNGS = [
@@ -60,7 +60,7 @@ export const RUNGS = [
     name: "Community edition",
     status: "Free",
     text: "Free under the Sustainable Use License. Runs on your own computer, or on a server you own, for one person per team.",
-    link: { label: "Get the code on GitHub", href: CODE_URL },
+    link: { label: "Get the Code on GitHub", href: CODE_URL },
   },
   {
     name: "The editing engine",

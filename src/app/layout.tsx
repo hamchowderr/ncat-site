@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { TimelineBar } from "@/components/TimelineBar";
 import { isIndexable } from "./robots";
 import { siteUrl } from "@/lib/site";
+import "./tailwind.css";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-geist" });

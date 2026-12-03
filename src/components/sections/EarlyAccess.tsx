@@ -62,7 +62,7 @@ export function EarlyAccess() {
     <section data-clip="Beta" className="early" id="early" aria-labelledby="early-title">
       <div className="wrap">
         <div className="early-in">
-          <h2 id="early-title">Join the beta</h2>
+          <h2 id="early-title">Join the Beta</h2>
           <p className="early-lede">
             takewon is in beta, and I’m inviting testers a few at a time. Three short steps, about two minutes. Tap an answer to start with it picked, and I reply to everyone myself. <Link href="/beta">What the beta involves</Link>
           </p>
@@ -104,7 +104,7 @@ export function EarlyAccess() {
           </ol>
           <div className="early-cta">
             <a className="btn primary lg" href="#early">
-              Join the beta
+              Join the Beta
             </a>
           </div>
           <div className="socials">
