@@ -1,8 +1,14 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useSyncExternalStore } from "react";
 import { Check, Minus } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EDITIONS, EDITION_TABLE, type Cell } from "./editions";
+
+/** The two-way switch above the table: a pill track, the picked side in ink. */
+const SWITCH = "mx-auto mb-8 h-auto w-fit gap-1 rounded-full bg-[var(--panel)] p-1";
+const SWITCH_TAB =
+  "h-auto flex-none cursor-pointer rounded-full px-5 py-2 text-[15px] leading-5 font-semibold text-[var(--soft)] hover:text-[var(--ink)] data-[state=active]:bg-[var(--ink)] data-[state=active]:text-[var(--bg)] data-[state=active]:shadow-none";
 
 export type View = "cloud" | "self-hosted";
 
@@ -60,46 +66,23 @@ function Mark({ v }: { v: Cell }) {
 
 export function EditionTable() {
   const view = useSyncExternalStore(subscribe, readView, () => "cloud" as View);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = VIEWS.find((v) => v.id === view)!;
   const span = current.columns.length;
-
-  function onKey(e: KeyboardEvent, i: number) {
-    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!step && e.key !== "Home" && e.key !== "End") return;
-    e.preventDefault();
-    const n = e.key === "Home" ? 0 : e.key === "End" ? VIEWS.length - 1 : (i + step + VIEWS.length) % VIEWS.length;
-    setView(VIEWS[n]!.id);
-    tabs.current[n]?.focus();
-  }
 
   return (
     <div className="pt-table-wrap">
       <h2 className="pt-table-title" id="editions-title">
         What each edition includes
       </h2>
-      <div className="pt-switch" role="tablist" aria-label="Where it runs">
-        {VIEWS.map((v, i) => (
-          <button
-            key={v.id}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`pt-tab-${v.id}`}
-            aria-controls="pt-panel"
-            aria-selected={v.id === view}
-            tabIndex={v.id === view ? 0 : -1}
-            className="pt-switch-tab"
-            onClick={() => setView(v.id)}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            {v.label}
-          </button>
-        ))}
-      </div>
-      <div id="pt-panel" role="tabpanel" aria-labelledby={`pt-tab-${view}`}>
+      <Tabs value={view} onValueChange={(v) => setView(v as View)} className="gap-0">
+        <TabsList aria-label="Where it runs" className={SWITCH}>
+          {VIEWS.map((v) => (
+            <TabsTrigger key={v.id} value={v.id} className={SWITCH_TAB}>
+              {v.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value={view}>
         <table className={`pt-table is-${view}`} aria-labelledby="editions-title">
           <thead>
             <tr>
@@ -145,7 +128,8 @@ export function EditionTable() {
             </tbody>
           ))}
         </table>
-      </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
