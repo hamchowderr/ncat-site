@@ -3,10 +3,21 @@
   "root": true,
   "pages": [
     "index",
+    "---Get started---",
+    "quickstart",
+    "find-your-way",
+    "inbox",
     "editions",
+    "---Your content---",
+    "library",
+    "uploading",
+    "files",
+    "creators",
     "---Run and connect---",
     "webhooks",
     "ai-apps",
-    "zoom"
+    "zoom",
+    "---Help---",
+    "get-help"
   ]
 }
