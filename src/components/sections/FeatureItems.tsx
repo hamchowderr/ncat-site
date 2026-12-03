@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Item, ItemDescription, ItemIcon, ItemTitle } from "@/components/ui/item";
+import { ItemDescription, ItemIcon, ItemTitle } from "@/components/ui/item";
 
 export type FeatureItem = { title: string; body: string; icon: ReactNode; extra?: ReactNode };
 
@@ -17,17 +17,17 @@ export function FeatureItems({ id, label, title, items, clip, tone, cols = 4 }: 
         <h2 id={`${id}-title`} className="text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.1] tracking-[-0.03em]">
           {title}
         </h2>
-        <ul className={`mt-8 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 ${COLS[cols]}`}>
+        {/* Each item is a subgrid of four rows (icon, title, words, extras), so titles, words and the
+            logo rows under them line up across a row however long each item's words are. */}
+        <ul className={`mt-8 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 ${COLS[cols]}`}>
           {items.map((it) => (
-            <li key={it.title}>
-              <Item className="px-0 py-4">
-                <ItemIcon className={`flex size-10 items-center justify-center rounded-xl text-accent-foreground ${tone ? "bg-white" : "bg-accent"}`}>{it.icon}</ItemIcon>
-                <ItemTitle className="font-display text-[1.05rem] leading-snug">{it.title}</ItemTitle>
-                <ItemDescription className="max-w-none text-[15px] leading-relaxed text-pretty text-[var(--soft)]">
-                  <p>{it.body}</p>
-                  {it.extra}
-                </ItemDescription>
-              </Item>
+            <li key={it.title} className="row-span-4 grid grid-rows-subgrid pt-4 pb-6" data-feature-item>
+              <ItemIcon className={`flex size-10 items-center justify-center rounded-xl text-accent-foreground ${tone ? "bg-white" : "bg-accent"}`}>{it.icon}</ItemIcon>
+              <ItemTitle className="self-end font-display text-[1.05rem] leading-snug">{it.title}</ItemTitle>
+              <ItemDescription className="max-w-none text-[15px] leading-relaxed text-pretty text-[var(--soft)]">
+                <p>{it.body}</p>
+              </ItemDescription>
+              {it.extra && <div data-feature-extra className="flex min-h-8 items-center">{it.extra}</div>}
             </li>
           ))}
         </ul>
