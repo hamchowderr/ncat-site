@@ -34,6 +34,29 @@ describe("the privacy, terms, support and licence pages", () => {
     }
   });
 
+  it("says the support hours and how soon the first reply comes", async () => {
+    const { default: Support } = await import("./support/page");
+    const { container } = render(<Support />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Support hours");
+    expect(container).toHaveTextContent("Monday to Friday, 9 AM to 5 PM Pacific time");
+    expect(container).toHaveTextContent("first reply within one business day");
+  });
+
+  it("says in the privacy policy what takewon reads from Zoom and when it deletes the sign-in", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Zoom");
+    expect(container).toHaveTextContent("the list of your cloud recordings");
+    expect(container).toHaveTextContent("delete it when you disconnect in Settings or remove takewon from Zoom");
+  });
+
+  it("carries Zoom's domain check on every page", async () => {
+    const { readFileSync } = await import("node:fs");
+    // the site's pages and the docs both take their metadata from here
+    const root = readFileSync("src/lib/root.ts", "utf8");
+    expect(root).toContain('other: { "zoom-domain-verification": "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783" }');
+  });
+
   it("covers what directories ask a privacy policy to cover", async () => {
     const { default: Privacy } = await import("./privacy/page");
     render(<Privacy />);

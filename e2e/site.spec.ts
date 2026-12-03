@@ -1014,3 +1014,11 @@ test("the takewon Discord is in the footer and on the support page, with Discord
   // no sideways scroll on a phone or desktop
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("the home page carries Zoom's domain check in its head", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('head meta[name="zoom-domain-verification"]')).toHaveAttribute(
+    "content",
+    "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783",
+  );
+});

@@ -113,3 +113,16 @@ test("a docs page has one main landmark", async ({ page }) => {
   await page.goto("/docs/install");
   await expect(page.getByRole("main")).toHaveCount(1);
 });
+
+test("the Zoom guide sends people to the Zoom page under Integrations and says recordings land in the Library", async ({ page }) => {
+  await page.goto("/docs/zoom");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bring in Zoom recordings");
+  const links = page.locator("#nd-page").getByRole("link", { name: "Settings, Integrations, Zoom" });
+  await expect(links).toHaveCount(2);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+    expect(href).toMatch(/\/settings\/integrations\/zoom$/);
+  const body = page.locator("#nd-page");
+  await expect(body).toContainText("Past Recordings");
+  await expect(body).toContainText("Library");
+  await expect(body).not.toContainText("Uploads");
+});
