@@ -1,0 +1,21 @@
+/* Fumadocs' own setup for the docs under /docs: Tailwind with its reset, then Fumadocs' theme and styles.
+   Only the docs layout loads this file, and the site's stylesheets never load on the docs. */
+@import "tailwindcss" source(none);
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@source "../../../node_modules/fumadocs-ui/dist";
+@source "../../components/docs";
+@source "../../components/DocPrompts.tsx";
+@source "../../components/DocIndex.tsx";
+@source "../../components/mdx.tsx";
+@source "./";
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, monospace;
+}
+
+/* The brand mark's colour (BrandMark fills with var(--accent), as on the rest of the site). */
+:root {
+  --accent: #5b3df5;
+}
