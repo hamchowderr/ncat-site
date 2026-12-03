@@ -1,8 +1,11 @@
+import { asMarkdown } from "fumadocs-core/server";
 import Link from "next/link";
 import { DOC_GROUPS } from "@/lib/docs";
 
 /** The docs home: every guide, grouped in the order a buyer meets them. */
 export function DocIndex() {
+  // as Markdown for AI (llms.txt, Copy Markdown) the links are plain <a>, which become Markdown links
+  const A = asMarkdown() ? "a" : Link;
   return (
     <>
       {DOC_GROUPS.map((group) => (
@@ -11,7 +14,7 @@ export function DocIndex() {
           <ul className="doc-list">
             {group.docs.map((doc) => (
               <li key={doc.path}>
-                <Link href={doc.path}>{doc.title}</Link>: {doc.what}
+                <A href={doc.path}>{doc.title}</A>: {doc.what}
               </li>
             ))}
           </ul>
