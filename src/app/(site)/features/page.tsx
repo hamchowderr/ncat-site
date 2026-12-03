@@ -49,7 +49,7 @@ const icon = "size-5 stroke-[1.5]";
 /** A row of named logos under an item, each in the company's own published mark. */
 function LogoRow({ marks }: { marks: { name: string; mark: React.ReactNode }[] }) {
   return (
-    <span className="mt-2 flex flex-wrap items-center gap-4">
+    <span className="flex flex-wrap items-center gap-4">
       {marks.map((m) => (
         <span key={m.name} role="img" aria-label={m.name} title={m.name} className="flex size-6 items-center justify-center [&_svg]:size-6 [&_img]:h-6 [&_img]:w-auto">
           {m.mark}
@@ -63,7 +63,7 @@ function LogoRow({ marks }: { marks: { name: string; mark: React.ReactNode }[] }
 function ApprovalChips() {
   const chip = "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[var(--ink)]";
   return (
-    <span className="mt-2 flex flex-wrap items-center gap-2">
+    <span className="flex flex-wrap items-center gap-2">
       <span className={chip}><Check className="size-4 text-[var(--accent)]" aria-hidden="true" />Approve</span>
       <span className={chip}><Undo2 className="size-4 text-[var(--accent)]" aria-hidden="true" />Send Back</span>
       <span className={chip}><Clock className="size-4 text-[var(--accent)]" aria-hidden="true" />Time Limit</span>
@@ -74,7 +74,7 @@ function ApprovalChips() {
 /** A small group of people: as many members, in as many teams, as you like. */
 function TeamFaces() {
   return (
-    <span className="mt-2 flex items-center" aria-hidden="true">
+    <span className="flex items-center" aria-hidden="true">
       {["#efecff", "#e5f5ee", "#fdeee6", "#ffffff"].map((bg, i) => (
         <span key={bg} className="-ml-2 flex size-8 items-center justify-center rounded-full ring-2 ring-[#edf2fb] first:ml-0" style={{ background: bg }}>
           {i < 3 ? <UserRound className="size-4 text-[var(--accent-ink)]" /> : <Plus className="size-4 text-[var(--accent-ink)]" />}
