@@ -51,6 +51,15 @@ describe("the privacy, terms, support and licence pages", () => {
     expect(container.textContent).not.toMatch(/whole Zoom account/i);
   });
 
+  it("says in the privacy policy what takewon reads from Slack, Discord and Telegram, and that AI answers can be wrong", async () => {
+    const { default: Privacy } = await import("./privacy/page");
+    const { container } = render(<Privacy />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Slack, Discord and Telegram");
+    expect(container).toHaveTextContent("receives the messages that mention it");
+    expect(container).toHaveTextContent("when you disconnect Slack in Settings or your workspace removes the takewon app");
+    expect(container).toHaveTextContent("come from an AI model and can be wrong");
+  });
+
   it("carries Zoom's domain check on every page", async () => {
     const { readFileSync } = await import("node:fs");
     // the site's pages and the docs both take their metadata from here
