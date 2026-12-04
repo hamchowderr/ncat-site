@@ -36,6 +36,9 @@
     "webhooks",
     "ai-apps",
     "zoom",
+    "slack",
+    "discord",
+    "telegram",
     "---Help---",
     "get-help"
   ]
