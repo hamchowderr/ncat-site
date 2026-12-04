@@ -1,0 +1,40 @@
+---
+title: Updating and backups
+description: Updates keep your settings and data. Back up before a big change, and keep the secrets somewhere safe.
+metaDescription: Update takewon from the desktop app or on a server, and back up the database, the agent's memory and the secrets.
+updated: "2026-12-01"
+---
+
+## On your own computer
+
+- **The app updates itself.** About half a minute after it opens, and every six hours after, it looks for a newer version and downloads it. The tray then offers Restart to update; nothing installs until you choose it.
+- **Update takewon itself.** Open Run one on this computer again and choose Update. It downloads the newest programs, restarts them and sets up the backend again. Your settings and data stay.
+
+## On a server
+
+1. Get the new version with `git pull`. On a server you rely on, pin the images to a `sha-<commit>` tag in `deploy/.env` and move the tags on purpose.
+2. Pull the new programs and restart only what changed.
+3. Set up the backend from the same version. Skipping this leaves pages failing with “Could not find public function”.
+
+```bash title="Update on a server"
+git pull
+docker compose -f deploy/compose.yml --env-file deploy/.env pull
+docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+docker compose -f deploy/compose.yml --env-file deploy/.env run --rm setup
+```
+
+## Backups on your own computer
+
+While the app is open it backs up once a day, and the tray has Back up now. Each backup is a folder in Documents, Takewon Backups, holding the database, its settings, the agent's memory and the app's settings. The newest 14 are kept. Keep that folder somewhere safe: it holds secrets. Bring back a backup is in Run one on this computer.
+
+## Backups on a server
+
+- **The database** holds everything except files: `npx convex export --path backup.zip` saves it, and `npx convex import` brings one back. Or back up the `convex-data` volume while it is stopped.
+- **The agent's memory** is the `agent-data` volume.
+- **The secrets** in `deploy/.env` go in a password manager. Without `CONNECTIONS_SECRET`, a restored database cannot read its saved keys.
+
+## Your videos
+
+Videos live in your storage bucket, not in backups. Use your storage provider's versioning or replication.
+
+<include>../../shared/help.mdx</include>

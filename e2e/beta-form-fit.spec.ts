@@ -30,9 +30,9 @@ const ANSWERS: ((f: Locator) => Promise<void>)[] = [
 
 async function fits(page: Page) {
   // let the pop-up's entrance slide finish before measuring where it sits
-  await page.waitForFunction(() => document.querySelector("dialog[open]")!.getAnimations({ subtree: true }).every((a) => a.playState !== "running"));
+  await page.waitForFunction(() => document.querySelector("[role=dialog]")!.getAnimations({ subtree: true }).every((a) => a.playState !== "running"));
   return page.evaluate(() => {
-    const dialog = document.querySelector("dialog[open]")!;
+    const dialog = document.querySelector("[role=dialog]")!;
     const body = dialog.querySelector(".ea-body")!;
     const nav = dialog.querySelector(".ea-nav")!.getBoundingClientRect();
     const lastQuestion = [...body.children].at(-1)!.getBoundingClientRect();
@@ -54,7 +54,7 @@ for (const phone of PHONES) {
     const context = await browser.newContext({ viewport: { width: phone.width, height: phone.height }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
     await page.goto("/#early");
-    const form = page.locator("dialog[open] form");
+    const form = page.locator("[role=dialog] form");
     await expect(form).toBeVisible();
     for (let i = 0; i < ANSWERS.length; i++) {
       await expect(form.getByText(`${i + 1} of ${ANSWERS.length}`)).toBeVisible();

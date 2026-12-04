@@ -1382,96 +1382,6 @@
   color: var(--ink);
   text-underline-offset: 3px;
 }
-.faq-list details {
-  box-shadow: inset 0 -1px 0 var(--line);
-}
-.faq-list details:first-child {
-  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
-}
-.faq-list summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px 4px;
-  font-family: var(--display);
-  font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: color 0.2s ease;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary:hover {
-  color: var(--accent);
-}
-.faq-plus {
-  position: relative;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--panel);
-  transition: background 0.25s var(--ease), transform 0.35s var(--ease);
-}
-.faq-plus::before,
-.faq-plus::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 2px;
-  margin: -1px 0 0 -6px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: background 0.25s var(--ease);
-}
-.faq-plus::after {
-  transform: rotate(90deg);
-}
-.faq-list details[open] .faq-plus {
-  background: var(--accent);
-  transform: rotate(45deg);
-}
-.faq-list details[open] .faq-plus::before,
-.faq-list details[open] .faq-plus::after {
-  background: #fff;
-}
-.faq-a {
-  padding: 0 64px 28px 4px;
-  color: var(--soft);
-  font-size: 16px;
-  line-height: 1.65;
-}
-/* opening and closing slide where the browser can animate to auto height */
-@supports (interpolate-size: allow-keywords) {
-  .faq-list {
-    interpolate-size: allow-keywords;
-  }
-  .faq-list details::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size 0.35s var(--ease), content-visibility 0.35s allow-discrete;
-  }
-  .faq-list details[open]::details-content {
-    block-size: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .faq-list details::details-content,
-  .faq-plus {
-    transition: none;
-  }
-}
-@media (max-width: 600px) {
-  .faq-a {
-    padding-right: 4px;
-  }
-}
 
 /* ---------- Early access ---------- */
 .early {
@@ -1589,48 +1499,8 @@
   min-width: 0;
   outline: none;
 }
-.ea-q > label,
-.ea-q legend {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 10px;
-  padding: 0;
-}
 .opt {
   font-weight: 400;
-  color: var(--mute);
-}
-.ea-hint {
-  font-size: 14px;
-  color: var(--mute);
-  margin: -6px 0 10px;
-}
-.ea-q input[type="text"],
-.ea-q input[type="email"],
-.ea-q input[type="url"],
-.ea-q textarea {
-  width: 100%;
-  border: 0;
-  background: #fff;
-  border-radius: 12px;
-  padding: 13px 16px;
-  font-size: 16px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow 0.15s;
-}
-.ea-q textarea {
-  resize: vertical;
-  min-height: 112px;
-}
-.ea-q input:focus,
-.ea-q textarea:focus {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-.ea-q input[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px var(--bad);
-}
-.ea-q ::placeholder {
   color: var(--mute);
 }
 .pills {
@@ -1638,82 +1508,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.pill {
-  position: relative;
-  cursor: pointer;
-}
-.pill input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.pill span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 15px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition:
-    background-color 0.15s,
-    color 0.15s,
-    box-shadow 0.15s;
-}
-.pill:hover span {
-  box-shadow: inset 0 0 0 1px #c4c4d0;
-}
-.pill input:checked + span {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: none;
-}
-.pill input:focus-visible + span {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.ea-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--mute);
-  cursor: pointer;
-}
-.ea-consent input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  flex: none;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-fieldset[aria-invalid="true"] .pill span {
-  box-shadow: inset 0 0 0 1px #eba59d;
-}
-.ea-err {
-  color: var(--bad);
-  font-size: 14px;
-  margin-top: 8px;
-}
-.ea-fail {
-  background: var(--bad-soft);
-  padding: 12px 16px;
-  border-radius: 12px;
-  margin-top: 20px;
-}
 .ea-nav {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 32px;
-}
-.ea-nav .btn.ghost {
-  background: #fff;
 }
 .ea-count {
   margin-left: auto;
@@ -1958,40 +1757,14 @@ fieldset[aria-invalid="true"] .pill span {
 .foot .news h2 {
   margin-bottom: 10px;
 }
-.news-row {
-  display: flex;
-  gap: 8px;
-}
-.news-row input {
-  flex: 1;
-  min-width: 0;
-  min-height: 40px;
-  border: 0;
-  background: #fff;
-  border-radius: 999px;
-  padding: 0 16px;
-  font-size: 16px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow 0.15s;
-}
-.news-row input:focus {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-.news-row input[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px var(--bad);
-}
-.news-label,
 .news-trap {
   position: absolute;
+  left: -9999px;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-.news-trap {
-  left: -9999px;
 }
 .foot .news-words,
 .foot .news-done,
@@ -4150,76 +3923,11 @@ fieldset[aria-invalid="true"] .pill span {
   }
 }
 
-/* Early access as a pop-up. Native <dialog>: it traps focus, Escape closes it and the page behind cannot scroll. */
-.ea-dialog {
-  width: min(760px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-lg);
-  background: var(--panel);
-  color: var(--ink);
-  box-shadow: var(--shadow-lg);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.ea-dialog::backdrop {
-  background: rgb(11 11 18 / 0.45);
-}
-.ea-dialog[open] {
-  animation: ea-in 0.3s var(--ease);
-}
-@keyframes ea-in {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-  }
-}
-.ea-dialog-in {
-  padding: clamp(20px, 3vw, 32px);
-}
-/* the form sits straight on the pop-up, not in a second box */
+/* Early access as a pop-up (shadcn Dialog): the form sits straight on it, not in a second box. */
 .ea-dialog .ea {
   background: none;
   border-radius: 0;
   padding: 0;
-}
-.ea-dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.ea-dialog-head h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-.ea-dialog-x {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--panel-2);
-  color: var(--ink);
-  cursor: pointer;
-}
-.ea-dialog-x:hover {
-  background: var(--line);
-}
-.ea-dialog-x svg {
-  width: 20px;
-  height: 20px;
-}
-html:has(.ea-dialog[open]) {
-  overflow: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ea-dialog[open] {
-    animation: none;
-  }
 }
 
 /* the feature story gives its recording two thirds of the card */
@@ -4769,8 +4477,6 @@ html:has(.ea-dialog[open]) {
   position: relative;
   overflow: hidden;
 }
-
-
 
 .early-in h2 {
   font-size: clamp(2rem, 4.2vw, 3.25rem);
@@ -6601,29 +6307,6 @@ body:has(.tl) {
   border-radius: 24px;
   background: var(--panel);
 }
-.ct-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.ct-tabs button {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--soft);
-  cursor: pointer;
-}
-.ct-tabs button[aria-selected="true"] {
-  background: var(--ink);
-  color: #fff;
-}
-.ct-panel {
-  margin-top: 16px;
-}
 .ct-panel ol {
   margin: 12px 0 0;
   padding-left: 20px;
@@ -7203,28 +6886,6 @@ body:has(.tl) {
    the header and progress, one or two questions, then Back / Next. No empty half-screen
    (Chowderr 2026-11-26). Each screen fits without scrolling (e2e/beta-form-fit.spec.ts). */
 @media (max-width: 640px) {
-  .ea-dialog {
-    width: 100vw;
-    max-width: 100vw;
-    /* fit-content, not auto: a modal dialog with auto height stretches to fill the screen */
-    height: fit-content;
-    max-height: 100dvh;
-    margin: auto 0 0;
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    overflow: hidden;
-  }
-  .ea-dialog-in {
-    display: flex;
-    flex-direction: column;
-    max-height: 100dvh;
-    padding: 20px var(--gutter) max(16px, env(safe-area-inset-bottom));
-  }
-  .ea-dialog-head {
-    margin-bottom: 10px;
-  }
-  .ea-dialog-head h2 {
-    font-size: 1.25rem;
-  }
   .ea-dialog .ea,
   .ea-dialog .ea-done {
     flex: 0 1 auto;
@@ -7256,21 +6917,18 @@ body:has(.tl) {
   .ea-dialog .ea-two {
     gap: 14px;
   }
-  .ea-dialog .ea-q > label,
-  .ea-dialog .ea-q legend {
+  .ea-dialog .ea-q > [data-slot="field-label"],
+  .ea-dialog .ea-q > [data-slot="field-legend"] {
     font-size: 1.05rem;
   }
   .ea-dialog .pills {
     gap: 8px;
   }
-  .ea-dialog .ea-q textarea {
-    min-height: 0;
-  }
   .ea-dialog .ea-nav {
     margin-top: 12px;
     padding-top: 12px;
   }
-  .ea-dialog .ea-nav .btn {
+  .ea-dialog .ea-nav [data-slot="button"] {
     flex: 1;
     justify-content: center;
     min-height: 48px;
@@ -7283,10 +6941,7 @@ body:has(.tl) {
 }
 /* short phones (SE and smaller): tighter pills so the longest list still fits */
 @media (max-width: 640px) and (max-height: 720px) {
-  .ea-dialog-in {
-    padding-top: 12px;
-  }
-  .ea-dialog .pill span {
+  .ea-dialog .pill {
     min-height: 36px;
     padding: 6px 14px;
     font-size: 14px;

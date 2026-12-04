@@ -3,6 +3,7 @@ import { CalendarCheck, CreditCard, Mail, ShieldCheck } from "lucide-react";
 import { Aims, FloatingLogos, HeroGlow, PlatformStrip, HeroParallax, HorizontalSteps, Points, RoadStages, ScrollProgress, StickyShowcase } from "@/components/beta/BetaMotion";
 import { FeatureVideo } from "@/components/FeatureVideo";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
+import { FaqList } from "@/components/sections/Faq";
 import { Reveal } from "@/components/Reveal";
 import { APP_URL, CONTACT_EMAIL, CONTACT_HREF } from "@/lib/contact";
 
@@ -308,19 +309,7 @@ export function BetaFaq() {
             Anything else, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
           </p>
         </Reveal>
-        <div className="faq-list">
-          {BETA_FAQ.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>
-                <span>{f.q}</span>
-                <span className="faq-plus" aria-hidden="true" />
-              </summary>
-              <div className="faq-a">
-                <p>{f.a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <FaqList items={BETA_FAQ} />
       </div>
     </section>
   );

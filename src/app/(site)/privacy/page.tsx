@@ -106,8 +106,7 @@ export default function PrivacyPage() {
       <h2 data-clip="Zoom">Zoom</h2>
       <p>
         When you connect Zoom, takewon reads your Zoom name, email address and account id, the list of your cloud recordings, and the recording
-        files you bring in or that come in by themselves. For a whole Zoom account connected by an admin, it also reads the account&apos;s list of
-        users to find each host&apos;s recordings. We use this only to bring those recordings into your Library and run your automations on them. We
+        files you bring in or that come in by themselves. We use this only to bring those recordings into your Library and run your automations on them. We
         keep the Zoom sign-in encrypted, and delete it when you disconnect in Settings or remove takewon from Zoom. Recordings already brought in
         stay in your Library until you delete them. takewon does not join meetings, read chats or change anything in Zoom.
       </p>
@@ -126,6 +125,33 @@ export default function PrivacyPage() {
         Use requirements. We do not sell Google user data, use it for advertising, or use it to train AI models. People at takewon do not read it,
         unless you ask us to help with a problem, it is needed for security or the law requires it. It is shared only with the services listed
         below that run takewon for you, and only to do what you asked.
+      </p>
+
+      <h2 data-clip="Microsoft">Microsoft Teams and Microsoft 365</h2>
+      <p>
+        When you link your Microsoft account, takewon reads your name, email address, Microsoft account id and your organization&apos;s id, so it
+        knows who you are on your team. With Microsoft 365 connected, it reads the meeting recordings and files you bring in, to put them in your
+        Library and run your automations on them. In Teams, the takewon agent reads the messages you send it in your own chat with it and the ones
+        that tag it in a channel or group chat. In a channel it was added to, Teams also shows it untagged replies; takewon uses only replies in a
+        review thread it posted, adds them to that review, and ignores the rest without keeping them. It posts its answers and the alerts you set up,
+        and keeps the names of the teams and channels they go to. We keep Microsoft sign-ins encrypted and delete them when you disconnect in
+        Settings. Removing takewon from Teams stops it reading anything there. Messages and recordings already in takewon follow the rules under How
+        long we keep it.
+      </p>
+
+      <h2 data-clip="Chat apps">Slack, Discord and Telegram</h2>
+      <p>
+        When your team adds takewon to Slack, Discord or Telegram, takewon receives the messages that mention it, the messages people send it
+        directly, and replies in the threads it is part of. In a Telegram group, Telegram may pass it the group&apos;s other messages too; takewon
+        answers only the ones that mention it or reply to it. To know who wrote, takewon reads the writer&apos;s name and account id in that app, and in
+        Slack their email address, and matches them to a person on your team. Videos someone sends it in Slack are copied into your team&apos;s storage
+        and Library. It also reads the list of channels, so you can pick one for review activity. What you ask the agent there, and its answers, are
+        kept like any other agent chat. Your Slack workspace&apos;s access token is stored encrypted; we delete it, with the Slack people and review
+        threads linked to it, when you disconnect Slack in Settings or your workspace removes the takewon app. Removing a Discord server or Telegram
+        group, or unlinking your own account, in Settings deletes that link.
+      </p>
+      <p>
+        The takewon agent&apos;s answers come from an AI model and can be wrong. Check what it tells you before you rely on it.
       </p>
 
       <h2 data-clip="Helpers">Who helps us run takewon</h2>
