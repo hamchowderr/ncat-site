@@ -1,78 +1,70 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EarlyAccessForm } from "@/components/EarlyAccessForm";
+import { EarlyAccessForm, useEarlyAccessDraft } from "@/components/EarlyAccessForm";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { OPEN_EVENT, type OpenDetail, isEarlyAccessLink } from "@/lib/prefill";
 
 /**
  * The early-access form as a pop-up, so signing up never means scrolling to the bottom.
  * Every "Join the beta" link (href "#early") opens it, and so does arriving on the page
  * with #early in the address. Escape, the close button or a click outside closes it.
+ * On a phone it is a sheet along the bottom of the screen, only as tall as what it holds.
  */
 export function EarlyAccessDialog() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const after = useRef<OpenDetail["onSent"]>(undefined);
   const [tried, setTried] = useState("");
-  // A fresh form after a finished sign-up is closed; a half-filled one keeps its answers.
-  const [round, setRound] = useState(0);
+  // A half-filled form keeps its answers while closed; a finished sign-up starts fresh.
+  const draft = useEarlyAccessDraft();
   const sent = useRef(false);
 
   useEffect(() => {
-    const open = (detail?: OpenDetail) => {
-      const d = dialog.current;
-      if (!d) return;
+    const show = (detail?: OpenDetail) => {
       after.current = detail?.onSent;
       if (detail?.tried) setTried(detail.tried);
-      if (!d.open) d.showModal();
+      setOpen(true);
     };
-    const onOpen = (e: Event) => open((e as CustomEvent<OpenDetail>).detail);
+    const onOpen = (e: Event) => show((e as CustomEvent<OpenDetail>).detail);
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element | null)?.closest?.("a[href]");
       if (!link || !isEarlyAccessLink(link.getAttribute("href"))) return;
       e.preventDefault();
-      open();
+      show();
     };
     window.addEventListener(OPEN_EVENT, onOpen);
     // Capture, so it runs before a Next.js <Link> starts its own navigation.
     document.addEventListener("click", onClick, true);
-    if (location.hash === "#early") open();
+    if (location.hash === "#early") show();
     return () => {
       window.removeEventListener(OPEN_EVENT, onOpen);
       document.removeEventListener("click", onClick, true);
     };
   }, []);
 
-  const close = () => dialog.current?.close();
-
   return (
-    <dialog
-      ref={dialog}
-      className="ea-dialog"
-      aria-labelledby="ea-dialog-title"
-      onClick={(e) => {
-        // a click on the dimmed backdrop lands on the dialog itself
-        if (e.target === e.currentTarget) close();
-      }}
-      onClose={() => {
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) return;
         after.current = undefined;
         if (sent.current) {
           sent.current = false;
-          setRound((r) => r + 1);
+          draft.reset();
         }
       }}
     >
-      <div className="ea-dialog-in">
-        <header className="ea-dialog-head">
-          <h2 id="ea-dialog-title">Join the Beta</h2>
-          <button type="button" className="ea-dialog-x" aria-label="Close" onClick={close}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-            </svg>
-          </button>
-        </header>
+      <DialogContent
+        aria-describedby={undefined}
+        className="ea-dialog max-h-[calc(100dvh-32px)] gap-0 overflow-auto overscroll-contain rounded-xl border-0 bg-[var(--panel)] p-[clamp(20px,3vw,32px)] shadow-[var(--shadow-lg)] sm:max-w-[760px] max-sm:top-auto max-sm:bottom-0 max-sm:flex max-sm:flex-col max-sm:max-h-dvh max-sm:max-w-full max-sm:translate-y-0 max-sm:overflow-hidden max-sm:rounded-b-none max-sm:px-[var(--gutter)] max-sm:pt-5 [@media(max-width:640px)_and_(max-height:720px)]:pt-3 max-sm:pb-[max(16px,env(safe-area-inset-bottom))] max-sm:data-[state=open]:slide-in-from-bottom-4 max-sm:data-[state=open]:zoom-in-100 [&>[data-slot=dialog-close]]:top-6 [&>[data-slot=dialog-close]]:right-6 [&>[data-slot=dialog-close]_svg]:size-5"
+      >
+        <DialogHeader className="mb-4 text-left max-sm:mb-2.5">
+          <DialogTitle className="font-display text-[clamp(1.5rem,3vw,2rem)] max-sm:text-xl">Join the Beta</DialogTitle>
+        </DialogHeader>
         <EarlyAccessForm
-          key={round}
+          draft={draft}
           tried={tried}
           onSent={(who) => {
             sent.current = true;
@@ -80,7 +72,7 @@ export function EarlyAccessDialog() {
             after.current = undefined;
           }}
         />
-      </div>
-    </dialog>
+      </DialogContent>
+    </Dialog>
   );
 }

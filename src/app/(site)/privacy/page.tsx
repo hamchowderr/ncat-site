@@ -106,8 +106,7 @@ export default function PrivacyPage() {
       <h2 data-clip="Zoom">Zoom</h2>
       <p>
         When you connect Zoom, takewon reads your Zoom name, email address and account id, the list of your cloud recordings, and the recording
-        files you bring in or that come in by themselves. For a whole Zoom account connected by an admin, it also reads the account&apos;s list of
-        users to find each host&apos;s recordings. We use this only to bring those recordings into your Library and run your automations on them. We
+        files you bring in or that come in by themselves. We use this only to bring those recordings into your Library and run your automations on them. We
         keep the Zoom sign-in encrypted, and delete it when you disconnect in Settings or remove takewon from Zoom. Recordings already brought in
         stay in your Library until you delete them. takewon does not join meetings, read chats or change anything in Zoom.
       </p>

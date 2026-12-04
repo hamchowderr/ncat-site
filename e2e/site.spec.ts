@@ -130,7 +130,7 @@ async function answerFirstSteps(form: import("@playwright/test").Locator) {
 test("early-access form checks each step, then sends", async ({ page }) => {
   await page.goto("/pricing");
   await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
-  const form = page.locator("dialog[open] form");
+  const form = page.locator("[role=dialog] form");
   await form.getByRole("button", { name: "Next" }).click();
   await expect(form.getByText("Add your name.")).toBeVisible();
   await expect(form.getByRole("heading", { name: /About you/ })).toBeVisible();
@@ -155,7 +155,7 @@ test("early-access form checks each step, then sends", async ({ page }) => {
 test("tapping an answer in the closing steps opens the form with it picked", async ({ page }) => {
   await page.goto("/pricing");
   await page.locator(".early-steps").getByRole("button", { name: "Livestreams" }).click();
-  const form = page.locator("dialog[open] form");
+  const form = page.locator("[role=dialog] form");
   await expect(form.getByRole("heading", { name: /About you/ })).toBeVisible();
   let sent: Record<string, unknown> = {};
   await page.route("**/api/early-access", async (r) => {
@@ -179,7 +179,7 @@ test("the closing steps fill in one after another once they are in view", async 
   await expect(page.locator(".early-answer.is-picked")).toHaveCount(2);
   // the picked answers stay real buttons that open the form
   await page.locator(".early-answer.is-picked").first().click();
-  await expect(page.locator("dialog[open] form")).toBeVisible();
+  await expect(page.locator("[role=dialog] form")).toBeVisible();
 });
 
 test("each row around the clip comes in as you reach it: its panel opens, the recording slides in, then the words", async ({ page, isMobile }) => {
@@ -408,24 +408,26 @@ test("each use case shows what goes in and what comes out as styled cards, logos
 
 test("the FAQ opens and closes", async ({ page }) => {
   await page.goto("/");
-  const q = page.locator("details").filter({ hasText: "Do I need n8n?" });
-  await q.locator("summary").click();
-  await expect(q.getByText(/Automations run inside the shell itself/)).toBeVisible();
-  await expect(q).toHaveAttribute("open", "");
-  await q.locator("summary").click();
-  await expect(q).not.toHaveAttribute("open", "");
+  const q = page.getByRole("button", { name: "Do I need n8n?" });
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
+  await q.click();
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeVisible();
+  await expect(q).toHaveAttribute("aria-expanded", "true");
+  await q.click();
+  await expect(q).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
 });
 
 test("the FAQ is one centred column with no boxes, and the footer fits the page", async ({ page }) => {
   await page.goto("/");
-  const list = page.locator(".faq-list");
+  const list = page.locator("#faq [data-slot=accordion]");
   await list.scrollIntoViewIfNeeded();
   const box = (await list.boundingBox())!;
   const vw = page.viewportSize()!.width;
   expect(Math.abs(box.x + box.width / 2 - vw / 2)).toBeLessThan(4);
-  const first = list.locator("details").first();
+  const first = list.locator("[data-slot=accordion-item]").first();
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  const q = (await first.locator("summary").boundingBox())!;
+  const q = (await first.getByRole("button").boundingBox())!;
   expect(q.height).toBeGreaterThanOrEqual(56);
   const foot = page.locator("footer.foot");
   await expect(foot.locator(".legal")).toHaveCount(0);
@@ -880,7 +882,7 @@ test("the AI apps page has every app, n8n too, sign in, with no API keys to make
 // Chowderr 2026-11-26: the toolkit is not named anywhere on the site, except the About story
 // and the licence note in the terms. (/pricing named it for a while from 2026-11-28; it no longer does.)
 // The server install page is left out: it quotes the dashboard's own "Do you have a toolkit?" question and TOOLKIT_API_KEY.
-for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/install-server")]) {
+for (const path of ["/", "/pricing", "/beta", "/support", "/privacy", "/licence", ...DOC_PATHS.filter((p) => p !== "/docs/self-hosting/install-server")]) {
   test(`${path} never names the toolkit`, async ({ page }) => {
     await page.goto(path);
     const text = await page.evaluate(() => document.body.innerText + " " + document.title + " " + [...document.querySelectorAll("[alt],[aria-label],meta[content]")].map((e) => e.getAttribute("alt") ?? e.getAttribute("aria-label") ?? e.getAttribute("content")).join(" "));
@@ -909,7 +911,7 @@ test("the form's progress bar and the closing steps end at the last step, with n
   for (const gap of rows) expect(gap).toBeLessThan(40);
 
   await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
-  const bar = page.locator("dialog[open] .ea-progress");
+  const bar = page.locator("[role=dialog] .ea-progress");
   await expect(bar.locator("li")).toHaveCount(3);
   const { right, end } = await bar.evaluate((b) => ({
     right: b.getBoundingClientRect().right,
@@ -926,14 +928,14 @@ test("every docs page answers and the index opens each one", async ({ page }) =>
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.locator("#nd-page a[href*='github.com']").count(), path).toBe(0);
   }
-  await page.goto("/docs");
-  await page.locator(".doc-list").getByRole("link", { name: "Install with your AI agent" }).click();
-  await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
+  await page.goto("/docs/self-hosting");
+  await page.locator("#nd-page .prose").getByRole("link", { name: /Install with your AI agent/ }).click();
+  await expect(page).toHaveURL(/\/docs\/self-hosting\/install-with-ai$/);
   await expect(page.locator("#nd-page figure")).toHaveCount(2);
 });
 
 test("the AI install prompts fit the page, with no box wider than the screen", async ({ page }) => {
-  await page.goto("/docs/install-with-ai");
+  await page.goto("/docs/self-hosting/install-with-ai");
   const width = await page.evaluate(() => document.documentElement.clientWidth);
   for (const box of await page.locator("#nd-page figure").all()) {
     const b = (await box.boundingBox())!;

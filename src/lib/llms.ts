@@ -14,5 +14,5 @@ export const docsLlms = llms(source, {
   },
 });
 
-/** The Markdown address of a docs page: /docs.md for the index, /docs/install.md for a guide. */
+/** The Markdown address of a docs page: /docs.md for the index, /docs/self-hosting/install.md for a guide. */
 export const markdownUrl = (url: string) => `${url}.md`;

@@ -67,7 +67,7 @@ const CLIP_TILES: Tile[] = [
     id: "meetings",
     title: "Meeting recordings come in by themselves",
     icon: <MovingIcon icon={CameraIcon} size={18} trigger=".tile" inView />,
-    body: "Connect Zoom, Google Meet or Microsoft Teams once. When a recorded meeting ends, its video lands in your Library and starts whatever automation is set to run on an upload. An owner can connect a whole Zoom account, and past recordings can be brought in by hand.",
+    body: "Connect Zoom, Google Meet or Microsoft Teams once. When a recorded meeting ends, its video lands in your Library and starts whatever automation is set to run on an upload. Past recordings can be brought in by hand.",
     video: "zoom",
     alt: "Screen recording: Zoom is connected in Settings, a past recording called Client Kickoff is brought in, and it appears in Uploads ready to clip.",
     logos: [

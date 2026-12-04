@@ -1,0 +1,50 @@
+---
+title: Triggers
+description: What starts an automation. A new upload, a watched folder, a schedule, a webhook, another automation finishing, a project slot changing, or you.
+metaDescription: Every way to start a takewon automation. Upload triggers that run by themselves or ask first, watched folders and creator folders, schedules, webhooks, chained automations and project slots.
+updated: "2026-12-03"
+---
+
+Choose the first box on the canvas, **What starts it**, to pick a trigger.
+
+## New upload
+
+Runs on files added to the Library.
+
+- **Which files**: video (the default), audio, image or any file.
+- **On each upload**: **Run by itself**, or **Ask me each time**. Ask me each time never runs by itself. Each matching file shows the automation on its page, ready to run with one press.
+- **Only files of this length**: a shortest and longest length, if you want one.
+
+When you upload, you can untick an automation to skip it for those files.
+
+## Watched folder
+
+Runs when a file lands in a folder in [Files](/docs/files). Pick the folder and which files.
+
+Under **What lands there**, choose **A folder for each creator** for ad footage. Each creator's folder holds `hooks/`, `body/` and `endings/`. Once a creator has a body and a hook and nothing new has landed for 3 minutes, one run starts with up to 5 hooks and 3 endings.
+
+## Schedule
+
+Runs on repeat, every so many minutes, hours or days, or every day at a set time in your time zone. It runs at most once every 5 minutes.
+
+## Webhook
+
+Runs when another app sends a request to the automation's address. See [Start automations from other apps](/docs/webhooks).
+
+## Another automation finishes
+
+Runs after a chosen automation works, fails, or either. Use it to chain automations, for example captions first, then every shape.
+
+## A project slot changes status
+
+Runs when a slot in a project moves to a status you pick, for any slot or one kind of slot.
+
+## Run by hand
+
+Runs only when someone chooses **Run now**. Good for building and testing.
+
+## More than one trigger
+
+An automation can have several triggers under one on/off switch. Choose **Another trigger** to add one. Each trigger runs only the steps after it.
+
+<include>../../shared/help.mdx</include>

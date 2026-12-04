@@ -4,11 +4,12 @@
  * guides (docs/self-hosting.md, docs/desktop-app.md, docs/webhooks.md, docs/install-with-ai.md).
  */
 
-/** The date the docs pages last changed. */
-export const DOCS_UPDATED = "2026-12-03";
+import using from "../../content/docs/(using)/meta.json";
+import selfHosting from "../../content/docs/self-hosting/meta.json";
 
-export type DocLink = { path: string; title: string; what: string };
-export type DocGroup = { id: string; title: string; docs: DocLink[] };
+/** A section's page addresses, in its sidebar order. */
+const section = (base: string, pages: string[]) =>
+  pages.filter((p) => !p.startsWith("---")).map((p) => (p === "index" ? base : `${base}/${p}`));
 
 /** Every buyer doc, in the order a buyer meets them. The index and the sitemap read this list. */
 export const DOC_GROUPS: DocGroup[] = [
@@ -72,40 +73,3 @@ export const MACHINE: { part: string; smallest: string; team: string }[] = [
   { part: "Memory", smallest: "8 GB", team: "16 GB or more" },
   { part: "Disk", smallest: "60 GB SSD free", team: "100 GB SSD or more" },
 ];
-
-/** The two prompts, copied word for word from the app's docs/install-with-ai.md. */
-export const LOCAL_PROMPT = `Install takewon on this computer. Follow "Path 1: Your Own Computer" in
-docs/install-with-ai.md of the GitHub repository hamchowderr/takewon, in order, and
-check each step before the next.
-
-Read the guide first. If you cannot open
-https://github.com/hamchowderr/takewon/blob/main/docs/install-with-ai.md, install the
-GitHub CLI (step 1.3), ask me to sign in to it (step 1.4), then read it with:
-  gh api repos/hamchowderr/takewon/contents/docs/install-with-ai.md -H "Accept: application/vnd.github.raw"
-
-Rules:
-- Never print, echo, log or repeat a secret: keys, tokens, passwords, the admin key.
-  Check that a secret is set by its name and length only.
-- When a step needs a key only I have, ask me to type it into the app or the file
-  myself. Never ask me to paste a secret into this chat.
-- Stop and tell me plainly if the computer is below the minimum, or if a step fails.
-  Do not guess a fix that is not in the guide.
-- Tell me before you run anything with sudo or as administrator.`;
-
-export const SERVER_PROMPT = `Install takewon on my Linux server <user>@<server address>. Follow "Path 2: A Cloud
-Server" in docs/install-with-ai.md of the GitHub repository hamchowderr/takewon, in
-order, and check each step before the next. Run the server's commands over SSH.
-
-Read the guide first. If you cannot open
-https://github.com/hamchowderr/takewon/blob/main/docs/install-with-ai.md, install the
-GitHub CLI on this computer, ask me to sign in to it, then read it with:
-  gh api repos/hamchowderr/takewon/contents/docs/install-with-ai.md -H "Accept: application/vnd.github.raw"
-
-Rules:
-- Never print, echo, log or repeat a secret: keys, tokens, passwords, the admin key.
-  Check that a secret is set by its name and length only.
-- When a step needs a key only I have, ask me to type it into the file on the server
-  myself (over SSH). Never ask me to paste a secret into this chat.
-- Stop and tell me plainly if the server is below the minimum, or if a step fails.
-  Do not guess a fix that is not in the guide.
-- Tell me before you run anything with sudo, and before you change the firewall.`;
