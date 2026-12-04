@@ -1382,96 +1382,6 @@
   color: var(--ink);
   text-underline-offset: 3px;
 }
-.faq-list details {
-  box-shadow: inset 0 -1px 0 var(--line);
-}
-.faq-list details:first-child {
-  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
-}
-.faq-list summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px 4px;
-  font-family: var(--display);
-  font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: color 0.2s ease;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary:hover {
-  color: var(--accent);
-}
-.faq-plus {
-  position: relative;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--panel);
-  transition: background 0.25s var(--ease), transform 0.35s var(--ease);
-}
-.faq-plus::before,
-.faq-plus::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 2px;
-  margin: -1px 0 0 -6px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: background 0.25s var(--ease);
-}
-.faq-plus::after {
-  transform: rotate(90deg);
-}
-.faq-list details[open] .faq-plus {
-  background: var(--accent);
-  transform: rotate(45deg);
-}
-.faq-list details[open] .faq-plus::before,
-.faq-list details[open] .faq-plus::after {
-  background: #fff;
-}
-.faq-a {
-  padding: 0 64px 28px 4px;
-  color: var(--soft);
-  font-size: 16px;
-  line-height: 1.65;
-}
-/* opening and closing slide where the browser can animate to auto height */
-@supports (interpolate-size: allow-keywords) {
-  .faq-list {
-    interpolate-size: allow-keywords;
-  }
-  .faq-list details::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size 0.35s var(--ease), content-visibility 0.35s allow-discrete;
-  }
-  .faq-list details[open]::details-content {
-    block-size: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .faq-list details::details-content,
-  .faq-plus {
-    transition: none;
-  }
-}
-@media (max-width: 600px) {
-  .faq-a {
-    padding-right: 4px;
-  }
-}
 
 /* ---------- Early access ---------- */
 .early {
@@ -4769,8 +4679,6 @@ html:has(.ea-dialog[open]) {
   position: relative;
   overflow: hidden;
 }
-
-
 
 .early-in h2 {
   font-size: clamp(2rem, 4.2vw, 3.25rem);
