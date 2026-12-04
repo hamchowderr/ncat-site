@@ -1,7 +1,7 @@
 "use client";
 
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { useEffect, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import {
   CONTENT,
   PLATFORMS,
@@ -19,8 +19,21 @@ import {
   type Field,
 } from "@/lib/early-access";
 import { PICK_EVENT, PREFILL_EVENT, type Pick, type SignedUp } from "@/lib/prefill";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field as FormField, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 type Option = { readonly value: string; readonly label: string };
+
+/** One answer as a pill: the shadcn radio or checkbox with its words, the whole pill clickable. */
+const PILL =
+  "pill inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-normal shadow-[inset_0_0_0_1px_var(--line)] transition-[background-color,color,box-shadow] hover:shadow-[inset_0_0_0_1px_#c4c4d0] has-data-[state=checked]:bg-primary has-data-[state=checked]:text-primary-foreground has-data-[state=checked]:shadow-none group-aria-invalid/set:shadow-[inset_0_0_0_1px_#eba59d]";
+const PILL_MARK = "bg-white data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-primary [&_svg]:fill-primary";
+const INPUT = "h-auto rounded-xl border-0 bg-white px-4 py-[13px] text-base shadow-[inset_0_0_0_1px_var(--line)] focus-visible:shadow-[inset_0_0_0_2px_var(--accent)] focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_2px_var(--bad)] aria-invalid:ring-0 md:text-base";
+const NAV_BUTTON = "h-12 rounded-full px-6 text-base font-semibold";
 
 const EMPTY: EarlyAccessInput = {
   name: "",
@@ -42,13 +55,27 @@ const EMPTY: EarlyAccessInput = {
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string } | { kind: "error"; message: string };
 
-export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedUp) => void; tried?: string } = {}) {
-  const [step, setStep] = useState(0);
+/** The answers so far and the screen they're on. */
+export type Draft = {
+  data: EarlyAccessInput;
+  setData: Dispatch<SetStateAction<EarlyAccessInput>>;
+  step: number;
+  setStep: Dispatch<SetStateAction<number>>;
+  reset: () => void;
+};
+
+/**
+ * Holds the answers, and writes in what the page passes before the form shows: text typed
+ * in an ask bar, or an answer picked on a step preview. The pop-up keeps this while it is
+ * closed, so a half-filled form keeps its answers.
+ */
+export function useEarlyAccessDraft(): Draft {
   const [data, setData] = useState<EarlyAccessInput>(EMPTY);
-  const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const heading = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
+  const [step, setStep] = useState(0);
+  const reset = useCallback(() => {
+    setData(EMPTY);
+    setStep(0);
+  }, []);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -67,6 +94,17 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
       window.removeEventListener(PICK_EVENT, onPick);
     };
   }, []);
+
+  return { data, setData, step, setStep, reset };
+}
+
+export function EarlyAccessForm({ onSent, tried = "", draft }: { onSent?: (who: SignedUp) => void; tried?: string; draft?: Draft } = {}) {
+  const own = useEarlyAccessDraft();
+  const { data, setData, step, setStep } = draft ?? own;
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
 
   useEffect(() => {
     if (moved.current) heading.current?.focus();
@@ -145,58 +183,59 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
 
   const err = (f: Field) =>
     errors[f] ? (
-      <p className="ea-err" id={`ea-${f}-err`}>
+      <FieldError id={`ea-${f}-err`} className="text-sm text-[var(--bad)]">
         {errors[f]}
-      </p>
+      </FieldError>
     ) : null;
   const describedBy = (f: Field, hint?: boolean) => [hint && `ea-${f}-hint`, errors[f] && `ea-${f}-err`].filter(Boolean).join(" ") || undefined;
 
-  const choice = (f: "role" | "teamSize" | "volume" | "source", legend: string, options: readonly Option[], optional = false) => (
-    <fieldset className="ea-q" id={`ea-${f}`} tabIndex={-1} aria-describedby={describedBy(f)} aria-invalid={!!errors[f] || undefined}>
-      <legend>
-        {legend}
-        {optional && <span className="opt"> (optional)</span>}
-      </legend>
-      <div className="pills">
-        {options.map((o) => (
-          <label key={o.value} className="pill">
-            <input type="radio" name={f} value={o.value} checked={data[f] === o.value} onChange={() => set(f, o.value)} />
-            <span>{o.label}</span>
-          </label>
-        ))}
-      </div>
-      {err(f)}
-    </fieldset>
+  const legend = (text: string, optional: boolean) => (
+    <FieldLegend className="mb-2.5 px-0 text-base font-semibold">
+      {text}
+      {optional && <span className="opt"> (optional)</span>}
+    </FieldLegend>
   );
 
-  const multi = (f: "content" | "platforms", legend: string, options: readonly Option[], hint: string, optional = false) => (
-    <fieldset className="ea-q" id={`ea-${f}`} tabIndex={-1} aria-describedby={describedBy(f, true)} aria-invalid={!!errors[f] || undefined}>
-      <legend>
-        {legend}
-        {optional && <span className="opt"> (optional)</span>}
-      </legend>
-      <p className="ea-hint" id={`ea-${f}-hint`}>
+  const choice = (f: "role" | "teamSize" | "volume" | "source", title: string, options: readonly Option[], optional = false) => (
+    <FieldSet className="ea-q group/set gap-0" id={`ea-${f}`} tabIndex={-1} aria-describedby={describedBy(f)} aria-invalid={!!errors[f] || undefined}>
+      {legend(title, optional)}
+      <RadioGroup className="pills" name={f} value={data[f]} onValueChange={(v) => set(f, v)}>
+        {options.map((o) => (
+          <Label key={o.value} className={PILL}>
+            <RadioGroupItem value={o.value} className={PILL_MARK} />
+            {o.label}
+          </Label>
+        ))}
+      </RadioGroup>
+      {err(f)}
+    </FieldSet>
+  );
+
+  const multi = (f: "content" | "platforms", title: string, options: readonly Option[], hint: string, optional = false) => (
+    <FieldSet className="ea-q group/set gap-0" id={`ea-${f}`} tabIndex={-1} aria-describedby={describedBy(f, true)} aria-invalid={!!errors[f] || undefined}>
+      {legend(title, optional)}
+      <FieldDescription className="-mt-1.5 mb-2.5 text-sm text-[var(--mute)]" id={`ea-${f}-hint`}>
         {hint}
-      </p>
+      </FieldDescription>
       <div className="pills">
         {options.map((o) => (
-          <label key={o.value} className="pill">
-            <input type="checkbox" name={f} value={o.value} checked={data[f].includes(o.value)} onChange={() => toggle(f, o.value)} />
-            <span>{o.label}</span>
-          </label>
+          <Label key={o.value} className={PILL}>
+            <Checkbox name={f} value={o.value} checked={data[f].includes(o.value)} onCheckedChange={() => toggle(f, o.value)} className={PILL_MARK} />
+            {o.label}
+          </Label>
         ))}
       </div>
       {err(f)}
-    </fieldset>
+    </FieldSet>
   );
 
   const text = (f: "name" | "email" | "link", label: string, type: string, auto: string, optional = false, placeholder?: string) => (
-    <div className="ea-q">
-      <label htmlFor={`ea-${f}`}>
+    <FormField className="ea-q gap-2.5">
+      <FieldLabel htmlFor={`ea-${f}`} className="text-base font-semibold">
         {label}
         {optional && <span className="opt"> (optional)</span>}
-      </label>
-      <input
+      </FieldLabel>
+      <Input
         id={`ea-${f}`}
         name={f}
         type={type}
@@ -206,9 +245,10 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
         onChange={(e) => set(f, e.target.value)}
         aria-invalid={!!errors[f] || undefined}
         aria-describedby={describedBy(f)}
+        className={INPUT}
       />
       {err(f)}
-    </div>
+    </FormField>
   );
 
   return (
@@ -243,15 +283,18 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
         {shows("source") && (
           <>
             {choice("source", "Where did you hear about it?", SOURCES, true)}
-            <label className="ea-consent">
-              <input
-                type="checkbox"
+            <FormField orientation="horizontal" className="items-start gap-2.5">
+              <Checkbox
+                id="ea-newsletter"
                 name="newsletter"
                 checked={data.newsletter === true}
-                onChange={(e) => setData((d) => ({ ...d, newsletter: e.target.checked }))}
+                onCheckedChange={(on) => setData((d) => ({ ...d, newsletter: on === true }))}
+                className="mt-0.5 size-[18px] bg-white"
               />
-              <span>{NEWSLETTER_WORDING}</span>
-            </label>
+              <FieldLabel htmlFor="ea-newsletter" className="text-[15px] leading-normal font-normal text-[var(--mute)]">
+                {NEWSLETTER_WORDING}
+              </FieldLabel>
+            </FormField>
           </>
         )}
       </div>
@@ -262,16 +305,18 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
       </div>
 
       {status.kind === "error" && (
-        <p className="ea-err ea-fail" role="alert">
+        <p className="mt-5 rounded-xl bg-[var(--bad-soft)] px-4 py-3 text-sm text-[var(--bad)]" role="alert">
           {status.message}
         </p>
       )}
 
       <div className="ea-nav">
         {step > 0 && (
-          <button
+          <Button
             type="button"
-            className="btn ghost"
+            variant="ghost"
+            size="lg"
+            className={`${NAV_BUTTON} bg-white hover:bg-white/70`}
             onClick={() => {
               moved.current = true;
               setErrors({});
@@ -279,11 +324,11 @@ export function EarlyAccessForm({ onSent, tried = "" }: { onSent?: (who: SignedU
             }}
           >
             Back
-          </button>
+          </Button>
         )}
-        <button type="submit" className="btn primary" disabled={status.kind === "sending"}>
+        <Button type="submit" size="lg" className={NAV_BUTTON} disabled={status.kind === "sending"}>
           {last ? (status.kind === "sending" ? "Sending…" : "Join the Beta") : "Next"}
-        </button>
+        </Button>
         <span className="ea-count" aria-hidden="true">
           {step + 1} of {SCREENS.length}
         </span>

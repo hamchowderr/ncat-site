@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { NEWS_WORDING, newsSignupUrl, subscribe, type NewsOutcome } from "@/lib/newsletter";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string };
@@ -35,11 +38,11 @@ export function NewsletterBox({ url = newsSignupUrl() }: { url?: string | null }
         </p>
       ) : (
         <form onSubmit={send} noValidate>
-          <div className="news-row">
-            <label htmlFor="news-email" className="news-label">
+          <div className="flex gap-2">
+            <Label htmlFor="news-email" className="sr-only">
               Email Address
-            </label>
-            <input
+            </Label>
+            <Input
               id="news-email"
               type="email"
               name="email"
@@ -50,10 +53,11 @@ export function NewsletterBox({ url = newsSignupUrl() }: { url?: string | null }
               aria-describedby="news-words"
               aria-invalid={status.kind === "error" || undefined}
               required
+              className="h-10 flex-1 rounded-full border-0 bg-white px-4 text-base shadow-[inset_0_0_0_1px_var(--line)] focus-visible:shadow-[inset_0_0_0_2px_var(--accent)] focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_2px_var(--bad)] aria-invalid:ring-0 md:text-base"
             />
-            <button type="submit" className="btn dark sm" disabled={status.kind === "sending"}>
+            <Button type="submit" className="h-10 rounded-full bg-[var(--ink)] px-4 text-white hover:bg-[var(--ink)]/85" disabled={status.kind === "sending"}>
               {status.kind === "sending" ? "Sending" : "Subscribe"}
-            </button>
+            </Button>
           </div>
           {/* A field people never see: a bot that fills it in is thanked and ignored. */}
           <input
