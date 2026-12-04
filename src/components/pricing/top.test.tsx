@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CODE_URL, CONTACT_HREF } from "@/lib/contact";
 import { HERO_TITLE } from "@/lib/pricing";
@@ -72,15 +72,19 @@ describe("pricing top", () => {
     expect(viewCells(["Unlimited", "Credits", "Unlimited"], "cloud")).toEqual({ cells: ["Credits"] });
   });
 
-  it("switches between Cloud and Self-hosted with a click or the arrow keys, and keeps the view in the address", () => {
+  it("switches between Cloud and Self-hosted with a click or the arrow keys, and keeps the view in the address", async () => {
     render(<PricingTop />);
     const list = screen.getByRole("tablist", { name: "Where it runs" });
     const [cloud, self] = within(list).getAllByRole("tab");
+    expect(cloud).toHaveAccessibleName("Cloud");
+    expect(self).toHaveAccessibleName("Self-hosted");
+    expect(cloud!.querySelector('svg[data-icon="cloud"]')).not.toBeNull();
+    expect(self!.querySelector('svg[data-icon="self-hosted"]')).not.toBeNull();
     expect(cloud).toHaveAttribute("aria-selected", "true");
     const table = () => screen.getByRole("table", { name: "What each edition includes" });
     expect(within(table()).getByRole("row", { name: /Read and change the code/ })).toHaveTextContent("Self-hosted only");
 
-    fireEvent.click(self!);
+    fireEvent.mouseDown(self!);
     expect(self).toHaveAttribute("aria-selected", "true");
     expect(window.location.search).toBe("?view=self-hosted");
     expect(Array.from(table().querySelectorAll("thead th")).map((c) => c.textContent)).toEqual(["Feature", "Community", PAID_NAME]);
@@ -88,9 +92,9 @@ describe("pricing top", () => {
     expect(within(table()).getByRole("row", { name: /^Approvals/ })).toHaveTextContent(/Not included.*Included/);
 
     fireEvent.keyDown(self!, { key: "ArrowRight" });
-    expect(cloud).toHaveAttribute("aria-selected", "true");
+    await waitFor(() => expect(cloud).toHaveAttribute("aria-selected", "true"));
     expect(cloud).toHaveFocus();
     expect(window.location.search).toBe("");
-    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", "pt-tab-cloud");
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", cloud!.id);
   });
 });

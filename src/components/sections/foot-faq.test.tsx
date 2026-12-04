@@ -143,10 +143,6 @@ describe("Early access close", () => {
   });
 
   it("shows the form's three steps with real answers, and tapping one opens the form with it picked", () => {
-    // jsdom has <dialog> but not its methods
-    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
-      this.setAttribute("open", "");
-    };
     const { container } = render(<EarlyAccess />);
     const steps = container.querySelectorAll(".early-step");
     expect([...steps].map((s) => s.querySelector(".early-step-n")!.textContent)).toEqual(["1 About you", "2 Your content", "3 Last thing"]);
@@ -156,11 +152,13 @@ describe("Early access close", () => {
     window.addEventListener("early-access:pick", onPick);
     window.addEventListener("early-access:open", onOpen);
     fireEvent.click(screen.getByRole("button", { name: "Livestreams" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     fireEvent.click(screen.getByRole("button", { name: "The KINN" }));
     window.removeEventListener("early-access:pick", onPick);
     window.removeEventListener("early-access:open", onOpen);
     expect(seen).toEqual([{ field: "content", value: "streams" }, "open", { field: "source", value: "kinn" }, "open"]);
-    expect(container.querySelector("dialog")).toHaveAttribute("open");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(container).not.toHaveTextContent(/no server required/i);
   });
 
