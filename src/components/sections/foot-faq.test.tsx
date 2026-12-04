@@ -83,13 +83,31 @@ describe("no workshop page", () => {
 });
 
 describe("FAQ", () => {
-  it("lists every question as its own disclosure, the first one open", () => {
+  it("lists every question, the first one open", () => {
     const { container } = render(<Faq />);
-    const items = Array.from(container.querySelectorAll("details"));
-    expect(items).toHaveLength(FAQ.length);
-    expect(items[0].open).toBe(true);
-    expect(items.slice(1).every((d) => !d.open)).toBe(true);
-    for (const d of items) expect(d.querySelector("summary .faq-plus")).not.toBeNull();
+    const triggers = Array.from(container.querySelectorAll('[data-slot="accordion-trigger"]'));
+    expect(triggers).toHaveLength(FAQ.length);
+    expect(triggers.map((t) => t.textContent)).toEqual(FAQ.map((f) => f.q));
+    expect(triggers[0]).toHaveAttribute("aria-expanded", "true");
+    expect(triggers.slice(1).every((t) => t.getAttribute("aria-expanded") === "false")).toBe(true);
+  });
+
+  it("opens an answer when its question is pressed, and closes the one open before", () => {
+    render(<Faq />);
+    const second = screen.getByRole("button", { name: FAQ[1].q });
+    fireEvent.click(second);
+    expect(second).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: FAQ[0].q })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps every closed answer in the page, hidden until its question opens", () => {
+    const { container } = render(<Faq />);
+    const answers = Array.from(container.querySelectorAll('[data-slot="accordion-content"]'));
+    expect(answers).toHaveLength(FAQ.length);
+    expect(answers[1]).toHaveAttribute("data-state", "closed");
+    expect(answers[1]!.textContent).not.toBe("");
+    fireEvent.click(screen.getByRole("button", { name: FAQ[1].q }));
+    expect(answers[1]).toHaveAttribute("data-state", "open");
   });
 
   it("points anything else to the email address, not social messages", () => {
@@ -106,7 +124,8 @@ describe("FAQ", () => {
     expect(qs).toContain("Where does takewon run?");
     expect(qs).not.toContain("Do I have to run my own server?");
     expect(qs).not.toContain("Where does it run?");
-    const item = [...container.querySelectorAll("details")].find((d) => d.querySelector("summary")!.textContent === "Where does takewon run?")!;
+    fireEvent.click(screen.getByRole("button", { name: "Where does takewon run?" }));
+    const item = screen.getByRole("button", { name: "Where does takewon run?" }).closest('[data-slot="accordion-item"]')!;
     expect(item).toHaveTextContent(/^Where does takewon run\?On your own computer, or on a server you own\./);
     expect(item).toHaveTextContent("Automations run while that computer is on and awake");
     expect(item.querySelector(`a[href="${TALKS.summit}#start"]`)).not.toBeNull();
@@ -174,7 +193,8 @@ describe("Footer licence links", () => {
 describe("FAQ code answer", () => {
   it("links to the code on GitHub and to the licence page", () => {
     const { container } = render(<Faq />);
-    const answer = Array.from(container.querySelectorAll("details")).find((d) => d.querySelector("summary")?.textContent?.includes("Can I read and change the code?"))!;
+    fireEvent.click(screen.getByRole("button", { name: /Can I read and change the code\?/ }));
+    const answer = screen.getByRole("button", { name: /Can I read and change the code\?/ }).closest('[data-slot="accordion-item"]')!;
     expect(answer.querySelector(`a[href="${CODE_URL}"]`)).not.toBeNull();
     expect(answer.querySelector('a[href="/licence"]')).not.toBeNull();
   });

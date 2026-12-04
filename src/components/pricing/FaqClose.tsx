@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { CONTACT_EMAIL, CONTACT_HREF } from "@/lib/contact";
 import { PRICING_FAQ, PURCHASE_LINE } from "@/lib/pricing";
 import { EarlyAccess } from "@/components/sections/EarlyAccess";
-import { useReducedMotion } from "@/lib/useReducedMotion";
+import { FaqList } from "@/components/sections/Faq";
 import { BorderBeam } from "./motion/magicui";
 import { TransitionPanel } from "./motion/primitives";
 import { Countdown, PriceLine } from "./shared";
@@ -24,38 +23,13 @@ function Head() {
   );
 }
 
-/** 1 · Accordion: the site’s own question list; an answer eases open under its question. */
+/** 1 · Accordion: the site’s question list (shadcn Accordion), as on the home page. */
 export function FaqAccordion() {
-  const [open, setOpen] = useState(0);
-  const reduce = useReducedMotion();
   return (
     <section data-clip="FAQ" className="pr-sec pr-faq" aria-labelledby="pfaq-title">
       <div className="wrap pr-faq-in">
         <Head />
-        <div className="pr-acc">
-          {PRICING_FAQ.map((f, i) => (
-            <div key={f.q} className="pr-acc-item" data-open={open === i ? "" : undefined}>
-              <h3>
-                <button type="button" aria-expanded={open === i} aria-controls={`pfaq-${i}`} id={`pfaq-q-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-                  <span>{f.q}</span>
-                  <span className="faq-plus" aria-hidden="true" />
-                </button>
-              </h3>
-              <motion.div
-                id={`pfaq-${i}`}
-                role="region"
-                aria-labelledby={`pfaq-q-${i}`}
-                className="pr-acc-a"
-                initial={false}
-                animate={open === i ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-                aria-hidden={open !== i}
-              >
-                <p>{f.a}</p>
-              </motion.div>
-            </div>
-          ))}
-        </div>
+        <FaqList items={PRICING_FAQ} />
       </div>
     </section>
   );
