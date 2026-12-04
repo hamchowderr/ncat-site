@@ -14,19 +14,19 @@ const QUESTIONS = ["Where does takewon run?", "Can I read and change the code?",
 /** The three install guides in the docs. */
 const INSTALL_WAYS = [
   {
-    href: "/docs/install",
+    href: "/docs/self-hosting/install",
     name: "With the desktop app",
     line: "It checks your computer, takes your storage and model key, starts takewon and keeps the computer awake.",
     icon: <Monitor size={20} />,
   },
   {
-    href: "/docs/install-server",
+    href: "/docs/self-hosting/install-server",
     name: "On a server you own",
     line: "A Linux server you rent, so automations keep running while your own computer is off.",
     icon: <Server size={20} />,
   },
   {
-    href: "/docs/install-with-ai",
+    href: "/docs/self-hosting/install-with-ai",
     name: "With your AI agent",
     line: "Two prompts to paste into Claude Code, Codex or Cursor: one for your computer, one for a server.",
     icon: <Bot size={20} />,
@@ -47,7 +47,7 @@ export const metadata: Metadata = productMetadata("Install on your computer", LE
 export default function InstallProductPage() {
   return (
     <>
-      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} second={{ label: "Read the Install Guide", href: "/docs/install" }} />
+      <ProductHero href={PATH} title="Runs on your own computer, or on a server you own" lede={LEDE} second={{ label: "Read the Install Guide", href: "/docs/self-hosting/install" }} />
 
       <section data-clip="Ways" className="uc-out" aria-labelledby="pp-ways-title">
         <div className="wrap">
@@ -120,7 +120,7 @@ export default function InstallProductPage() {
             <li>A domain on Cloudflare, or web addresses of your own.</li>
           </ul>
           <p>
-            Everything is listed in <Link href="/docs/requirements">What you need</Link>.
+            Everything is listed in <Link href="/docs/self-hosting/requirements">What you need</Link>.
           </p>
         </div>
       </section>

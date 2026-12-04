@@ -4,12 +4,18 @@
  * guides (docs/self-hosting.md, docs/desktop-app.md, docs/webhooks.md, docs/install-with-ai.md).
  */
 
-import meta from "../../content/docs/meta.json";
+import using from "../../content/docs/(using)/meta.json";
+import selfHosting from "../../content/docs/self-hosting/meta.json";
 
-/** Every docs page's address, in the sidebar's order (content/docs/meta.json). */
-export const DOC_PATHS: string[] = meta.pages
-  .filter((p) => !p.startsWith("---"))
-  .map((p) => (p === "index" ? "/docs" : `/docs/${p}`));
+/** A section's page addresses, in its sidebar order. */
+const section = (base: string, pages: string[]) =>
+  pages.filter((p) => !p.startsWith("---")).map((p) => (p === "index" ? base : `${base}/${p}`));
+
+/**
+ * Every docs page's address, in the sidebar's order. The docs have two sections with their own sidebar
+ * tabs: using takewon (the (using) folder group, which adds nothing to the address) and self-hosting.
+ */
+export const DOC_PATHS: string[] = [...section("/docs", using.pages), ...section("/docs/self-hosting", selfHosting.pages)];
 
 /** The computer minimum, from "What to start with" in the app's self hosting guide. */
 export const MACHINE: { part: string; smallest: string; team: string }[] = [

@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   // The site pages and the docs have their own root layouts, so one 404 page answers for both.
   experimental: { globalNotFound: true },
   // The docs for AI apps and agents (src/lib/llms.ts): each page as Markdown, and the llms.txt files
+  // The self-hosting guides moved under /docs/self-hosting when the docs split into two sections.
+  async redirects() {
+    return ["requirements", "install", "install-server", "install-with-ai", "updating", "uninstall", "help"].flatMap((page) => [
+      { source: `/docs/${page}`, destination: `/docs/self-hosting/${page}`, permanent: true },
+      { source: `/docs/${page}.md`, destination: `/docs/self-hosting/${page}.md`, permanent: true },
+    ]);
+  },
   async rewrites() {
     return [
       { source: "/llms.txt", destination: "/llms.mdx/llms.txt" },
