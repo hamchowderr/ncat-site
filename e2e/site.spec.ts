@@ -927,7 +927,7 @@ test("every docs page answers and the index opens each one", async ({ page }) =>
     expect(await page.locator("#nd-page a[href*='github.com']").count(), path).toBe(0);
   }
   await page.goto("/docs");
-  await page.locator(".doc-list").getByRole("link", { name: "Install with your AI agent" }).click();
+  await page.locator("#nd-page .prose").getByRole("link", { name: /Install with your AI agent/ }).click();
   await expect(page).toHaveURL(/\/docs\/install-with-ai$/);
   await expect(page.locator("#nd-page figure")).toHaveCount(2);
 });

@@ -5,12 +5,13 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
+  PageLastUpdate,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
-import { docMetadata, formatDate } from "@/components/DocPage";
+import { docMetadata } from "@/components/DocPage";
 import { markdownUrl } from "@/lib/llms";
 import { source } from "@/lib/source";
 
@@ -28,9 +29,6 @@ export default async function Page({ params }: Props) {
   return (
     <DocsPage toc={page.data.toc} footer={{ items: { previous: bare(previous), next: bare(next) } }}>
       <DocsTitle>{page.data.title}</DocsTitle>
-      <p className="doc-updated text-sm text-fd-muted-foreground">
-        Last updated <time dateTime={page.data.updated}>{formatDate(page.data.updated)}</time>
-      </p>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       {/* Copy the page as Markdown, or open it in an AI chat: Fumadocs' page actions */}
       <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
@@ -40,6 +38,7 @@ export default async function Page({ params }: Props) {
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>
+      <PageLastUpdate date={new Date(`${page.data.updated}T12:00:00Z`)} />
     </DocsPage>
   );
 }

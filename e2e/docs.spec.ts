@@ -1,15 +1,21 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { DOC_GROUPS, DOC_PATHS } from "../src/lib/docs";
+import { DOC_PATHS } from "../src/lib/docs";
+
+/** Each guide's title and address in the sidebar's order, from the MDX files themselves. */
+const GUIDES = DOC_PATHS.filter((p) => p !== "/docs").map((path) => {
+  const src = readFileSync(`content/docs/${path.replace("/docs/", "")}.mdx`, "utf8");
+  return { path, title: /^title: (.+)$/m.exec(src)![1] };
+});
 
 // The docs run on Fumadocs: a sidebar of every guide, search, and an outline of the page.
 
-test("every docs page has its title, a last-updated date and its own canonical address", async ({ page }) => {
+test("every docs page has its title, Fumadocs' last-updated line and its own canonical address", async ({ page }) => {
   for (const path of DOC_PATHS) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
-    await expect(page.locator(".doc-updated time"), path).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+    await expect(page.locator("#nd-page").getByText(/^Last updated on .+\d{4}/), path).toBeVisible();
     await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", new RegExp(`${path}$`));
     // the docs have their own outline, so the site's timeline bar stays off them
     await expect(page.getByTestId("timeline"), path).toHaveCount(0);
@@ -20,7 +26,7 @@ test("the sidebar lists every guide in the index's order, and opens one", async 
   test.skip(info.project.name === "phone", "the sidebar is a drawer on a phone");
   await page.goto("/docs");
   const sidebar = page.locator("#nd-sidebar");
-  const titles = DOC_GROUPS.flatMap((g) => g.docs.map((d) => d.title));
+  const titles = GUIDES.map((g) => g.title);
   const links = await sidebar.locator("a").allInnerTexts();
   expect(links.map((t) => t.trim()).filter((t) => titles.includes(t))).toEqual(titles);
   await sidebar.getByRole("link", { name: "Uninstalling" }).click();
@@ -28,10 +34,11 @@ test("the sidebar lists every guide in the index's order, and opens one", async 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uninstalling");
 });
 
-test("the docs index links every guide", async ({ page }) => {
+test("the docs home shows every guide as a Fumadocs card, in the sidebar's order", async ({ page }) => {
   await page.goto("/docs");
-  const listed = await page.locator(".doc-list a").evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute("href")]));
-  expect(listed).toEqual(DOC_GROUPS.flatMap((g) => g.docs).map((d) => [d.title, d.path]));
+  const cards = page.locator('#nd-page .prose a[data-card="true"]');
+  const listed = await cards.evaluateAll((as) => as.map((a) => [a.querySelector("h3")?.textContent, a.getAttribute("href")]));
+  expect(listed).toEqual(GUIDES.map((g) => [g.title, g.path]));
 });
 
 test("search finds a guide", async ({ request }) => {
@@ -41,29 +48,27 @@ test("search finds a guide", async ({ request }) => {
   expect(hits.some((h) => h.url.startsWith("/docs/uninstall"))).toBe(true);
 });
 
-test("search results hold the docs' words, never the names of their blocks", async ({ request }) => {
-  const blocks = [...new Set([...readFileSync("content/docs/webhooks.mdx", "utf8").matchAll(/<([A-Z]\w+)/g)].map((m) => m[1].toLowerCase()))];
-  expect(blocks.length).toBeGreaterThan(0);
-  for (const query of ["webhook", "callback", "token"]) {
+test("search results hold the docs' words, never a component's tag", async ({ request }) => {
+  for (const query of ["webhook", "callback", "token", "install"]) {
     const res = await request.get(`/api/search?query=${query}`);
     expect(res.ok()).toBe(true);
     const hits = (await res.json()) as { url: string; content: string }[];
     expect(hits.length, query).toBeGreaterThan(0);
-    for (const hit of hits) for (const name of blocks) expect(hit.content.toLowerCase(), query).not.toContain(name);
+    for (const hit of hits) expect(hit.content, query).not.toMatch(/<\/?[A-Z][A-Za-z]*[\s/>]|<include>/);
   }
 });
 
 test("the AI apps doc gives the one address and lists every tool", async ({ page }) => {
   await page.goto("/docs/ai-apps");
   await expect(page.locator("#nd-page")).toContainText("https://mcp.takewon.com/mcp");
-  await expect(page.locator(".doc-table tbody tr")).toHaveCount(26);
+  await expect(page.locator("#nd-page table tbody tr")).toHaveCount(26);
   for (const tool of ["Write a storyboard", "Make the storyboard's video", "Draw a carousel", "Ask takewon support"]) await expect(page.locator("#nd-page")).toContainText(tool);
   await expect(page.getByRole("link", { name: "Settings, Integrations, AI Apps" })).toHaveAttribute("href", "https://app.takewon.com/settings/integrations?tab=ai-apps");
 });
 
 test("the requirements table gives the computer minimum", async ({ page }) => {
   await page.goto("/docs/requirements");
-  const rows = await page.getByRole("table", { name: "The computer it needs" }).locator("tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent)));
+  const rows = await page.locator("#nd-page table").first().locator("tbody tr").evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent)));
   expect(rows).toEqual([
     ["Processor", "4 cores", "8 cores"],
     ["Memory", "8 GB", "16 GB or more"],
@@ -130,7 +135,9 @@ test("/llms.txt lists every docs page as Markdown, and each one serves", async (
 
 test("the Markdown holds the docs' prompts and tables, never the names of their blocks", async ({ request }) => {
   const full = await (await request.get("/llms-full.txt")).text();
-  expect(full).not.toMatch(/<[A-Z]\w+/);
+  // no block of our own left as a bare tag (Fumadocs' cards stay as <Card title href> with their text)
+  expect(full).not.toMatch(/<[A-Z]\w*[^>]*\/>/);
+  expect(full).not.toContain("<include>");
   const ai = await (await request.get("/docs/install-with-ai.md")).text();
   expect(ai).toContain('```text title="Prompt for your computer"');
   expect(ai).toContain("Install takewon on this computer.");

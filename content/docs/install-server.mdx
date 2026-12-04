@@ -43,7 +43,9 @@ chmod 600 deploy/.env
 
 ## 4. Start the services
 
-<StartServicesCode />
+```bash title="Start the services"
+docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+```
 
 The first start downloads about 9 GB. Every service listens on 127.0.0.1 only. Point your reverse proxy at them:
 
@@ -60,13 +62,17 @@ On Coolify, make each part its own resource so one can restart without the other
 
 ## 5. Make the admin key
 
-<AdminKeyCode />
+```bash title="Admin key"
+docker compose -f deploy/compose.yml --env-file deploy/.env exec convex ./generate_admin_key.sh
+```
 
 Put the key in `CONVEX_ADMIN_KEY` in `deploy/.env` and keep a copy in your password manager. It opens the whole database.
 
 ## 6. Set up the backend
 
-<SetupBackendCode />
+```bash title="Set up the backend"
+docker compose -f deploy/compose.yml --env-file deploy/.env run --rm setup
+```
 
 It ends with “The backend is up to date”. It makes the secrets that lock your saved keys once and never replaces them, and sets sign ups to invite only, so only you can sign up until you invite people. Run it again after every update.
 
@@ -74,7 +80,16 @@ It ends with “The backend is up to date”. It makes the secrets that lock you
 
 Uploads go straight from the browser to your storage, so add a CORS rule for the dashboard's address in your storage provider (for R2: the bucket, Settings, CORS Policy):
 
-<CorsRuleCode />
+```json title="CORS rule"
+[
+  {
+    "AllowedOrigins": ["https://app.example.com"],
+    "AllowedMethods": ["GET", "PUT", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag"]
+  }
+]
+```
 
 `ETag` must be exposed: uploads of 100 MiB or more go up in parts and need it.
 
@@ -86,4 +101,4 @@ Uploads go straight from the browser to your storage, so add a CORS rule for the
 
 Something not working? See the common problems in [Getting help](/docs/help).
 
-<DocHelp />
+<include>../shared/help.mdx</include>
