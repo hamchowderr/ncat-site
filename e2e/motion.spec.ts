@@ -305,7 +305,7 @@ async function fakeDemo(page: import("@playwright/test").Page, finish: "done" | 
 }
 
 async function signUp(page: import("@playwright/test").Page) {
-  const form = page.locator("dialog[open] form");
+  const form = page.locator("[role=dialog] form");
   await form.getByLabel("Your name").fill("Ava Reyes");
   await form.getByLabel("Email").fill("ava@studio.co");
   const next = () => form.getByRole("button", { name: "Next" }).click();
@@ -320,8 +320,8 @@ async function signUp(page: import("@playwright/test").Page) {
   await form.getByLabel("1 to 5 hours", { exact: true }).check();
   await next();
   await form.getByRole("button", { name: "Join the Beta" }).click();
-  await expect(page.locator("dialog[open]").getByRole("status")).toContainText("You’re on the beta list");
-  await page.locator("dialog[open]").getByRole("button", { name: "Close" }).click();
+  await expect(page.locator("[role=dialog]").getByRole("status")).toContainText("You’re on the beta list");
+  await page.locator("[role=dialog]").getByRole("button", { name: "Close" }).click();
 }
 
 test("the section asks for their own first video, and nothing is sent before they sign up", async ({ page }) => {
@@ -411,13 +411,13 @@ test("every Join the beta button opens the pop-up, and Escape closes it", async 
   await page.goto("/", { waitUntil: "networkidle" });
   if (!isMobile) {
     await page.locator(".nav-r").getByRole("link", { name: "Join the Beta" }).click();
-    await expect(page.locator("dialog[open]")).toBeVisible();
+    await expect(page.locator("[role=dialog]")).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    await expect(page.locator("[role=dialog]")).toHaveCount(0);
   }
   await page.locator(".hero-cta").getByRole("link", { name: "Join the Beta" }).click();
-  await expect(page.locator("dialog[open] form")).toBeVisible();
-  const box = (await page.locator("dialog[open]").boundingBox())!;
+  await expect(page.locator("[role=dialog] form")).toBeVisible();
+  const box = (await page.locator("[role=dialog]").boundingBox())!;
   const vp = page.viewportSize()!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   // On phones the pop-up fills the screen (100dvh), which can land a hair over
@@ -426,7 +426,7 @@ test("every Join the beta button opens the pop-up, and Escape closes it", async 
   expect(box.height).toBeLessThanOrEqual(vp.height + 0.5);
   await page.keyboard.press("Escape");
   await page.goto("/pricing#early");
-  await expect(page.locator("dialog[open] form")).toBeVisible();
+  await expect(page.locator("[role=dialog] form")).toBeVisible();
 });
 
 test("the features heading uses the one accent colour and the lead reads as plain text", async ({ page }) => {

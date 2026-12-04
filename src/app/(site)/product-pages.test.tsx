@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MENU } from "@/components/menu";
 import { MCP_CONNECT, MCP_TOOLS } from "@/lib/mcp-tools";
@@ -115,17 +115,17 @@ describe("the Product pages", () => {
     const tabs = screen.getByRole("tablist", { name: "Connect an app" });
     expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(MCP_CONNECT.map((c) => c.app));
     expect(screen.getByRole("tabpanel")).toHaveTextContent(MCP_CONNECT[0]!.steps[0]!);
-    fireEvent.click(within(tabs).getByRole("tab", { name: "n8n" }));
+    fireEvent.mouseDown(within(tabs).getByRole("tab", { name: "n8n" }));
     expect(within(tabs).getByRole("tab", { name: "n8n" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tabpanel")).toHaveTextContent("MCP Client Tool");
     fireEvent.keyDown(within(tabs).getByRole("tab", { name: "n8n" }), { key: "ArrowRight" });
-    expect(within(tabs).getByRole("tab", { name: "Claude" })).toHaveAttribute("aria-selected", "true");
+    await waitFor(() => expect(within(tabs).getByRole("tab", { name: "Claude" })).toHaveAttribute("aria-selected", "true"));
   });
 
   it("/install links the three install guides, shows where it runs and what the desktop app does, and never says no server is needed", async () => {
     const { default: Page } = await LOAD.install!();
     const { container } = render(<Page />);
-    for (const href of ["/docs/install", "/docs/install-server", "/docs/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    for (const href of ["/docs/self-hosting/install", "/docs/self-hosting/install-server", "/docs/self-hosting/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     expect(container.querySelectorAll(".pp-where li")).toHaveLength(2);
     expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
     expect(container.textContent).not.toMatch(/no server (required|needed)/i);

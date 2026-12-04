@@ -16,7 +16,12 @@ updated: "2026-12-01"
 2. Pull the new programs and restart only what changed.
 3. Set up the backend from the same version. Skipping this leaves pages failing with “Could not find public function”.
 
-<UpdateServerCode />
+```bash title="Update on a server"
+git pull
+docker compose -f deploy/compose.yml --env-file deploy/.env pull
+docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+docker compose -f deploy/compose.yml --env-file deploy/.env run --rm setup
+```
 
 ## Backups on your own computer
 
@@ -32,4 +37,4 @@ While the app is open it backs up once a day, and the tray has Back up now. Each
 
 Videos live in your storage bucket, not in backups. Use your storage provider's versioning or replication.
 
-<DocHelp />
+<include>../../shared/help.mdx</include>

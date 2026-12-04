@@ -152,7 +152,8 @@ test("the lab page switches each section between its variants and keeps the choi
 
 test("what you get says your own copy runs through the desktop app, and lists brand kits", async ({ page }) => {
   await page.goto("/pricing/lab");
-  const text = norm(await page.locator("main").innerText());
+  // textContent: on a phone the line sits in a closed answer, which stays in the page
+  const text = norm((await page.locator("main").textContent()) ?? "");
   expect(text).toContain("through the desktop app");
   expect(text).toContain("Brand kits");
   expect(text).not.toContain("Your brand, set once");

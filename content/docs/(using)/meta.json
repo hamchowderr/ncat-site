@@ -1,0 +1,32 @@
+{
+  "title": "Cloud",
+  "root": true,
+  "pages": [
+    "index",
+    "---Get started---",
+    "quickstart",
+    "find-your-way",
+    "inbox",
+    "editions",
+    "---Your content---",
+    "library",
+    "uploading",
+    "files",
+    "creators",
+    "---Automations---",
+    "automations",
+    "triggers",
+    "runs",
+    "steps-and-jobs",
+    "agent",
+    "---Run and connect---",
+    "webhooks",
+    "ai-apps",
+    "zoom",
+    "slack",
+    "discord",
+    "telegram",
+    "---Help---",
+    "get-help"
+  ]
+}
