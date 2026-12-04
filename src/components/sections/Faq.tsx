@@ -1,5 +1,6 @@
 import { CODE_URL, CONTACT_EMAIL, CONTACT_HREF, TALKS } from "@/lib/contact";
 import { Reveal } from "@/components/Reveal";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 export const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "Is it out yet?", a: "Yes, as a closed beta. Apply on the beta page and you’ll get an invite as places open." },
   {
@@ -55,6 +56,28 @@ export const FAQ: { q: string; a: React.ReactNode }[] = [
   { q: "Do I need n8n?", a: "No. Automations run inside the shell itself. If you already use n8n, it can still start an automation." },
 ];
 
+/**
+ * The question list, from Launch UI's FAQ block (MIT): a shadcn Accordion, one answer open at a
+ * time, the first one open to start.
+ */
+export function FaqList({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <Accordion type="single" collapsible defaultValue={items[0]?.q} className="w-full border-t border-border">
+      {items.map((f) => (
+        <AccordionItem key={f.q} value={f.q} className="border-border">
+          <AccordionTrigger className="cursor-pointer items-center gap-6 px-1 py-6 font-display text-[clamp(17px,1.6vw,20px)] font-semibold tracking-[-0.01em] hover:text-primary hover:no-underline [&>svg]:size-5">
+            {f.q}
+          </AccordionTrigger>
+          {/* forceMount: a closed answer stays in the page, hidden, so search engines read every answer */}
+          <AccordionContent forceMount className="px-1 [[data-state=closed]>&]:hidden pb-7 text-base leading-[1.65] text-[var(--soft)] sm:pr-16 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-[3px]">
+            <p>{f.a}</p>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+
 /** The questions; a page can pass its own few with `items`. */
 export function Faq({ items = FAQ }: { items?: typeof FAQ } = {}) {
   return (
@@ -66,19 +89,7 @@ export function Faq({ items = FAQ }: { items?: typeof FAQ } = {}) {
             Anything else, email <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>.
           </p>
         </Reveal>
-        <div className="faq-list">
-          {items.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>
-                <span>{f.q}</span>
-                <span className="faq-plus" aria-hidden="true" />
-              </summary>
-              <div className="faq-a">
-                <p>{f.a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <FaqList items={items} />
       </div>
     </section>
   );
