@@ -9,13 +9,14 @@ for (const path of PAGES) {
   test(`${path} has no WCAG 2.2 AA issues`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 600) {
-        window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 30));
-      }
-      window.scrollTo(0, 0);
-    });
+    // Scroll from the test, not with timers inside the page: a page-side setTimeout loop
+    // hung for 30s on /privacy (phone) in CI on 2026-12-04 while passing locally in 3s.
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y < height; y += 600) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(30);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
     // sections fade in as they are reached; check them once they have arrived
     await page.waitForTimeout(1500);
     // A talk is Chowderr's own HTML, kept byte for byte (2026-12-02), so axe checks the site around it, not inside it.

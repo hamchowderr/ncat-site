@@ -130,7 +130,7 @@ async function answerFirstSteps(form: import("@playwright/test").Locator) {
 test("early-access form checks each step, then sends", async ({ page }) => {
   await page.goto("/pricing");
   await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
-  const form = page.locator("dialog[open] form");
+  const form = page.locator("[role=dialog] form");
   await form.getByRole("button", { name: "Next" }).click();
   await expect(form.getByText("Add your name.")).toBeVisible();
   await expect(form.getByRole("heading", { name: /About you/ })).toBeVisible();
@@ -155,7 +155,7 @@ test("early-access form checks each step, then sends", async ({ page }) => {
 test("tapping an answer in the closing steps opens the form with it picked", async ({ page }) => {
   await page.goto("/pricing");
   await page.locator(".early-steps").getByRole("button", { name: "Livestreams" }).click();
-  const form = page.locator("dialog[open] form");
+  const form = page.locator("[role=dialog] form");
   await expect(form.getByRole("heading", { name: /About you/ })).toBeVisible();
   let sent: Record<string, unknown> = {};
   await page.route("**/api/early-access", async (r) => {
@@ -179,7 +179,7 @@ test("the closing steps fill in one after another once they are in view", async 
   await expect(page.locator(".early-answer.is-picked")).toHaveCount(2);
   // the picked answers stay real buttons that open the form
   await page.locator(".early-answer.is-picked").first().click();
-  await expect(page.locator("dialog[open] form")).toBeVisible();
+  await expect(page.locator("[role=dialog] form")).toBeVisible();
 });
 
 test("each row around the clip comes in as you reach it: its panel opens, the recording slides in, then the words", async ({ page, isMobile }) => {
@@ -911,7 +911,7 @@ test("the form's progress bar and the closing steps end at the last step, with n
   for (const gap of rows) expect(gap).toBeLessThan(40);
 
   await page.locator(".early-cta").getByRole("link", { name: "Join the Beta" }).click();
-  const bar = page.locator("dialog[open] .ea-progress");
+  const bar = page.locator("[role=dialog] .ea-progress");
   await expect(bar.locator("li")).toHaveCount(3);
   const { right, end } = await bar.evaluate((b) => ({
     right: b.getBoundingClientRect().right,
@@ -1023,4 +1023,14 @@ test("the home page carries Zoom's domain check in its head", async ({ page }) =
     "content",
     "ZOOM_verify_ca4e01fef7fb479ca55d952f40f0d783",
   );
+});
+
+// The Teams Store asks the privacy policy to say what the Teams app reads and keeps
+test("the privacy policy has a Microsoft Teams section, on desktop and phone", async ({ page }) => {
+  await page.goto("/privacy");
+  const heading = page.getByRole("heading", { level: 2, name: "Microsoft Teams and Microsoft 365" });
+  await expect(heading).toBeVisible();
+  await heading.scrollIntoViewIfNeeded();
+  await expect(page.getByText("ignores the rest without keeping them")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
