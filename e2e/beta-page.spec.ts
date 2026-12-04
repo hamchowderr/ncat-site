@@ -18,7 +18,7 @@ test("Apply for the beta brings the form into view, with no pop-up", async ({ pa
   await page.goto("/beta");
   await page.getByRole("link", { name: "Apply for the Beta" }).click();
   await expect(page.locator("#early")).toBeInViewport();
-  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(page.locator("[role=dialog]")).toHaveCount(0);
   await expect(page.getByLabel(/name/i).first()).toBeVisible();
 });
 
@@ -32,7 +32,7 @@ test("the form on the beta page takes the first step", async ({ page }) => {
   const form = page.locator("#early form.ea");
   await form.getByRole("button", { name: /next|continue/i }).first().click();
   // an empty first step says what is missing instead of moving on
-  await expect(form.locator(".ea-err").first()).toBeVisible();
+  await expect(form.locator("[data-slot=field-error]").first()).toBeVisible();
 });
 
 test("every link on the beta page points at a real page or section", async ({ page, request }) => {

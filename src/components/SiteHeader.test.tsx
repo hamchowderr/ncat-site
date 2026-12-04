@@ -109,7 +109,7 @@ describe("Site header menu", () => {
       // the docs are MDX files in content/docs, served by Fumadocs
       const doc = /^docs(?:\/(.+))?$/.exec(path);
       const page = doc
-        ? join("content/docs", `${doc[1] ?? "index"}.mdx`)
+        ? doc[1]?.startsWith("self-hosting") ? join("content/docs", `${doc[1].replace(/^self-hosting\/?/, "") ? doc[1] : "self-hosting/index"}.mdx`) : join("content/docs/(using)", `${doc[1] ?? "index"}.mdx`)
         : uc
           ? "src/app/(site)/use-cases/[id]/page.tsx"
           : talk
