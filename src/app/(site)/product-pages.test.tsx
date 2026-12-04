@@ -125,7 +125,7 @@ describe("the Product pages", () => {
   it("/install links the three install guides, shows where it runs and what the desktop app does, and never says no server is needed", async () => {
     const { default: Page } = await LOAD.install!();
     const { container } = render(<Page />);
-    for (const href of ["/docs/install", "/docs/install-server", "/docs/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    for (const href of ["/docs/self-hosting/install", "/docs/self-hosting/install-server", "/docs/self-hosting/install-with-ai"]) expect(container.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     expect(container.querySelectorAll(".pp-where li")).toHaveLength(2);
     expect(container.querySelectorAll(".pp-flow li")).toHaveLength(5);
     expect(container.textContent).not.toMatch(/no server (required|needed)/i);
