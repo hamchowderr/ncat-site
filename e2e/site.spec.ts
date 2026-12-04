@@ -408,24 +408,26 @@ test("each use case shows what goes in and what comes out as styled cards, logos
 
 test("the FAQ opens and closes", async ({ page }) => {
   await page.goto("/");
-  const q = page.locator("details").filter({ hasText: "Do I need n8n?" });
-  await q.locator("summary").click();
-  await expect(q.getByText(/Automations run inside the shell itself/)).toBeVisible();
-  await expect(q).toHaveAttribute("open", "");
-  await q.locator("summary").click();
-  await expect(q).not.toHaveAttribute("open", "");
+  const q = page.getByRole("button", { name: "Do I need n8n?" });
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
+  await q.click();
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeVisible();
+  await expect(q).toHaveAttribute("aria-expanded", "true");
+  await q.click();
+  await expect(q).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(/Automations run inside the shell itself/)).toBeHidden();
 });
 
 test("the FAQ is one centred column with no boxes, and the footer fits the page", async ({ page }) => {
   await page.goto("/");
-  const list = page.locator(".faq-list");
+  const list = page.locator("#faq [data-slot=accordion]");
   await list.scrollIntoViewIfNeeded();
   const box = (await list.boundingBox())!;
   const vw = page.viewportSize()!.width;
   expect(Math.abs(box.x + box.width / 2 - vw / 2)).toBeLessThan(4);
-  const first = list.locator("details").first();
+  const first = list.locator("[data-slot=accordion-item]").first();
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  const q = (await first.locator("summary").boundingBox())!;
+  const q = (await first.getByRole("button").boundingBox())!;
   expect(q.height).toBeGreaterThanOrEqual(56);
   const foot = page.locator("footer.foot");
   await expect(foot.locator(".legal")).toHaveCount(0);

@@ -1704,54 +1704,7 @@
 .pr-faq-in {
   max-width: 860px;
 }
-.pr-acc {
-  display: grid;
-  gap: 8px;
-}
-.pr-acc-item {
-  border-radius: 16px;
-  background: var(--panel);
-  transition: background 0.3s var(--pr-ease);
-}
-.pr-acc-item[data-open] {
-  background: var(--accent-soft);
-}
-.pr-acc-item h3 {
-  font-size: inherit;
-  letter-spacing: 0;
-}
-.pr-acc-item button {
-  width: 100%;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 24px;
-  text-align: left;
-  font: 600 17px/24px var(--text);
-  color: var(--ink);
-}
-.pr-acc-item button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-  border-radius: 16px;
-}
-.pr-acc-item[data-open] .faq-plus::after {
-  transform: rotate(90deg) scaleX(0);
-}
-.pr-acc-a {
-  overflow: hidden;
-}
-.pr-acc-a p {
-  padding: 0 24px 24px;
-  color: var(--soft);
-  font-size: 16px;
-  line-height: 26px;
-  max-width: 68ch;
-}
+
 .pr-faq-split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -2158,12 +2111,8 @@
   .pr-cmp-group dd {
     grid-template-columns: 1fr;
   }
-  .pr-acc-item button {
-    padding: 16px 20px;
-  }
-  .pr-acc-a p {
-    padding: 0 20px 20px;
-  }
+
+
   .pr-lab-bar {
     top: 68px;
     padding-left: 12px;
