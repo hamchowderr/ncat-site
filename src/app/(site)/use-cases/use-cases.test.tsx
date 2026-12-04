@@ -33,7 +33,7 @@ describe("Use-case pages", () => {
     expect(within(screen.getByRole("list", { name: "What comes out" })).getAllByRole("listitem")).toHaveLength(c.outputs.length);
     expect(container.querySelectorAll(".uc-job video")).toHaveLength(4);
     expect(container).toHaveTextContent(c.without);
-    expect(container.querySelectorAll(".faq details")).toHaveLength(3);
+    expect(container.querySelectorAll(".faq [data-slot=accordion-item]")).toHaveLength(3);
     const more = container.querySelectorAll(".uc-more a");
     expect([...more].map((a) => a.getAttribute("href"))).toEqual(CASES.filter((x) => x.id !== id).map((x) => `/use-cases/${x.id}`));
     expect(container.querySelector("#early")).not.toBeNull();
