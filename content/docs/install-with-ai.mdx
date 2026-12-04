@@ -13,13 +13,49 @@ Have everything in [What you need](/docs/requirements) ready. The agent asks for
 
 The default. Run the agent on the computer takewon will run on: a Mac, a Windows PC or a Linux computer. You type every key into the app or the settings file yourself. Automations run while that computer is on and awake.
 
-<LocalPrompt />
+```text title="Prompt for your computer"
+Install takewon on this computer. Follow "Path 1: Your Own Computer" in
+docs/install-with-ai.md of the GitHub repository hamchowderr/takewon, in order, and
+check each step before the next.
+
+Read the guide first. If you cannot open
+https://github.com/hamchowderr/takewon/blob/main/docs/install-with-ai.md, install the
+GitHub CLI (step 1.3), ask me to sign in to it (step 1.4), then read it with:
+  gh api repos/hamchowderr/takewon/contents/docs/install-with-ai.md -H "Accept: application/vnd.github.raw"
+
+Rules:
+- Never print, echo, log or repeat a secret: keys, tokens, passwords, the admin key.
+  Check that a secret is set by its name and length only.
+- When a step needs a key only I have, ask me to type it into the app or the file
+  myself. Never ask me to paste a secret into this chat.
+- Stop and tell me plainly if the computer is below the minimum, or if a step fails.
+  Do not guess a fix that is not in the guide.
+- Tell me before you run anything with sudo or as administrator.
+```
 
 ## On a server you own
 
 For a Linux server you rent, so automations keep running while your own computer is off. Run the agent on your own computer, with the server's address and an SSH sign in for it, and replace `<user>@<server address>` in the prompt. The agent runs the server's commands over SSH.
 
-<ServerPrompt />
+```text title="Prompt for a server"
+Install takewon on my Linux server <user>@<server address>. Follow "Path 2: A Cloud
+Server" in docs/install-with-ai.md of the GitHub repository hamchowderr/takewon, in
+order, and check each step before the next. Run the server's commands over SSH.
+
+Read the guide first. If you cannot open
+https://github.com/hamchowderr/takewon/blob/main/docs/install-with-ai.md, install the
+GitHub CLI on this computer, ask me to sign in to it, then read it with:
+  gh api repos/hamchowderr/takewon/contents/docs/install-with-ai.md -H "Accept: application/vnd.github.raw"
+
+Rules:
+- Never print, echo, log or repeat a secret: keys, tokens, passwords, the admin key.
+  Check that a secret is set by its name and length only.
+- When a step needs a key only I have, ask me to type it into the file on the server
+  myself (over SSH). Never ask me to paste a secret into this chat.
+- Stop and tell me plainly if the server is below the minimum, or if a step fails.
+  Do not guess a fix that is not in the guide.
+- Tell me before you run anything with sudo, and before you change the firewall.
+```
 
 ## What the agent does
 
@@ -33,4 +69,4 @@ For a Linux server you rent, so automations keep running while your own computer
 8. Has you sign up and run a short test video.
 9. Tells you what to open, and how to stop, update, back up and uninstall it.
 
-<DocHelp />
+<include>../shared/help.mdx</include>
