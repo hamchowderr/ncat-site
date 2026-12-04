@@ -111,6 +111,22 @@ export default function PrivacyPage() {
         stay in your Library until you delete them. takewon does not join meetings, read chats or change anything in Zoom.
       </p>
 
+      <h2 data-clip="Google">Google</h2>
+      <p>
+        When you connect Google, takewon reads your Google name, email address and profile picture, your Google Meet recordings and the meetings
+        they came from, the names of those meetings in Google Calendar, and, if you connect Google Drive, the Drive folders you choose to watch.
+        When an automation sends results to Drive, takewon writes them only into the takewon folders it makes there. We use this only to bring those
+        recordings and files into your Library, run your automations on them and send results where you asked. We keep the Google sign-in
+        encrypted, and delete it when you disconnect in Settings or remove takewon from your Google Account.
+      </p>
+      <p>
+        takewon&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited
+        Use requirements. We do not sell Google user data, use it for advertising, or use it to train AI models. People at takewon do not read it,
+        unless you ask us to help with a problem, it is needed for security or the law requires it. It is shared only with the services listed
+        below that run takewon for you, and only to do what you asked.
+      </p>
+
       <h2 data-clip="Microsoft">Microsoft Teams and Microsoft 365</h2>
       <p>
         When you link your Microsoft account, takewon reads your name, email address, Microsoft account id and your organization&apos;s id, so it
