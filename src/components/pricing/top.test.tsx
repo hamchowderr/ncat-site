@@ -76,6 +76,10 @@ describe("pricing top", () => {
     render(<PricingTop />);
     const list = screen.getByRole("tablist", { name: "Where it runs" });
     const [cloud, self] = within(list).getAllByRole("tab");
+    expect(cloud).toHaveAccessibleName("Cloud");
+    expect(self).toHaveAccessibleName("Self-hosted");
+    expect(cloud!.querySelector('svg[data-icon="cloud"]')).not.toBeNull();
+    expect(self!.querySelector('svg[data-icon="self-hosted"]')).not.toBeNull();
     expect(cloud).toHaveAttribute("aria-selected", "true");
     const table = () => screen.getByRole("table", { name: "What each edition includes" });
     expect(within(table()).getByRole("row", { name: /Read and change the code/ })).toHaveTextContent("Self-hosted only");

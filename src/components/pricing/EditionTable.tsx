@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Check, Minus } from "lucide-react";
+import { Check, Cloud, Minus, Server, type LucideIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EDITIONS, EDITION_TABLE, type Cell } from "./editions";
 
@@ -13,9 +13,9 @@ const SWITCH_TAB =
 export type View = "cloud" | "self-hosted";
 
 /** The two views, like n8n's switch: Cloud shows the Hosted plan, Self-hosted shows Community and Business. */
-export const VIEWS: { id: View; label: string; columns: number[] }[] = [
-  { id: "cloud", label: "Cloud", columns: [1] },
-  { id: "self-hosted", label: "Self-hosted", columns: [0, 2] },
+export const VIEWS: { id: View; label: string; icon: LucideIcon; columns: number[] }[] = [
+  { id: "cloud", label: "Cloud", icon: Cloud, columns: [1] },
+  { id: "self-hosted", label: "Self-hosted", icon: Server, columns: [0, 2] },
 ];
 
 const EVENT = "pt-view";
@@ -78,6 +78,7 @@ export function EditionTable() {
         <TabsList aria-label="Where it runs" className={SWITCH}>
           {VIEWS.map((v) => (
             <TabsTrigger key={v.id} value={v.id} className={SWITCH_TAB}>
+              <v.icon size={16} strokeWidth={2.25} aria-hidden="true" data-icon={v.id} />
               {v.label}
             </TabsTrigger>
           ))}
