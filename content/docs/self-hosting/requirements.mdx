@@ -22,7 +22,7 @@ updated: "2026-12-01"
 
 takewon runs on your own computer, or on a server you own. On your own computer, the default, everything runs there in Docker once the computer meets the minimum above. The machine running it must be on for automations to run: they run while it is on and awake, even when nobody is signed in, so a computer that stays on, such as a Mac Mini, suits it best. The desktop app keeps the computer awake for you.
 
-A server is optional: any Linux server you rent, so automations keep running while your own computer is off. See [Install on a server you own](/docs/install-server).
+A server is optional: any Linux server you rent, so automations keep running while your own computer is off. See [Install on a server you own](/docs/self-hosting/install-server).
 
 ## Accounts and keys
 
@@ -31,4 +31,4 @@ A server is optional: any Linux server you rent, so automations keep running whi
 - **A key for the agent's model.** Anthropic is the default. An OpenAI or Google key works too. On a copy you run yourself, you can instead sign in with your ChatGPT plan in Settings, Agent, once it is running.
 - **A domain on Cloudflare, or web addresses of your own.** Browsers send uploads straight to your storage, and finished jobs report back over the web, so each part needs an https address. With a Cloudflare token, the desktop app makes these addresses through a free Cloudflare Tunnel, with nothing opened on your router.
 
-<include>../shared/help.mdx</include>
+<include>../../shared/help.mdx</include>

@@ -1,0 +1,12 @@
+{
+  "title": "Cloud",
+  "root": true,
+  "pages": [
+    "index",
+    "editions",
+    "---Run and connect---",
+    "webhooks",
+    "ai-apps",
+    "zoom"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Self-hosting",
+  "root": true,
+  "pages": [
+    "index",
+    "---Before you start---",
+    "requirements",
+    "---Install---",
+    "install",
+    "install-server",
+    "install-with-ai",
+    "---Look after it---",
+    "updating",
+    "uninstall",
+    "help"
+  ]
+}
