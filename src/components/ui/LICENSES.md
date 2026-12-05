@@ -1,7 +1,7 @@
 # Third-party components in this folder
 
 - `accordion.tsx`: shadcn/ui (https://github.com/shadcn-ui/ui), MIT License, Copyright (c) 2023 shadcn.
-- `button.tsx`, `checkbox.tsx`, `dialog.tsx`, `field.tsx`, `input.tsx`, `label.tsx`, `radio-group.tsx`, `separator.tsx`: shadcn/ui (https://github.com/shadcn-ui/ui), MIT License, Copyright (c) 2023 shadcn.
+- `button.tsx`, `checkbox.tsx`, `dialog.tsx`, `field.tsx`, `input.tsx`, `label.tsx`, `navigation-menu.tsx`, `radio-group.tsx`, `separator.tsx`, `sheet.tsx`: shadcn/ui (https://github.com/shadcn-ui/ui), MIT License, Copyright (c) 2023 shadcn.
 - `item.tsx`: Launch UI (https://github.com/launch-ui/launch-ui), MIT License, Copyright (c) 2024 Mikolaj Dobrucki.
 
 All are copied unchanged apart from the `cn` import path. The FAQ list in `src/components/sections/Faq.tsx` follows Launch UI's FAQ block (same MIT License) on top of `accordion.tsx`. The MIT License text:

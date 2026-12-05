@@ -10,7 +10,8 @@ import { TALKS_LIST } from "@/lib/talks";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
-// Chowderr 2026-12-02: the menu works like n8n's: groups in the menu, pages under them
+// Chowderr 2026-12-02: the menu works like n8n's: groups in the menu, pages under them.
+// Built on shadcn Navigation Menu (computer) and Sheet + Accordion (phone).
 describe("Site header menu", () => {
   it("has Product, Use cases and Resources groups, then Pricing as a plain link", () => {
     render(<SiteHeader />);
@@ -18,7 +19,7 @@ describe("Site header menu", () => {
     expect(
       within(main)
         .getAllByRole("button")
-        .map((b) => b.textContent),
+        .map((b) => b.textContent?.trim()),
     ).toEqual(["Product", "Use Cases", "Resources"]);
     expect(within(main).getByRole("link", { name: "Pricing" })).toHaveAttribute(
       "href",
@@ -30,6 +31,7 @@ describe("Site header menu", () => {
     render(<SiteHeader />);
     const main = screen.getByRole("navigation", { name: "Main" });
     const uses = within(main).getByRole("button", { name: "Use Cases" });
+    uses.focus();
     fireEvent.click(uses);
     expect(uses).toHaveAttribute("aria-expanded", "true");
     const list = screen.getByRole("list", { name: "Use Cases" });
@@ -40,7 +42,7 @@ describe("Site header menu", () => {
     ).toEqual(CASES.map((c) => c.tab));
     for (const a of within(list).getAllByRole("link"))
       expect(a.querySelector(".mm-line")?.textContent).not.toBe("");
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     expect(uses).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("list", { name: "Use Cases" })).toBeNull();
     expect(document.activeElement).toBe(uses);
@@ -70,9 +72,10 @@ describe("Site header menu", () => {
     );
   });
 
-  it("on a phone, the menu shows each group as a section that opens in place", () => {
+  it("on a phone, the menu opens a sheet with each group as a section that opens in place", () => {
     render(<SiteHeader />);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     const phone = screen.getByRole("navigation", { name: "Menu" });
     const groups = within(phone).getAllByRole("button");
     expect(groups.map((b) => b.textContent)).toEqual([
@@ -88,6 +91,8 @@ describe("Site header menu", () => {
     expect(
       within(phone).getByRole("link", { name: "Pricing" }),
     ).toHaveAttribute("href", "/pricing");
+    fireEvent.click(within(phone).getByRole("link", { name: "Pricing" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("every page the menu names exists", () => {

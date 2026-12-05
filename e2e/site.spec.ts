@@ -98,8 +98,9 @@ test("navigation reaches pricing and back home", async ({ page, isMobile }) => {
   if (isMobile) {
     const menu = page.getByRole("button", { name: "Menu" });
     await menu.click();
-    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("dialog")).toBeVisible();
     await page.locator("#mnav").getByRole("link", { name: "Pricing" }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   } else {
     await expect(page.locator("#mnav")).toBeHidden();
