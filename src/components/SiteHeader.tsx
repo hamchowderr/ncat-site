@@ -2,180 +2,151 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Menu } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { MENU, MENU_LINKS, type MenuItem } from "@/components/menu";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { trialUrl } from "@/lib/trial";
 
 const TRIAL = trialUrl();
 
-function ItemLink({ item, onPick, children, className }: { item: MenuItem; onPick: () => void; children: ReactNode; className: string }) {
+/** The site's look for the bar's triggers and links, on top of shadcn's trigger style. */
+const BAR_ITEM = "h-auto cursor-pointer no-underline rounded-full bg-transparent px-3.5 py-2 text-[15px] text-(--soft) hover:bg-(--panel) hover:text-foreground focus:bg-(--panel) data-[state=open]:bg-(--panel) data-[state=open]:text-foreground";
+
+function ItemLink({ item, className, onClick, children }: { item: MenuItem; className: string; onClick?: () => void; children: ReactNode }) {
   return item.href.startsWith("/") ? (
-    <Link className={className} href={item.href} onClick={onPick}>
+    <Link className={className} href={item.href} onClick={onClick}>
       {children}
     </Link>
   ) : (
-    <a className={className} href={item.href} onClick={onPick}>
+    <a className={className} href={item.href} onClick={onClick}>
       {children}
     </a>
   );
 }
 
+function Card({ item }: { item: MenuItem }) {
+  return (
+    <>
+      <span className="mm-icon" aria-hidden="true" inert>
+        {item.icon}
+      </span>
+      <span className="min-w-0">
+        <span className="mm-name">{item.label}</span>
+        <span className="mm-line">{item.line}</span>
+      </span>
+    </>
+  );
+}
+
 /**
- * The site header. On a computer, Product, Use cases and Resources open a panel of cards under the bar
- * (hover with a mouse, or click, Enter and Space); Escape or a click elsewhere closes it. On a phone the
- * menu button opens every group as its own section, each one opening in place.
+ * The site header. On a computer it is a shadcn Navigation Menu: Product, Use cases and Resources each
+ * open a panel of cards (hover, click, or the keyboard). On a phone the menu button opens a shadcn Sheet
+ * with each group as an Accordion section.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [panel, setPanel] = useState<number | null>(null);
-  const [section, setSection] = useState<number | null>(null);
-  const header = useRef<HTMLElement>(null);
-  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const close = () => {
-    setPanel(null);
-    setOpen(false);
-  };
-
-  useEffect(() => {
-    if (panel === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      triggers.current[panel]?.focus();
-      setPanel(null);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setPanel(null);
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
-    };
-  }, [panel]);
-
-  const g = panel === null ? null : MENU[panel];
+  const close = () => setOpen(false);
 
   return (
-    <header
-      ref={header}
-      className={`nav${open ? " open" : ""}${panel !== null ? " has-panel" : ""}`}
-      onPointerLeave={(e) => {
-        if (e.pointerType === "mouse") setPanel(null);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setPanel(null);
-      }}
-    >
+    <header className="nav">
       <div className="wrap nav-in">
-        <Link className="brand" href="/" onClick={close}>
+        <Link className="brand" href="/">
           <BrandMark /> takewon
         </Link>
-        <nav className="nav-links" aria-label="Main">
-          <ul>
-            {MENU.map((m, i) => (
-              <li key={m.label}>
-                <button
-                  ref={(el) => {
-                    triggers.current[i] = el;
-                  }}
-                  type="button"
-                  className="nav-trigger"
-                  aria-expanded={panel === i}
-                  aria-controls="nav-panel"
-                  onClick={() => setPanel(panel === i ? null : i)}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType === "mouse") setPanel(i);
-                  }}
-                >
-                  {m.label}
-                  <ChevronDown size={15} aria-hidden="true" />
-                </button>
-              </li>
+        <NavigationMenu aria-label="Main" className="nav-links static">
+          <NavigationMenuList>
+            {MENU.map((m) => (
+              <NavigationMenuItem key={m.label}>
+                <NavigationMenuTrigger className={BAR_ITEM}>{m.label}</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul aria-label={m.label} className={cn("grid gap-2 p-2 md:w-[min(1040px,calc(100vw-48px))]", m.items.length > 6 ? "grid-cols-4" : "grid-cols-3")}>
+                    {m.items.map((it) => (
+                      <li key={it.label}>
+                        <NavigationMenuLink asChild className="mm-card">
+                          <ItemLink item={it} className="mm-card">
+                            <Card item={it} />
+                          </ItemLink>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
             ))}
             {MENU_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} aria-current={l.href === pathname ? "page" : undefined} onClick={close} onPointerEnter={() => setPanel(null)}>
-                  {l.label}
-                </Link>
-              </li>
+              <NavigationMenuItem key={l.href}>
+                <NavigationMenuLink asChild active={l.href === pathname} className={cn(navigationMenuTriggerStyle(), BAR_ITEM)}>
+                  <Link href={l.href} aria-current={l.href === pathname ? "page" : undefined}>
+                    {l.label}
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
             ))}
-          </ul>
-        </nav>
+          </NavigationMenuList>
+        </NavigationMenu>
         <div className="nav-r">
           {TRIAL ? (
             <a className="btn dark sm" href={TRIAL}>
               Start free trial
             </a>
           ) : (
-            <Link className="btn dark sm" href="#early" onClick={close}>
+            <Link className="btn dark sm" href="#early">
               Join the Beta
             </Link>
           )}
-          <button className="menu-btn" type="button" aria-expanded={open} aria-controls="mnav" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button className="menu-btn" type="button" aria-label="Menu">
+                <Menu size={22} aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent id="mnav" side="right" className="w-full gap-0 overflow-y-auto sm:max-w-sm">
+              <SheetHeader>
+                <SheetTitle asChild>
+                  <Link className="brand" href="/" onClick={close}>
+                    <BrandMark /> takewon
+                  </Link>
+                </SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Menu" className="px-4 pb-6">
+                <Accordion type="single" collapsible>
+                  {MENU.map((m) => (
+                    <AccordionItem key={m.label} value={m.label} className="border-0">
+                      <AccordionTrigger className="cursor-pointer items-center py-3.5 text-[17px] hover:no-underline">{m.label}</AccordionTrigger>
+                      <AccordionContent className="grid gap-1 pb-2">
+                        {m.items.map((it) => (
+                          <ItemLink key={it.label} item={it} className="mm-card" onClick={close}>
+                            <Card item={it} />
+                          </ItemLink>
+                        ))}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+                {MENU_LINKS.map((l) => (
+                  <Link key={l.href} className="block py-3.5 text-[17px] font-medium no-underline" href={l.href} aria-current={l.href === pathname ? "page" : undefined} onClick={close}>
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-      <div className="nav-panel" id="nav-panel" hidden={!g}>
-        {g && (
-          <div className="wrap">
-            <ul className={`mm-grid n-${g.items.length}`} aria-label={g.label}>
-              {g.items.map((it) => (
-                <li key={it.label}>
-                  <ItemLink item={it} onPick={close} className="mm-card">
-                    <span className="mm-icon" aria-hidden="true" inert>
-                      {it.icon}
-                    </span>
-                    <span className="mm-name">{it.label}</span>
-                    <span className="mm-line">{it.line}</span>
-                  </ItemLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-      <nav className="mnav" id="mnav" aria-label="Menu" hidden={!open}>
-        {MENU.map((m, i) => (
-          <div className="mnav-group" key={m.label}>
-            <button type="button" className="mnav-trigger" aria-expanded={section === i} aria-controls={`mnav-${i}`} onClick={() => setSection(section === i ? null : i)}>
-              {m.label}
-              <ChevronDown size={18} aria-hidden="true" />
-            </button>
-            <ul id={`mnav-${i}`} hidden={section !== i}>
-              {m.items.map((it) => (
-                <li key={it.label}>
-                  <ItemLink item={it} onPick={close} className="mnav-item">
-                    <span className="mm-icon" aria-hidden="true" inert>
-                      {it.icon}
-                    </span>
-                    <span>
-                      <span className="mm-name">{it.label}</span>
-                      <span className="mm-line">{it.line}</span>
-                    </span>
-                  </ItemLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        {MENU_LINKS.map((l) => (
-          <Link key={l.href} className="mnav-link" href={l.href} aria-current={l.href === pathname ? "page" : undefined} onClick={close}>
-            {l.label}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }
