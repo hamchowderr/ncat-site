@@ -56,6 +56,54 @@ test("each section's home shows its guides as Fumadocs cards, in the sidebar's o
   expect(await cards()).toEqual(SELF_HOSTING.map((g) => [g.title, g.path]));
 });
 
+test("every card on each section's home has an icon, and the home's outline lists Help once", async ({ page }) => {
+  for (const path of ["/docs", "/docs/self-hosting"]) {
+    await page.goto(path);
+    const cards = page.locator('#nd-page .prose a[data-card="true"]');
+    const withoutIcon = await cards.evaluateAll((as) => as.filter((a) => !a.querySelector("svg")).map((a) => a.querySelector("h3")?.textContent));
+    expect(withoutIcon, path).toEqual([]);
+  }
+  await page.goto("/docs");
+  await expect(page.locator(`#nd-page h2[id="help"], #nd-page h2[id^="help-"]`)).toHaveCount(1);
+});
+
+/** Guides that show a screenshot of the app, and the picture each one shows. */
+const SCREENSHOTS: [string, string][] = [
+  ["/docs/quickstart", "new-automation"],
+  ["/docs/automations", "automations"],
+  ["/docs/runs", "runs"],
+  ["/docs/library", "library"],
+  ["/docs/files", "files"],
+  ["/docs/agent", "agent"],
+  ["/docs/steps-and-jobs", "steps"],
+  ["/docs/style-setup", "style-setup"],
+  ["/docs/effects", "effects"],
+  ["/docs/captions", "captions"],
+  ["/docs/motion", "motion"],
+  ["/docs/b-roll", "b-roll"],
+  ["/docs/calendar", "calendar"],
+  ["/docs/get-help", "get-help"],
+  ["/docs/chat-apps", "integrations"],
+  ["/docs/notifications", "notifications"],
+  ["/docs/meeting-recordings", "microsoft-365"],
+];
+
+test("guides show a loaded screenshot of the app with alt text, and it opens larger when chosen", async ({ page }) => {
+  for (const [path, name] of SCREENSHOTS) {
+    await page.goto(path);
+    const img = page.locator(`#nd-page img[src*="%2F${name}."]`).first();
+    await img.scrollIntoViewIfNeeded();
+    await expect(img, path).toBeVisible();
+    expect((await img.getAttribute("alt"))?.length ?? 0, path).toBeGreaterThan(20);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth), { message: path }).toBeGreaterThan(0);
+    const box = await img.boundingBox();
+    expect(box!.x + box!.width, path).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await page.goto("/docs/runs");
+  await page.locator('#nd-page img[alt^="The Runs page"]').click();
+  await expect(page.locator("[data-rmiz-modal-overlay='visible'], dialog[open]").first()).toBeVisible();
+});
+
 test("the old self-hosting addresses redirect to their new place", async ({ request }) => {
   for (const page of ["install", "help.md"]) {
     const res = await request.get(`/docs/${page}`, { maxRedirects: 0 });
