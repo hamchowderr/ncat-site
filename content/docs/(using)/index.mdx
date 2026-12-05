@@ -5,19 +5,21 @@ metaDescription: "takewon guides: getting started, the Library, automations, run
 updated: "2026-12-03"
 ---
 
+import { Bell, Bot, Briefcase, CalendarDays, Camera, Captions, Clapperboard, Compass, Film, Folder, FolderKanban, History, Inbox, Languages, Layers, Library, LifeBuoy, ListChecks, MessageSquare, MessagesSquare, Paintbrush, Palette, PlayCircle, Plug, Scale, Server, Upload, User, Users, Video, Webhook, Workflow, Zap } from "lucide-react";
+
 ## Get started
 
 <Cards>
-  <Card title="Your first automation" href="/docs/quickstart">
+  <Card icon={<PlayCircle />} title="Your first automation" href="/docs/quickstart">
     Sign in, pick a ready-made automation, switch it on and upload a video. takewon runs it and puts the finished files in your Library.
   </Card>
-  <Card title="Find your way around" href="/docs/find-your-way">
+  <Card icon={<Compass />} title="Find your way around" href="/docs/find-your-way">
     What each part of the app is for, what Home shows you and how to take the tour again.
   </Card>
-  <Card title="Inbox" href="/docs/inbox">
+  <Card icon={<Inbox />} title="Inbox" href="/docs/inbox">
     Failed runs, approvals waiting for you and mentions, newest first. New alerts also pop up on any page.
   </Card>
-  <Card title="Choose how to use takewon" href="/docs/editions">
+  <Card icon={<Scale />} title="Choose how to use takewon" href="/docs/editions">
     Two choices: whether we run takewon for you or you run your own copy, and, for your own copy, whether you add the paid licence key. Every copy runs the same code; the key only turns paid features on.
   </Card>
 </Cards>
@@ -25,16 +27,16 @@ updated: "2026-12-03"
 ## Your content
 
 <Cards>
-  <Card title="Library" href="/docs/library">
+  <Card icon={<Library />} title="Library" href="/docs/library">
     Every video, sound and picture your team has, uploaded or made by an automation. Each one is transcribed once, so you can search what was said.
   </Card>
-  <Card title="Uploading" href="/docs/uploading">
+  <Card icon={<Upload />} title="Uploading" href="/docs/uploading">
     Upload files to the Library, bring in videos from links, and let recordings from other apps come in by themselves.
   </Card>
-  <Card title="Files" href="/docs/files">
+  <Card icon={<Folder />} title="Files" href="/docs/files">
     Your storage, as folders. Rename, move and sort files, and the automations that use them keep working.
   </Card>
-  <Card title="Creators" href="/docs/creators">
+  <Card icon={<Camera />} title="Creators" href="/docs/creators">
     Who films for you, and how long each deal lets you use their footage. A week before a deal ends, the team hears about it.
   </Card>
 </Cards>
@@ -42,19 +44,19 @@ updated: "2026-12-03"
 ## Automations
 
 <Cards>
-  <Card title="Automations" href="/docs/automations">
+  <Card icon={<Workflow />} title="Automations" href="/docs/automations">
     Chains of steps that run by themselves when a file arrives, on a schedule, or when another tool calls them. Start from a ready-made one or an empty canvas.
   </Card>
-  <Card title="Triggers" href="/docs/triggers">
+  <Card icon={<Zap />} title="Triggers" href="/docs/triggers">
     What starts an automation. A new upload, a watched folder, a schedule, a webhook, another automation finishing, a project slot changing, or you.
   </Card>
-  <Card title="Runs" href="/docs/runs">
+  <Card icon={<History />} title="Runs" href="/docs/runs">
     Every run of your automations, step by step. Pick up a failed run from the step it stopped at, approve a run that waits for you, and choose the best clips.
   </Card>
-  <Card title="Steps and Jobs" href="/docs/steps-and-jobs">
+  <Card icon={<ListChecks />} title="Steps and Jobs" href="/docs/steps-and-jobs">
     Steps is every step there is, to try by hand on a sample file. Jobs lists every step sent for processing.
   </Card>
-  <Card title="The agent" href="/docs/agent">
+  <Card icon={<Bot />} title="The agent" href="/docs/agent">
     Describe what should run by itself and the agent builds the automation. It asks before it changes anything.
   </Card>
 </Cards>
@@ -62,22 +64,22 @@ updated: "2026-12-03"
 ## Brand and style
 
 <Cards>
-  <Card title="Brand kits" href="/docs/brand-kits">
+  <Card icon={<Palette />} title="Brand kits" href="/docs/brand-kits">
     Your logos, colours, fonts, captions, intro, outro and music in one place. Automations put them on every video they make.
   </Card>
-  <Card title="Style Setup" href="/docs/style-setup">
+  <Card icon={<Paintbrush />} title="Style Setup" href="/docs/style-setup">
     Let takewon work out your look from your website, brand guide or videos, check it on a style board, and use it everywhere at once.
   </Card>
-  <Card title="Effects" href="/docs/effects">
+  <Card icon={<Layers />} title="Effects" href="/docs/effects">
     Every motion graphic, transition, caption look, colour look, sound, motion style, edit style and kit your automations can use, with a preview on your own video.
   </Card>
-  <Card title="Captions" href="/docs/captions">
+  <Card icon={<Captions />} title="Captions" href="/docs/captions">
     How captions read and look. Every caption step uses these settings unless it picks its own style.
   </Card>
-  <Card title="Motion" href="/docs/motion">
+  <Card icon={<Clapperboard />} title="Motion" href="/docs/motion">
     How motion graphics and sound effects look. Every motion step uses these settings, with your brand colour and font.
   </Card>
-  <Card title="B-Roll" href="/docs/b-roll">
+  <Card icon={<Film />} title="B-Roll" href="/docs/b-roll">
     Where cutaway footage comes from. Runs look in your own library first, then use free stock footage.
   </Card>
 </Cards>
@@ -85,19 +87,19 @@ updated: "2026-12-03"
 ## Plan and deliver
 
 <Cards>
-  <Card title="Projects" href="/docs/projects">
+  <Card icon={<FolderKanban />} title="Projects" href="/docs/projects">
     Everything one job delivers, slot by slot. See what is done, what is in review and what is still missing.
   </Card>
-  <Card title="Calendar" href="/docs/calendar">
+  <Card icon={<CalendarDays />} title="Calendar" href="/docs/calendar">
     What goes out when, what is due and when automations run, by month or week.
   </Card>
-  <Card title="Review" href="/docs/review">
+  <Card icon={<MessageSquare />} title="Review" href="/docs/review">
     Watch clips together, comment on the exact moment, and approve or ask for changes. Share a link with a client who has no account.
   </Card>
-  <Card title="Clients" href="/docs/clients">
+  <Card icon={<Briefcase />} title="Clients" href="/docs/clients">
     Who you make content for. Each client has its own brand kit, delivery folder, projects, automations and portal.
   </Card>
-  <Card title="Translations" href="/docs/translations">
+  <Card icon={<Languages />} title="Translations" href="/docs/translations">
     Translate a file's transcript, caption videos in the language spoken, and write subtitles in up to 10 languages.
   </Card>
 </Cards>
@@ -105,31 +107,31 @@ updated: "2026-12-03"
 ## Integrations
 
 <Cards>
-  <Card title="Start automations from other apps" href="/docs/webhooks">
+  <Card icon={<Webhook />} title="Start automations from other apps" href="/docs/webhooks">
     An automation whose trigger is Webhook starts a run each time another app, such as n8n, a script or a form, sends a POST to its address. Copy the address from the trigger panel in the automation's editor. The automation has to be switched on.
   </Card>
-  <Card title="Use takewon from AI apps" href="/docs/ai-apps">
+  <Card icon={<Plug />} title="Use takewon from AI apps" href="/docs/ai-apps">
     takewon has a connector for AI chat apps. Connect it once and you can run your team's automations, follow their runs and approve work by asking in Claude, ChatGPT, Cursor or any app that connects to remote MCP servers.
   </Card>
-  <Card title="Chat apps" href="/docs/chat-apps">
+  <Card icon={<MessagesSquare />} title="Chat apps" href="/docs/chat-apps">
     Talk to the agent and get alerts in Slack, Discord, Telegram or Microsoft Teams. Review comments and replies go both ways.
   </Card>
-  <Card title="Meeting recordings" href="/docs/meeting-recordings">
+  <Card icon={<Video />} title="Meeting recordings" href="/docs/meeting-recordings">
     Recordings from Google Meet and Microsoft Teams meetings come into the Library by themselves, ready to clip.
   </Card>
-  <Card title="Bring in Zoom recordings" href="/docs/zoom">
+  <Card icon={<ZoomMark />} title="Bring in Zoom recordings" href="/docs/zoom">
     When Zoom finishes a cloud recording of your meeting, takewon brings its video into the Library, ready to clip. Recordings saved only on your own computer do not come in; record to the cloud.
   </Card>
-  <Card title="Use takewon in Slack" href="/docs/slack">
+  <Card icon={<SlackMark />} title="Use takewon in Slack" href="/docs/slack">
     Add takewon to your Slack workspace and ask its agent about your automations and runs, send it videos, and get review activity and alerts in Slack, with Approve and Send back buttons.
   </Card>
-  <Card title="Use takewon in Discord" href="/docs/discord">
+  <Card icon={<DiscordMark />} title="Use takewon in Discord" href="/docs/discord">
     Add takewon's agent to your team's Discord server, ask it about your automations and runs, send it files of any size, and get review activity and alerts in Discord.
   </Card>
-  <Card title="Use takewon in Telegram" href="/docs/telegram">
+  <Card icon={<TelegramMark />} title="Use takewon in Telegram" href="/docs/telegram">
     Link your Telegram to takewon and ask its agent about your automations and runs, send it files of any size, and get alerts with Approve and Send back buttons in Telegram.
   </Card>
-  <Card title="Dropbox" href="/docs/dropbox">
+  <Card icon={<DropboxMark />} title="Dropbox" href="/docs/dropbox">
     Footage in the Dropbox folders you pick comes into the Library, and finished clips can go back.
   </Card>
 </Cards>
@@ -137,13 +139,13 @@ updated: "2026-12-03"
 ## Account
 
 <Cards>
-  <Card title="Your account" href="/docs/account">
+  <Card icon={<User />} title="Your account" href="/docs/account">
     Your photo, name, job title, time zone, email address and password, and where you are signed in.
   </Card>
-  <Card title="Notifications" href="/docs/notifications">
+  <Card icon={<Bell />} title="Notifications" href="/docs/notifications">
     What you hear about from your team's work, and whether it reaches you in the Inbox, by email or in your chat apps.
   </Card>
-  <Card title="Members" href="/docs/members">
+  <Card icon={<Users />} title="Members" href="/docs/members">
     Who is on the team and what they can do. Invite people by email as a Member or an Admin.
   </Card>
 </Cards>
@@ -151,7 +153,7 @@ updated: "2026-12-03"
 ## Help
 
 <Cards>
-  <Card title="Get help" href="/docs/get-help">
+  <Card icon={<LifeBuoy />} title="Get help" href="/docs/get-help">
     Ask support a question or report a problem from inside the app. The answer appears there and comes by email.
   </Card>
 </Cards>
@@ -159,9 +161,8 @@ updated: "2026-12-03"
 ## Self-hosting
 
 <Cards>
-  <Card title="Self-hosting" href="/docs/self-hosting">
+  <Card icon={<Server />} title="Self-hosting" href="/docs/self-hosting">
     Run your own copy on your computer or a server you own: what you need, installing, updates, backups and help.
   </Card>
 </Cards>
 
-<include>../../shared/help.mdx</include>

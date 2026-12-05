@@ -5,10 +5,12 @@ metaDescription: "Self-host takewon: what you need, install on your own computer
 updated: "2026-12-03"
 ---
 
+import { ClipboardList, Laptop, LifeBuoy, RefreshCw, Server, Terminal, Trash2 } from "lucide-react";
+
 ## Before you start
 
 <Cards>
-  <Card title="What you need" href="/docs/self-hosting/requirements">
+  <Card icon={<ClipboardList />} title="What you need" href="/docs/self-hosting/requirements">
     The computer it needs, the storage, the model key and the addresses.
   </Card>
 </Cards>
@@ -16,13 +18,13 @@ updated: "2026-12-03"
 ## Install
 
 <Cards>
-  <Card title="Install on your own computer" href="/docs/self-hosting/install">
+  <Card icon={<Laptop />} title="Install on your own computer" href="/docs/self-hosting/install">
     The desktop app sets takewon up on your computer and keeps it running.
   </Card>
-  <Card title="Install on a server you own" href="/docs/self-hosting/install-server">
+  <Card icon={<Server />} title="Install on a server you own" href="/docs/self-hosting/install-server">
     A Linux server you rent, so automations keep running while your own computer is off.
   </Card>
-  <Card title="Install with your AI agent" href="/docs/self-hosting/install-with-ai">
+  <Card icon={<Terminal />} title="Install with your AI agent" href="/docs/self-hosting/install-with-ai">
     Two prompts to paste into Claude Code, Codex or Cursor: one for your computer, one for a server you own.
   </Card>
 </Cards>
@@ -30,13 +32,13 @@ updated: "2026-12-03"
 ## Look after it
 
 <Cards>
-  <Card title="Updating and backups" href="/docs/self-hosting/updating">
+  <Card icon={<RefreshCw />} title="Updating and backups" href="/docs/self-hosting/updating">
     Get the newest version, and keep a copy of everything that matters.
   </Card>
-  <Card title="Uninstalling" href="/docs/self-hosting/uninstall">
+  <Card icon={<Trash2 />} title="Uninstalling" href="/docs/self-hosting/uninstall">
     Remove takewon and its data from a computer or a server.
   </Card>
-  <Card title="Getting help" href="/docs/self-hosting/help">
+  <Card icon={<LifeBuoy />} title="Getting help" href="/docs/self-hosting/help">
     Help with setting up and making sure everything runs, and fixes for common problems.
   </Card>
 </Cards>
